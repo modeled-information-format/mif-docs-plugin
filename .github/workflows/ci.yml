@@ -42,7 +42,7 @@ jobs:
       security-events: write
       pull-requests: write
     uses: >-
-      modeled-information-format/.github/.github/workflows/reusable-sca-osv.yml@4954d7bebd66f1aa14059882129f37683822a75c
+      modeled-information-format/.github/.github/workflows/reusable-sca-osv.yml@2b830628985b935875a8d954740f10758868c9ee
     with:
       fail-on-severity: high
 
