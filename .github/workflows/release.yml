@@ -105,7 +105,7 @@ jobs:
       - name: Mint release app token (publish identity)
         id: release_token
         if: github.event_name == 'release'
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           # RELEASE_CLIENT_APP_ID holds the App's OAuth client id (Iv23...), not
           # the numeric app id — create-github-app-token expects the client id.
@@ -215,7 +215,7 @@ jobs:
     steps:
       - name: Mint a token scoped to the org .github repo
         id: app-token
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.CATALOG_CLIENT_APP_ID }}
           private-key: ${{ secrets.CATALOG_CLIENT_APP_PRIVATE_KEY }}
