@@ -62,6 +62,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- **`hydrate-schema`**: the MIF pin moves from 1.4.2 to **1.5.0**.
+  `schema/VENDOR.lock` records the 1.5.0 digests, which equal the ones mif-rs
+  0.15.0 vendors. In MIF 1.5.0 an ontology reference's `version` may be the
+  word `latest`, the version of the definition loaded for that id, so
+  `mif-validate` and the guard hook accept `version: latest`.
+
 ## [0.10.3] - 2026-11-25
 
 ### Changed
