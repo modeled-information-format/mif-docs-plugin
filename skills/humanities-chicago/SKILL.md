@@ -1,7 +1,7 @@
 ---
 name: humanities-chicago
 description: Write an argumentative humanities essay in Chicago Notes-Bibliography style — Introduction with thesis, thematic argument sections (claim, evidence, interpretation), Conclusion, numbered footnotes/endnotes, and a full Bibliography. Use when the deliverable is a humanities argument advanced through close reading, not an empirical study. Anti-trigger; for the same notes-bibliography convention with parenthetical author-date citations instead of footnotes use humanities-mla, for an empirical IMRaD paper with Method and Results use academic.
-argument-hint: "<the humanities thesis or argument to write>"
+argument-hint: "<the humanities thesis or argument to write> [--no-semantic-color]"
 ---
 
 # humanities-chicago
@@ -94,6 +94,13 @@ fact.
   rather than arguing a reading.
 - **A practitioner decision built around a mandatory comparison table** —
   that is `engineering`.
+
+## Diagram color
+
+Color in every diagram this skill writes carries information (`--semantic-color`, on by default;
+`--no-semantic-color` turns it off for one run). Follow the shared rules, role palette, legend,
+and dashed-versus-solid convention in [the diagram color
+reference](../../docs/reference/diagram-color.md).
 
 ## MIF frontmatter
 

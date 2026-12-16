@@ -1,7 +1,7 @@
 ---
 name: systematic-review
 description: Write a PRISMA 2020 systematic review — structured abstract, reproducible search/eligibility methods, a mandatory Mermaid PRISMA flow diagram of records identified/screened/excluded/included, risk-of-bias assessment, and synthesis of results. Use when the deliverable must make the evidence-selection process legible and reproducible end to end. Anti-trigger; for a general scholarly write-up with no mandatory flow diagram or registered protocol use academic.
-argument-hint: "<the review question or body of evidence to synthesize>"
+argument-hint: "<the review question or body of evidence to synthesize> [--no-semantic-color]"
 ---
 
 # systematic-review
@@ -79,6 +79,13 @@ the live guidance.
   protocol.
 - **A single already-made technical decision** — that is `adr`.
 - **What to build and why, before design** — that is `prd` or `feature-spec`.
+
+## Diagram color
+
+Color in every diagram this skill writes carries information (`--semantic-color`, on by default;
+`--no-semantic-color` turns it off for one run). Follow the shared rules, role palette, legend,
+and dashed-versus-solid convention in [the diagram color
+reference](../../docs/reference/diagram-color.md).
 
 ## MIF frontmatter
 

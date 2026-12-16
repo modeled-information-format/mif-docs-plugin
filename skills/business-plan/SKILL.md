@@ -1,7 +1,7 @@
 ---
 name: business-plan
 description: Write a full investor- and lender-ready business plan — Executive Summary, Company Description, Products & Services, Market Analysis, Competitive Analysis, Marketing & Sales Strategy, Operations Plan, Management & Organization, Financial Plan & Projections, Funding Request, and Appendix — grounded in SBA/SCORE convention and Lean Canvas problem-solution framing. Use when the deliverable is a comprehensive plan for business development, financing, market planning, market research synthesis, or strategic planning that must stand alone for a lender, investor, or partner. Anti-trigger; for a single feature's build scope use prd, for a fieldwork-sampled market study use market-research-report, for a pure technical trade-off evaluation use engineering.
-argument-hint: "<the business or venture to plan>"
+argument-hint: "<the business or venture to plan> [--no-semantic-color]"
 ---
 
 # business-plan
@@ -140,6 +140,13 @@ skill for its full decision rule and output contract.
   genre invocation.
 - **Tracking how a market is changing and projecting it forward** — that is
   `trend-analysis`, not a single business's own operating plan.
+
+## Diagram color
+
+Color in every diagram this skill writes carries information (`--semantic-color`, on by default;
+`--no-semantic-color` turns it off for one run). Follow the shared rules, role palette, legend,
+and dashed-versus-solid convention in [the diagram color
+reference](../../docs/reference/diagram-color.md).
 
 ## MIF frontmatter
 

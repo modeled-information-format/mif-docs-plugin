@@ -1,7 +1,7 @@
 ---
 name: clinical-submission
 description: Write a clinical study report on the ICH E3 skeleton — Synopsis, Ethics, Investigators/Structure, Objectives, Investigational Plan, Methods (efficacy & safety), Results, Discussion & Conclusions, Tables/Figures/Appendices — situated in the CTD five-module frame (M1-M5). Use when the deliverable must reproduce the clinical-study-report structure of a regulatory submission. Anti-trigger; for a scientific journal article write academic, for a financial/legal disclosure filing use regulatory-disclosure, not this genre — and this genre never asserts clinical validity or regulatory acceptance, only structure.
-argument-hint: "<the clinical study to report on>"
+argument-hint: "<the clinical study to report on> [--no-semantic-color]"
 ---
 
 # clinical-submission
@@ -97,6 +97,13 @@ of scope for this genre.**
 - **The electronic packaging of a submission (eCTD v4.0)** — that is a
   serialization/transport concern, a separate `ectd`-style channel, not this
   document genre.
+
+## Diagram color
+
+Color in every diagram this skill writes carries information (`--semantic-color`, on by default;
+`--no-semantic-color` turns it off for one run). Follow the shared rules, role palette, legend,
+and dashed-versus-solid convention in [the diagram color
+reference](../../docs/reference/diagram-color.md).
 
 ## MIF frontmatter
 

@@ -1,7 +1,7 @@
 ---
 name: sustainability-report
 description: Write a GRI-Standards sustainability/ESG report — GRI 1 Foundation, GRI 2 General Disclosures, GRI 3 Material Topics (the materiality determination), topic standards across the GRI 200 (economic) / 300 (environmental) / 400 (social) series, and a mandatory GRI content index mapping every disclosure to its location. Use when the deliverable must reproduce the GRI sustainability-reporting structure. Reproduces the GRI structure only, never GRI assurance. Anti-trigger; for a SOC-2-shaped internal controls review use compliance-audit, for a Reg-S-K/Form-10-K annual disclosure use regulatory-disclosure — neither carries the GRI topic-standard frame or the content index this genre requires.
-argument-hint: "<the organization and reporting period to disclose>"
+argument-hint: "<the organization and reporting period to disclose> [--no-semantic-color]"
 ---
 
 # sustainability-report
@@ -83,6 +83,13 @@ are numbered, captioned, and referenced in the text.
   a voluntary ESG/impact narrative organized by GRI topic standards.
 - **A single already-made decision with no comparison or disclosure structure
   to show** — that is `adr`.
+
+## Diagram color
+
+Color in every diagram this skill writes carries information (`--semantic-color`, on by default;
+`--no-semantic-color` turns it off for one run). Follow the shared rules, role palette, legend,
+and dashed-versus-solid convention in [the diagram color
+reference](../../docs/reference/diagram-color.md).
 
 ## MIF frontmatter
 

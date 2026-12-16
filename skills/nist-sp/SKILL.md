@@ -1,7 +1,7 @@
 ---
 name: nist-sp
 description: Write a NIST Special Publication (SP 800-series style) standards/guidance document — authority statement, purpose & scope, audience, abstract, keywords, numbered normative sections with shall/should/may force, a required definitions/glossary, numbered bracketed references, and lettered appendices with control-mapping crosswalks. Use when the deliverable is standing standards or guidance issued under NIST's mandate. Anti-trigger; for a one-time client engagement report that applies a standard use security-pentest or compliance-audit, not this genre.
-argument-hint: "<the standard or guidance topic to document>"
+argument-hint: "<the standard or guidance topic to document> [--no-semantic-color]"
 ---
 
 # nist-sp
@@ -109,6 +109,13 @@ defined term cites the finding it rests on; no orphan normative claims.
 - **A single immutable decision with its drivers** — that is `adr`.
 - **An internal system architecture description with no standards-track
   authority** — that is `arc42-arch-doc` or `ai-architecture-doc`.
+
+## Diagram color
+
+Color in every diagram this skill writes carries information (`--semantic-color`, on by default;
+`--no-semantic-color` turns it off for one run). Follow the shared rules, role palette, legend,
+and dashed-versus-solid convention in [the diagram color
+reference](../../docs/reference/diagram-color.md).
 
 ## MIF frontmatter
 

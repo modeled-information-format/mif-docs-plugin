@@ -1,7 +1,7 @@
 ---
 name: computing-paper
 description: Write an ACM/IEEE computing conference or journal paper — Abstract, Introduction, Related Work, Approach/System Design, Evaluation, Discussion, Conclusion & Future Work, and a numbered References list — with IEEE numbered bracket citations. Use when the deliverable is a computing/engineering systems paper for an ACM or IEEE venue. Anti-trigger; for the APA/IMRaD empirical-paper structure with author-date citations use academic, for a practitioner decision report with a mandatory trade-offs table (no CCS/evaluation matter) use engineering.
-argument-hint: "<the systems/computing research topic to write up>"
+argument-hint: "<the systems/computing research topic to write up> [--no-semantic-color]"
 ---
 
 # computing-paper
@@ -87,6 +87,13 @@ revise without fanfare.
   options-vs-criteria Trade-offs table**, with no CCS Concepts and no formal
   Evaluation section — that is `engineering`.
 - **An informal pre-build alignment narrative** — that is `google-design-doc`.
+
+## Diagram color
+
+Color in every diagram this skill writes carries information (`--semantic-color`, on by default;
+`--no-semantic-color` turns it off for one run). Follow the shared rules, role palette, legend,
+and dashed-versus-solid convention in [the diagram color
+reference](../../docs/reference/diagram-color.md).
 
 ## MIF frontmatter
 
