@@ -1,7 +1,7 @@
 ---
 name: compliance-audit
 description: Draft/model a compliance audit report shaped like a SOC 2 Type II controls report — auditor's-report framing, management's assertion, system description, in-scope criteria/framework, a mandatory tests-of-controls/findings matrix with severity, control gaps, remediation plan, and management response. This template reproduces the report STRUCTURE only and never issues, implies, or substitutes for an attestation, assurance, or audit opinion. Anti-trigger; for a penetration test's vulnerability findings use security-pentest, for a single immutable decision use adr.
-argument-hint: "<the system, service, or scope being audited and the framework assessed against>"
+argument-hint: "<the system, service, or scope being audited and the framework assessed against> [--no-semantic-color]"
 ---
 
 # compliance-audit
@@ -101,6 +101,13 @@ enforce.
 - **An operational step-by-step procedure** — that is `sre-runbook`: tactical
   incident response, not a periodic controls assessment against a named
   framework.
+
+## Diagram color
+
+Color in every diagram this skill writes carries information (`--semantic-color`, on by default;
+`--no-semantic-color` turns it off for one run). Follow the shared rules, role palette, legend,
+and dashed-versus-solid convention in [the diagram color
+reference](../../docs/reference/diagram-color.md).
 
 ## MIF frontmatter
 

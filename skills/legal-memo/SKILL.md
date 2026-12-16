@@ -1,7 +1,7 @@
 ---
 name: legal-memo
 description: Write a predictive legal memorandum — Question Presented, Brief Answer, Statement of Facts, an IRAC Discussion (Issue, Rule, Application, Conclusion per issue), and a Conclusion, with Bluebook practitioner citations. Use when the deliverable is an internal legal analysis predicting how a question of law resolves on the facts. Anti-trigger; for a single immutable engineering/technical decision use adr, for a regulated-industry compliance finding rather than a predictive legal question use compliance-audit.
-argument-hint: "<the legal question to analyze>"
+argument-hint: "<the legal question to analyze> [--no-semantic-color]"
 ---
 
 # legal-memo
@@ -91,6 +91,13 @@ edition number into output as settled fact.
   checklist against a named regulation, not an issue-by-issue legal analysis.
 - **A settled record of what already happened** — a legal memo predicts an
   outcome; it does not narrate history.
+
+## Diagram color
+
+Color in every diagram this skill writes carries information (`--semantic-color`, on by default;
+`--no-semantic-color` turns it off for one run). Follow the shared rules, role palette, legend,
+and dashed-versus-solid convention in [the diagram color
+reference](../../docs/reference/diagram-color.md).
 
 ## MIF frontmatter
 

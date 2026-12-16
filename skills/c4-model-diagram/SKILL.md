@@ -1,7 +1,7 @@
 ---
 name: c4-model-diagram
 description: Author a C4 model architecture document — Simon Brown's four levels of abstraction (System Context, Container, Component, Code) rendered as notation-independent Mermaid C4 diagrams plus an element catalog of people, systems, containers, and components. Use when the user needs to map or communicate software architecture at varying zoom levels for mixed technical/non-technical audiences. Anti-trigger; for a point-in-time decision record use adr, for a sequence/data-flow or deployment-only view use the matching diagram genre instead.
-argument-hint: "<the system to map across C4 levels>"
+argument-hint: "<the system to map across C4 levels> [--no-semantic-color]"
 ---
 
 # c4-model-diagram
@@ -54,6 +54,13 @@ one rendering; the abstractions are the contract.
   the same named container from the Level 2 diagram.
 - Keep technology choices on **containers and components**, not on people or
   external systems.
+
+## Diagram color
+
+Color in every diagram this skill writes carries information (`--semantic-color`, on by default;
+`--no-semantic-color` turns it off for one run). Follow the shared rules, role palette, legend,
+and dashed-versus-solid convention in [the diagram color
+reference](../../docs/reference/diagram-color.md).
 
 ## MIF frontmatter
 

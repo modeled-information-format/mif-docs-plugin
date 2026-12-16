@@ -1,7 +1,7 @@
 ---
 name: svg-charts
 description: Generate a standalone, brand-colorable SVG chart file (bar, line, pie, or combo) for cases the suite's default Mermaid-in-markdown convention cannot cover — more than roughly five pie or bar segments, custom per-series colors, log scales, or multi-series combo charts — saved as a real file and embedded via an img tag, since GitHub strips inline svg markup from rendered markdown. Use when a genre skill's chart need exceeds Mermaid's documented limits.
-argument-hint: "<chart type: bar|line|pie|combo> <data + labels> [--colors #hex,#hex,...] [--output path.svg]"
+argument-hint: "<chart type: bar|line|pie|combo> <data + labels> [--colors #hex,#hex,...] [--output path.svg] [--no-semantic-color]"
 ---
 
 # svg-charts
@@ -54,6 +54,13 @@ Mermaid cannot do:
 Sources on these specific limits: <https://www.mermaidcreator.com/blog/mermaid-pie-bar-chart-metrics-visualization>,
 <https://www.pkgpulse.com/guides/mermaid-vs-d3-vs-chartjs-diagrams-data-visualization-2026>.
 
+## Diagram color
+
+Color in every diagram this skill writes carries information (`--semantic-color`, on by default;
+`--no-semantic-color` turns it off for one run). Follow the shared rules, role palette, legend,
+and dashed-versus-solid convention in [the diagram color
+reference](../../docs/reference/diagram-color.md).
+
 ## Output contract
 
 1. Generate one self-contained `.svg` file (inline `<style>`/attributes
@@ -63,8 +70,11 @@ Sources on these specific limits: <https://www.mermaidcreator.com/blog/mermaid-p
    for the calling skill to embed in the document body — never raw
    `<svg>...</svg>` markup, which will not render on GitHub.
 3. Apply the calling document's stated brand colors when supplied
-   (`--colors`); otherwise use a small, colorblind-safe default palette and
-   say so explicitly rather than guessing brand intent.
+   (`--colors`), and say what each brand color means in the legend.
+   Otherwise, unless `--no-semantic-color` is given, use the role palette in
+   [the diagram color reference](../../docs/reference/diagram-color.md),
+   with a legend and a non-color cue (dashed border or label) for each
+   meaning; say so explicitly rather than guessing brand intent.
 4. Keep the chart static: no `<script>`, no animation, no interactivity.
    Pitch-deck research is explicit that investors want clarity over
    decoration, not interactive flourishes: <https://slidemodel.com/financial-projections-slide-pitch-deck/>.

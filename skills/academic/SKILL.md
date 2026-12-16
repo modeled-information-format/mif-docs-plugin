@@ -1,7 +1,7 @@
 ---
 name: academic
 description: Write a formal academic research report — Abstract, Background, Method, Findings, Discussion, References — with a selectable citation style (author-date/APA or numbered/Vancouver-IMRaD) and optional APA Method sub-sections. Use when the deliverable is a scholarly write-up for a research or technical-expert audience that demands traceable evidence and explicit method. Anti-trigger; for an informal trade-off narrative use google-design-doc, for a practitioner decision report built around a mandatory comparison table use engineering.
-argument-hint: "<the research question or topic to report on>"
+argument-hint: "<the research question or topic to report on> [--no-semantic-color]"
 ---
 
 # academic
@@ -100,6 +100,13 @@ citation — omit a claim entirely rather than inventing a source for it.
   comparison table** — that is `engineering`: its center of gravity is the
   Trade-offs table, not scholarly method and cited evidence.
 - **A single already-made, immutable decision record** — that is `adr`.
+
+## Diagram color
+
+Color in every diagram this skill writes carries information (`--semantic-color`, on by default;
+`--no-semantic-color` turns it off for one run). Follow the shared rules, role palette, legend,
+and dashed-versus-solid convention in [the diagram color
+reference](../../docs/reference/diagram-color.md).
 
 ## MIF frontmatter
 

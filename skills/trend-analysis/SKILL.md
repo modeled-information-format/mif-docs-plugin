@@ -1,7 +1,7 @@
 ---
 name: trend-analysis
 description: Write a trajectory report — Trajectory, Signals, Drivers & Inhibitors, Scenarios, and Implications & Watch-list, with a mandatory trajectory/scenario diagram and an optional STEEP/PESTLE environmental scan plus methodology appendix. Use when the deliverable tracks how something is changing and projects it forward under uncertainty. Anti-trigger; for a fieldwork-and-sampling study of a market at a point in time use market-research-report, for ranking vendors on two axes use competitive-quadrant, not this genre.
-argument-hint: "<the trend or trajectory to analyze>"
+argument-hint: "<the trend or trajectory to analyze> [--no-semantic-color]"
 ---
 
 # trend-analysis
@@ -88,6 +88,13 @@ requested.
   `competitive-quadrant`: Completeness of Vision vs. Ability to Execute, four
   quadrants, per-vendor strengths/cautions, not a trend over time.
 - **What to build and why, before design** — that is `prd` or `feature-spec`.
+
+## Diagram color
+
+Color in every diagram this skill writes carries information (`--semantic-color`, on by default;
+`--no-semantic-color` turns it off for one run). Follow the shared rules, role palette, legend,
+and dashed-versus-solid convention in [the diagram color
+reference](../../docs/reference/diagram-color.md).
 
 ## MIF frontmatter
 

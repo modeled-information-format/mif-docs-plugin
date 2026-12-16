@@ -1,7 +1,7 @@
 ---
 name: engineering
 description: Write an engineering decision / evaluation report — Problem/Context, Options Considered, a mandatory options-vs-criteria Trade-offs comparison table, Decision, Implementation Notes, and Consequences — with optional ANSI/NISO Z39.18 technical-report front/back matter. Use when a team must document a technical decision or evaluation for the engineers who will build or operate the result. Anti-trigger; for a single immutable decision with no mandatory comparison table use adr, for a pre-build alignment narrative built around prose trade-offs rather than a required table use google-design-doc, for product requirements use prd or feature-spec.
-argument-hint: "<the technical decision or evaluation to document>"
+argument-hint: "<the technical decision or evaluation to document> [--no-semantic-color]"
 ---
 
 # engineering
@@ -74,6 +74,13 @@ default structure above:
 - **Z39.18 back-matter ordering** — References before Appendices (then any
   glossary/index). **Verify live:** check the current ISO/IEC Directives Part 2
   and Z39.18 revision at authoring time rather than asserting one as settled.
+
+## Diagram color
+
+Color in every diagram this skill writes carries information (`--semantic-color`, on by default;
+`--no-semantic-color` turns it off for one run). Follow the shared rules, role palette, legend,
+and dashed-versus-solid convention in [the diagram color
+reference](../../docs/reference/diagram-color.md).
 
 ## MIF frontmatter
 

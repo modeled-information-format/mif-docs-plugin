@@ -1,7 +1,7 @@
 ---
 name: ai-architecture-doc
 description: Write a composite AI-spec architecture document that embeds an arc42/C4-style structure plus testable non-functional requirements and an ADR-style decision log in one spec-channel artifact. Use for an architecture spec a coding agent can consume. Anti-trigger; for a pure narrative use arc42-arch-doc, for diagrams alone use c4-model-diagram.
-argument-hint: "<the system or feature to spec for an agent>"
+argument-hint: "<the system or feature to spec for an agent> [--no-semantic-color]"
 ---
 
 # ai-architecture-doc
@@ -28,6 +28,13 @@ The spec channel needs structure *and* quality constraints *and* decisions
 together, so a downstream agent has the whole contract in one place rather than
 chasing three documents. For standalone uses, reach for `arc42-arch-doc`,
 `c4-model-diagram`, or `adr` directly.
+
+## Diagram color
+
+Color in every diagram this skill writes carries information (`--semantic-color`, on by default;
+`--no-semantic-color` turns it off for one run). Follow the shared rules, role palette, legend,
+and dashed-versus-solid convention in [the diagram color
+reference](../../docs/reference/diagram-color.md).
 
 ## MIF frontmatter
 

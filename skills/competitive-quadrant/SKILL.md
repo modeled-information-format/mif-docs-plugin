@@ -1,7 +1,7 @@
 ---
 name: competitive-quadrant
 description: Write a two-axis competitive-quadrant report — Completeness of Vision x Ability to Execute, four quadrants (Leaders / Challengers / Visionaries / Niche Players), per-vendor Strengths/Cautions, and a required Mermaid quadrant figure. Use when the deliverable ranks vendors or offerings in a defined market on two evaluation axes and places each into one quadrant. Anti-trigger; for a narrative survey of a market's size, segments, and trends with no forced vendor placement use market-research-report, not this genre.
-argument-hint: "<the market and vendors to place on the competitive quadrant>"
+argument-hint: "<the market and vendors to place on the competitive quadrant> [--no-semantic-color]"
 ---
 
 # competitive-quadrant
@@ -80,6 +80,13 @@ Rules.
   Vision-by-Ability-to-Execute placement.
 - **An informal, one-design narrative weighing alternatives before building
   something** — that is `google-design-doc`, not a vendor-comparison genre.
+
+## Diagram color
+
+Color in every diagram this skill writes carries information (`--semantic-color`, on by default;
+`--no-semantic-color` turns it off for one run). Follow the shared rules, role palette, legend,
+and dashed-versus-solid convention in [the diagram color
+reference](../../docs/reference/diagram-color.md).
 
 ## MIF frontmatter
 

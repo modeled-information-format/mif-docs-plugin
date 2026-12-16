@@ -1,7 +1,7 @@
 ---
 name: regulatory-disclosure
 description: Write an SEC-style annual disclosure report — Business, Risk Factors, Properties & Legal Proceedings, Selected Financial Data, MD&A, Financial Statements & Supplementary Data, and Controls & Procedures, in Regulation S-K / Form 10-K item order. Use when the deliverable must reproduce the disclosure structure of a public-company annual report. Anti-trigger; for an internal controls/process conformance review use compliance-audit, for a voluntary ESG/impact narrative use sustainability-report — neither carries the fixed Reg S-K item order or the MD&A analytical core this genre requires.
-argument-hint: "<the organization and fiscal period to disclose>"
+argument-hint: "<the organization and fiscal period to disclose> [--no-semantic-color]"
 ---
 
 # regulatory-disclosure
@@ -104,6 +104,13 @@ citation-grounded so that projection is possible, not to emit XBRL itself.
 - **A single technical decision with a comparison table** — that is
   `engineering`. **What to build and why, pre-decision** — that is `prd` or
   `feature-spec`.
+
+## Diagram color
+
+Color in every diagram this skill writes carries information (`--semantic-color`, on by default;
+`--no-semantic-color` turns it off for one run). Follow the shared rules, role palette, legend,
+and dashed-versus-solid convention in [the diagram color
+reference](../../docs/reference/diagram-color.md).
 
 ## MIF frontmatter
 

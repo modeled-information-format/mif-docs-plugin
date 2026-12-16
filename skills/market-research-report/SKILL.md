@@ -1,7 +1,7 @@
 ---
 name: market-research-report
 description: Write a full ESOMAR/ISO 20252-style market research report — Background & Objectives, Methodology (with mandatory sampling and fieldwork disclosure), Findings, Conclusions & Recommendations, and a Technical Appendix. Use when the deliverable is a complete market study for clients or stakeholders who must see the sampling basis, the fieldwork, and traceable evidence before they trust it. Anti-trigger; for tracking a trajectory over time use trend-analysis, for ranking vendors on two axes use competitive-quadrant, not this genre.
-argument-hint: "<the market or product study to report on>"
+argument-hint: "<the market or product study to report on> [--no-semantic-color]"
 ---
 
 # market-research-report
@@ -80,6 +80,13 @@ conformance.
   quadrants, per-vendor strengths/cautions, not a client study with disclosed
   sampling and fieldwork.
 - **What to build and why, before design** — that is `prd` or `feature-spec`.
+
+## Diagram color
+
+Color in every diagram this skill writes carries information (`--semantic-color`, on by default;
+`--no-semantic-color` turns it off for one run). Follow the shared rules, role palette, legend,
+and dashed-versus-solid convention in [the diagram color
+reference](../../docs/reference/diagram-color.md).
 
 ## MIF frontmatter
 
