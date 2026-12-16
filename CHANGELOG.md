@@ -2,7 +2,7 @@
 id: 12c4bdeb-e36a-5687-9588-abad9a8d2c9f
 type: episodic
 created: '2026-06-30T00:00:00Z'
-modified: '2026-12-15T12:00:00.000Z'
+modified: '2026-12-16T12:00:00.000Z'
 namespace: changelog/mif-docs
 title: Changelog
 tags:
@@ -61,6 +61,22 @@ The format is based on
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.11.0] - 2026-12-16
+
+### Added
+
+- **Diagram color reference** (`docs/reference/diagram-color.md`): the shared
+  rule that color in a diagram carries information, with a role palette, a
+  legend, dashed-versus-solid borders for built versus to be built, and Mermaid
+  recipes.
+- **`--semantic-color` argument**, on by default, in 19 diagram-producing
+  skills; `--no-semantic-color` turns it off for one run.
+
+### Changed
+
+- **`svg-charts`**: an explicit `--colors` list is kept and its meaning is
+  stated in a legend; otherwise the role palette is the default.
 
 ## [0.10.4] - 2026-12-15
 
