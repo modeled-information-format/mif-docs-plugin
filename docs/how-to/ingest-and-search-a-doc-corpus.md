@@ -2,7 +2,7 @@
 id: ab686156-bb99-5f84-8b9b-80f14eecca93
 type: procedural
 created: '2026-07-05T12:00:00Z'
-modified: '2026-11-25T15:06:25.000Z'
+modified: '2026-12-17T04:55:11.000Z'
 namespace: how-to/corpus
 title: How to Ingest and Search a MIF Doc Corpus
 tags:
@@ -69,12 +69,17 @@ candidates, "which doc covers X?".
   routes — attested release binaries verified with `gh attestation verify`,
   or `cargo install mif-cli mif-mcp`.
 - Network access for the first run only — the embedding model downloads into
-  the local hf-hub cache once.
+  a local cache once.
 
 ## Ingest the documents
 
-Ingest each document; the store `.mif/vectors.db` (gitignored) is created on
-first use:
+Run the commands in this guide from the root of the repository: each working
+directory has a store of its own, created on first use. Since mif-rs 0.16.0 it
+is in your data folder (`$XDG_DATA_HOME/mif/stores/`, by default under
+`~/.local/share`). Earlier releases put it in `.mif/vectors.db`; add
+`--db-path .mif/vectors.db` to each command to keep using that one.
+
+Ingest each document:
 
 ```bash
 find docs -name '*.md' -not -path 'docs/adr/*' | while read -r f; do
@@ -129,7 +134,7 @@ mif-cli corpus-stats
 ```
 
 Reports `count`, embedding `dim` (384), and the db path. To rebuild from
-scratch, delete `.mif/vectors.db` and re-ingest — the store is a derived
+scratch, delete the store at that path and re-ingest — the store is a derived
 index, never an authority.
 
 ## Result

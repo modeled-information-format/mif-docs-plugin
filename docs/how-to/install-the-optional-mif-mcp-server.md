@@ -2,7 +2,7 @@
 id: e5405fda-1bbc-52a0-b0e5-598397048d63
 type: procedural
 created: '2026-07-05T12:00:00Z'
-modified: '2026-07-09T00:00:00Z'
+modified: '2026-12-17T04:55:11.000Z'
 namespace: how-to/tooling
 title: How to Install the Optional mif-rs Tools (mif-mcp and mif-cli)
 tags:
@@ -136,14 +136,14 @@ For `mif-cli`, run it directly:
 
 ```bash
 mif-cli --version
-mkdir -p .mif && mif-cli corpus-stats
+mif-cli corpus-stats
 ```
 
-An empty store reports `count=0` — that is success. The `mkdir` matters on a
-first run: the default store path is `.mif/vectors.db` relative to the
-working directory, and `corpus-stats` reports a `missing-parent-dir` problem
-envelope rather than creating the directory itself (only `ingest` creates
-it).
+In a directory where nothing was ingested yet, `corpus-stats` reports the
+problem `missing-parent-dir`: the tool works, and the first `ingest` creates
+the store. If it reports `earlier-store-unused` instead, the directory has a
+`.mif/vectors.db` from a release before 0.16.0; add
+`--db-path .mif/vectors.db` to use it.
 
 For `mif-mcp`, restart your Claude Code session so the plugin's MCP
 registration reconnects, then ask the session to list MCP tools. The six
