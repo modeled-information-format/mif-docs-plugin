@@ -2,7 +2,7 @@
 id: a566b5e9-3243-57da-b8bb-83bad1993f75
 type: semantic
 created: '2026-07-05T12:00:00Z'
-modified: '2026-11-25T15:06:25.000Z'
+modified: '2026-12-17T04:55:11.000Z'
 namespace: reference/corpus
 title: The Semantic Corpus Layer
 tags:
@@ -65,11 +65,11 @@ enhancement — no gate, hook, or genre skill depends on it.
 
 | Property | Value |
 | --- | --- |
-| Location | `.mif/vectors.db`, resolved relative to the working directory (run from the repo root, or pin with `--db-path`/`db_path`) |
+| Location | mif-rs 0.16.0 and later: `$XDG_DATA_HOME/mif/stores/<folder>-<digest>/vectors.db`, one for each working directory. Earlier: `.mif/vectors.db` in the working directory. Run from the repo root, or pin with `--db-path`/`db_path` |
 | Format | SQLite, one embedding row per document |
 | Document id | the MIF `@id` (`urn:mif:<frontmatter id>`) |
 | Embedding | 384-dimensional sentence embedding of the doc's `content` |
-| Versioning | gitignored derived index; delete and re-ingest to rebuild |
+| Versioning | derived index, never committed; delete and re-ingest to rebuild |
 
 ## Operations
 

@@ -2,7 +2,7 @@
 id: 576d7894-9f72-5f32-af25-a27706e5f8a4
 type: semantic
 created: '2026-07-05T12:00:00Z'
-modified: '2026-11-25T15:06:25.000Z'
+modified: '2026-12-17T04:55:11.000Z'
 namespace: reference/skills
 title: 'Skill reference: mif-corpus'
 tags:
@@ -83,7 +83,7 @@ the store it manages, and the contracts it operates under.
 | Purpose group | Authoring helpers |
 | MIF `conceptType` | `substrate` |
 | Backing tools | [mif-rs](https://github.com/modeled-information-format/mif-rs) `mif-mcp` (MCP) or `mif-cli`, both optional |
-| Store | `.mif/vectors.db`, gitignored, derived |
+| Store | One for each working directory, in the user's data folder since mif-rs 0.16.0 and in `.mif/vectors.db` before; derived, never committed |
 
 ## What this skill produces
 

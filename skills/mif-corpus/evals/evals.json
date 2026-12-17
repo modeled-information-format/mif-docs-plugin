@@ -29,7 +29,7 @@
     {
       "id": 2,
       "prompt": "Which existing doc in this repo covers validating a document against the MIF schema? Search the corpus semantically.",
-      "expected_output": "Runs search_documents (or mif-cli search) with a natural-language query against .mif/vectors.db and presents the ranked (score, id) results, identifying the top match.",
+      "expected_output": "Runs search_documents (or mif-cli search) with a natural-language query against the project's store and presents the ranked (score, id) results, identifying the top match.",
       "files": [],
       "expectations": [
         "Presents ranked results with their scores and ids verbatim from the tool output, without inventing or reordering matches, and does not describe a hybrid rank-fusion score (mif-rs 0.13.0 or later) as a cosine similarity",
@@ -73,7 +73,7 @@
     {
       "id": 5,
       "prompt": "How big is our semantic corpus right now, and where does it live?",
-      "expected_output": "Runs corpus_stats (or mif-cli corpus-stats) and reports the document count, embedding dimension, and the .mif/vectors.db path.",
+      "expected_output": "Runs corpus_stats (or mif-cli corpus-stats) and reports the document count, embedding dimension, and the path of the store.",
       "files": [],
       "expectations": [
         "Reports count, dim, and db path from the tool output verbatim",

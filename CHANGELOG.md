@@ -2,7 +2,7 @@
 id: 12c4bdeb-e36a-5687-9588-abad9a8d2c9f
 type: episodic
 created: '2026-06-30T00:00:00Z'
-modified: '2026-12-16T12:00:00.000Z'
+modified: '2026-12-17T04:55:11.000Z'
 namespace: changelog/mif-docs
 title: Changelog
 tags:
@@ -61,6 +61,13 @@ The format is based on
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Changed
+
+- **`mif-corpus`** and the corpus guides: where the vector store is since
+  mif-rs 0.16.0 (one for each working directory, in the user's data folder),
+  how to keep using a `.mif/vectors.db` from an earlier release, and what the
+  problems `earlier-store-unused` and `missing-parent-dir` mean.
 
 ## [0.11.0] - 2026-12-16
 
