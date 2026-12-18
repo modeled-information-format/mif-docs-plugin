@@ -62,6 +62,17 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- **Engine** (`scripts/lib/projection.mjs`): a document saved with Windows
+  (`\r\n`) line endings projects to the same JSON-LD as the same document
+  saved with `\n`. Its `content` kept the `\r\n` before, so the two copies
+  differed there, and differed from what mif-rs 0.18.1 gives. A leading UTF-8
+  byte order mark is no longer part of the document: such a file was reported
+  as having no frontmatter block, and the guard and the audit did not see it
+  as a MIF document. A bare `\r` is still not a line ending. The new
+  `normalizeText` is that reading of a text.
+
 ## [0.12.0] - 2026-12-18
 
 ### Added

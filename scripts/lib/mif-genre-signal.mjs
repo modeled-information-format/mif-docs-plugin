@@ -14,9 +14,11 @@ import { MIF_IDENTITY_SIGNAL_KEYS } from "./mif-identity-signal-keys.mjs";
 
 // Raw frontmatter split, CRLF-tolerant exactly like projection.mjs's
 // parseMarkdown (whose stricter LF-only copies in early drafts declared CRLF
-// documents conformant-yet-unstampable). Returns { fmText, rest } or null.
+// documents conformant-yet-unstampable). A leading UTF-8 byte order mark is
+// not part of the document, as in parseMarkdown, so a document saved with one
+// is still recognised. Returns { fmText, rest } or null.
 export function splitFrontmatter(text) {
-  const m = String(text).match(/^---\r?\n([\s\S]*?)\r?\n---(\r?\n?[\s\S]*)$/);
+  const m = String(text).match(/^\uFEFF?---\r?\n([\s\S]*?)\r?\n---(\r?\n?[\s\S]*)$/);
   return m ? { fmText: m[1], rest: m[2] } : null;
 }
 
