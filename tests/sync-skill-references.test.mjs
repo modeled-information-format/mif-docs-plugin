@@ -12,7 +12,7 @@ import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { renderCopy, check, sync, SOURCES } from '../scripts/lib/skill-references.mjs';
+import { renderCopy, check, sync, findLinks, readSite, SOURCES } from '../scripts/lib/skill-references.mjs';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CLI = join(REPO, 'scripts', 'sync-skill-references.mjs');
@@ -45,7 +45,7 @@ function run(root, ...args) {
 
 // A scratch repository: one docs/ source, the astro config the site address
 // is read from, and one skill that links to its copy.
-function withRepo(fn, { skillBody } = {}) {
+function withRepo(fn, { skillBody, extra = {} } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'skill-references-test-'));
   const files = {
     'site/astro.config.mjs': 'export default {\n  site: "https://example.test",\n  base: "/base",\n};\n',
@@ -53,6 +53,7 @@ function withRepo(fn, { skillBody } = {}) {
     'skills/charts/SKILL.md':
       skillBody ??
       '---\nname: charts\ndescription: d\n---\n\n# charts\n\nRead [the color\nreference](references/diagram-color.md).\n',
+    ...extra,
   };
   try {
     for (const [rel, content] of Object.entries(files)) {
@@ -209,4 +210,243 @@ test('an unknown argument is refused by name, and --root needs a value', () => {
 test("this repository's own copies are in step, and every source exists", () => {
   for (const source of Object.values(SOURCES)) assert.ok(existsSync(join(REPO, source)), source);
   assert.deepEqual(check(REPO), []);
+});
+
+// --- Link forms (review of PR #298) ----------------------------------------
+
+const SRC = 'docs/reference/diagram-color.md';
+const render = (body) => renderCopy({ source: SRC, text: body, ...SITE });
+const kinds = (problems) => problems.map((p) => `${p.kind}: ${p.path}`);
+
+const OUTSIDE_FORMS = {
+  titled: '[it](../../docs/x.md "t")',
+  'titled, single quotes': "[it](../../docs/x.md 't')",
+  padded: '[it]( ../../docs/x.md )',
+  'angle brackets': '[it](<../../docs/x.md>)',
+  'nested brackets in the text': '[it [x]](../../docs/x.md)',
+  'text across a line break': '[it\nis](../../docs/x.md)',
+  'destination on the next line': '[it](\n../../docs/x.md)',
+  image: '![alt](../../docs/x.png)',
+  'reference definition': '[it][ref]\n\n[ref]: ../../docs/x.md',
+  'reference definition in angle brackets': '[it][ref]\n\n[ref]: <../../docs/x.md> "t"',
+  'HTML anchor': '<a href="../../docs/x.md">it</a>',
+  'HTML anchor, single quotes and other attributes': "<a class=\"k\" href='../../docs/x.md'>it</a>",
+  'HTML anchor, unquoted': '<a href=../../docs/x.md>it</a>',
+  'HTML image': '<img alt="a" src="../../docs/x.png">',
+  'root-relative': '[it](/docs/x.md)',
+  'with a fragment': '[it](../../docs/x.md#part)',
+};
+
+for (const [name, form] of Object.entries(OUTSIDE_FORMS)) {
+  test(`a link out of the skill folder is caught: ${name}`, () => {
+    withRepo((root) => assert.deepEqual(kinds(check(root)), ['outside: skills/charts/SKILL.md']), {
+      skillBody: `# charts\n\nRead ${form} first.\n`,
+    });
+  });
+}
+
+test('what is not a link is not flagged', () => {
+  const body = [
+    '# charts',
+    '',
+    'An escaped \\[it\\](../../docs/x.md), a code span `[it](../../docs/x.md)`,',
+    'an absolute [link](https://example.org/a/../b "t") and an [anchor](#x).',
+    '',
+    '    [indented code](../../docs/x.md)',
+    '',
+    '```md',
+    '[fenced](../../docs/x.md)',
+    '<a href="../../docs/x.md">fenced</a>',
+    '```',
+    '',
+    'A footnote.[^1]',
+    '',
+    '[^1]: ../../docs/x.md',
+    '',
+    '- a list item',
+    '',
+    '    with a [continuation](references/diagram-color.md "kept") paragraph',
+    '',
+  ].join('\n');
+  withRepo(
+    (root) => {
+      sync(root);
+      // The list continuation is text, not code: its link registers the copy.
+      assert.deepEqual(check(root), []);
+      assert.ok(existsSync(join(root, COPY)));
+    },
+    { skillBody: body },
+  );
+});
+
+test('every markdown file in a skill folder is scanned, not only SKILL.md', () => {
+  withRepo(
+    (root) => {
+      sync(root);
+      assert.deepEqual(kinds(check(root)), [
+        'outside: skills/charts/notes/deep.md',
+        'outside: skills/charts/templates/good.md',
+      ]);
+    },
+    {
+      extra: {
+        // ../SKILL.md and a sibling stay inside the folder; three climbs do not.
+        'skills/charts/templates/good.md': '# T\n\n[ok](../SKILL.md) [ok](other.md) [out](../../../docs/x.md)\n',
+        'skills/charts/templates/bad.md': '# T\n\n[ok](../references/diagram-color.md)\n',
+        'skills/charts/notes/deep.md': '# N\n\n<a href="../../../README.md">out</a>\n',
+      },
+    },
+  );
+});
+
+test('a link to references/ from another file in the skill registers the copy', () => {
+  withRepo(
+    (root) => {
+      assert.deepEqual(sync(root).written, [COPY]);
+      assert.deepEqual(check(root), []);
+    },
+    {
+      skillBody: '# charts\n',
+      extra: { 'skills/charts/guide/colors.md': '# G\n\n[colors](<../references/diagram-color.md> "t")\n' },
+    },
+  );
+});
+
+test('findLinks reports kind, target and title for each form', () => {
+  const found = findLinks(
+    '[a](x "t") [b]( <y z> ) ![c](i.png) [d [e]](p_(q)/r)\n\n[ref]: <u v> \'w\'\n\n<a href="h">k</a>\n',
+  );
+  assert.deepEqual(
+    found.map((l) => [l.kind, l.target, l.title]),
+    [
+      ['inline', 'x', '"t"'],
+      ['inline', 'y z', null],
+      ['image', 'i.png', null],
+      ['inline', 'p_(q)/r', null],
+      ['def', 'u v', null],
+      ['html', 'h', null],
+    ],
+  );
+});
+
+test('renderCopy rewrites titled, padded and angle-bracket links and keeps the title', () => {
+  const copy = render(
+    '# T\n\n[a](../y/ "why") [b]( ../y/ ) [c](<../y/>) [d](<../my page/> \'q\') [e](../y/ "why")\n',
+  );
+  assert.ok(copy.includes('[a][site-1] [b][site-2] [c][site-2] [d][site-3] [e][site-1]\n'), copy);
+  assert.ok(copy.includes('[site-1]: https://example.test/base/reference/y/ "why"\n'));
+  assert.ok(copy.includes('[site-2]: https://example.test/base/reference/y/\n'));
+  assert.ok(copy.includes("[site-3]: https://example.test/base/reference/my%20page/ 'q'\n"));
+  assert.ok(!copy.includes('](') && !copy.includes('../'), 'no relative target is left');
+});
+
+test('renderCopy keeps a URL with parentheses whole', () => {
+  const copy = render('# T\n\nSee [a](../y_(z)/) and [b](../w\\)x/).\n');
+  assert.ok(copy.includes('See [a][site-1] and [b][site-2].\n'), copy);
+  assert.ok(copy.includes('[site-1]: https://example.test/base/reference/y_(z)/\n'));
+  assert.ok(copy.includes('[site-2]: https://example.test/base/reference/w)x/\n'));
+});
+
+test('renderCopy never reuses a label the source defines', () => {
+  const copy = render(
+    '# T\n\n[a](../y/) [b][site-1] [c][Site-2] [d](../z/)\n\n[site-1]: https://example.org/one\n[SITE-2]: ../rel/\n',
+  );
+  assert.ok(copy.includes('[a][site-3] [b][site-1] [c][Site-2] [d][site-4]\n'), copy);
+  // The source's own definitions stay; a relative one is rewritten in place.
+  assert.ok(copy.includes('[site-1]: https://example.org/one\n'));
+  assert.ok(copy.includes('[SITE-2]: https://example.test/base/reference/rel/\n'));
+  assert.ok(copy.includes('[site-3]: https://example.test/base/reference/y/\n'));
+  assert.ok(copy.includes('[site-4]: https://example.test/base/reference/z/\n'));
+  assert.equal(copy.match(/^\[site-1\]:/gm).length, 1);
+});
+
+test('renderCopy rewrites a reference definition in place, angle brackets and title included', () => {
+  const copy = render('# T\n\n[a][one] [b][two]\n\n[one]: ../y/ "t"\n[two]: <../my page/>\n');
+  assert.ok(copy.includes('[one]: https://example.test/base/reference/y/ "t"\n'), copy);
+  assert.ok(copy.includes('[two]: https://example.test/base/reference/my%20page/\n'), copy);
+});
+
+test('renderCopy leaves a footnote definition and code blocks alone', () => {
+  const body = [
+    '# T',
+    '',
+    'Text.[^1] And `[x](../code-span/)`.',
+    '',
+    '[^1]: ../note',
+    '',
+    '    [indented](../indented/)',
+    '    <a href="../indented/">x</a>',
+    '',
+    '~~~md',
+    '[fenced](../fenced/)',
+    '~~~',
+    '',
+  ].join('\n');
+  const copy = render(body);
+  for (const kept of ['[^1]: ../note\n', '    [indented](../indented/)\n', '    <a href="../indented/">x</a>\n', '[fenced](../fenced/)\n', '`[x](../code-span/)`']) {
+    assert.ok(copy.includes(kept), `${kept} must be kept as written`);
+  }
+  assert.ok(!copy.includes('[site-'), 'nothing was rewritten');
+});
+
+test('renderCopy puts the notice under the real H1, not a "# x" line in code', () => {
+  const copy = render('```sh\n# not a title\n```\n\n    # nor this\n\n# Real title\n\nBody.\n');
+  assert.ok(copy.startsWith('```sh\n# not a title\n```\n\n    # nor this\n\n# Real title\n\nThis file is generated from'), copy);
+  assert.equal(copy.match(/This file is generated from/g).length, 1);
+  // No H1 at all: the notice leads the file.
+  assert.ok(render('```sh\n# not a title\n```\n').startsWith('This file is generated from'));
+});
+
+test('renderCopy refuses a site-relative HTML href or src, and an image in any form', () => {
+  assert.throws(() => render('# T\n\n<a href="../y/">y</a>\n'), /HTML href\/src "\.\.\/y\/" is site-relative/);
+  assert.throws(() => render("# T\n\n<img src='../y.png'>\n"), /HTML href\/src "\.\.\/y\.png" is site-relative/);
+  assert.throws(() => render('# T\n\n![alt](<../y.png> "t")\n'), /image "\.\.\/y\.png" is site-relative/);
+  // An absolute one is carried as written.
+  const ok = render('# T\n\n<a href="https://example.org/y/">y</a>\n');
+  assert.ok(ok.includes('<a href="https://example.org/y/">y</a>'));
+});
+
+test('a source the script cannot render fails the run with the reason', () => {
+  withRepo(
+    (root) => {
+      const res = run(root, '--check');
+      assert.equal(res.status, 1);
+      assert.match(res.out, /docs\/reference\/diagram-color\.md: HTML href\/src "\.\.\/y\/" is site-relative/);
+    },
+    { extra: { 'docs/reference/diagram-color.md': '# T\n\n<a href="../y/">y</a>\n' } },
+  );
+});
+
+test('readSite ignores site: and base: inside comments', () => {
+  const config = [
+    '/* site: "https://old.example", base: "/old-block" */',
+    '// site: "https://older.example",',
+    '// base: "/old-line",',
+    'export default {',
+    '  site: "https://example.test/", // site: "https://trailing.example"',
+    '  base: "/base",',
+    '};',
+    '',
+  ].join('\n');
+  withRepo((root) => assert.deepEqual(readSite(root), { origin: 'https://example.test', siteBase: '/base' }), {
+    extra: { 'site/astro.config.mjs': config },
+  });
+});
+
+test('a CRLF checkout is in step: copies, sources and SKILL.md compare by content', () => {
+  const crlf = (rel, root) => writeFileSync(join(root, rel), readFileSync(join(root, rel), 'utf8').replace(/\r?\n/g, '\r\n'));
+  withRepo((root) => {
+    sync(root);
+    const lfCopy = readFileSync(join(root, COPY), 'utf8');
+    for (const rel of [COPY, 'docs/reference/diagram-color.md', 'skills/charts/SKILL.md']) crlf(rel, root);
+    assert.ok(readFileSync(join(root, COPY), 'utf8').includes('\r\n'));
+    assert.deepEqual(check(root), []);
+    assert.equal(run(root, '--check').status, 0);
+    assert.deepEqual(sync(root).written, [], 'an in-step CRLF copy is not rewritten');
+    // A real difference is still seen through the line endings.
+    writeFileSync(join(root, COPY), `${readFileSync(join(root, COPY), 'utf8')}hand edit\r\n`);
+    assert.deepEqual(kinds(check(root)), [`stale: ${COPY}`]);
+    sync(root);
+    assert.equal(readFileSync(join(root, COPY), 'utf8'), lfCopy, 'a rewrite is LF');
+  });
 });

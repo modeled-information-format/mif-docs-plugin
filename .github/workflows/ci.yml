@@ -115,7 +115,7 @@ jobs:
       # A skill is also served as one folder (mif-mcp vendors skills/<name>/**
       # only), so each shared docs/ page a SKILL.md links to is copied into
       # that skill's references/. This fails on a copy that is missing, stale
-      # or unexpected, and on a SKILL.md link that leaves the skill's folder.
+      # or unexpected, and on a link in a skill that leaves the skill's folder.
       - name: Skill reference copies are in step with docs/ (portable skills)
         run: npm run check-skill-references
       - name: Witnessed-vs-asserted provenance coverage (idempotent at the telemetry boundary)

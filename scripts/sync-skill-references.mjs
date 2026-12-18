@@ -11,8 +11,9 @@
 // Options:
 //   --check        Report only. Problems: a copy that is missing or stale, a
 //                  file under skills/*/references/ nothing accounts for, a
-//                  SKILL.md link that leaves the skill's folder, a
-//                  references/ link with no registered source.
+//                  link in any markdown file of a skill that leaves the
+//                  skill's folder, a references/ link with no registered
+//                  source. Line endings are not compared.
 //   --root <dir>   Repository root to work on (default: this script's repo).
 //
 // Exit: 0 in step; 1 problems found; 2 usage error.

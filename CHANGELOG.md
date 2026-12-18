@@ -70,8 +70,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   one folder by the `mif-mcp` server. `docs/` stays the source. The copy drops
   the MIF frontmatter, names its source, and turns site-relative links into
   the published page's address. `npm run check-skill-references` fails CI on a
-  copy that is missing, stale or unexpected, and on a `SKILL.md` link that
-  leaves the skill's folder.
+  copy that is missing, stale or unexpected, and on a link in any markdown
+  file of a skill that leaves the skill's folder.
 
 ### Changed
 
