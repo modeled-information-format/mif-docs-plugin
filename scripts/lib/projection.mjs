@@ -58,7 +58,10 @@ export function normalizeText(text) {
 
 export function parseMarkdown(input) {
   const text = normalizeText(input);
-  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  // The text is normalised, so only \n is a line ending here. Accepting a
+  // leftover \r at a fence would read `---\r\r\n` as a document, which the
+  // raw split in mif-genre-signal.mjs (the guard, stamping) does not.
+  const m = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   if (!m) throw new Error("no YAML frontmatter block (expected leading ---)");
   const frontmatter = yamlLoad(m[1]) || {};
   const body = normalizeBody(m[2]);

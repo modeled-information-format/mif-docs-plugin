@@ -134,3 +134,11 @@ test('the genre signal recognises a document saved with a byte order mark', () =
   assert.equal(isMifGenreText(`\uFEFF${CRLF_DOC}`), true);
   assert.equal(splitFrontmatter(`\uFEFF${LF_DOC}`).fmText, splitFrontmatter(LF_DOC).fmText);
 });
+
+test('the engine and the raw split agree on a doubled carriage return at the fence', () => {
+  // `---\r\r\n` normalises to `---\r\n`; reading that as a fence would make
+  // a document the guard and stamping (the raw split) do not see.
+  const odd = LF_DOC.replace('---\n', '---\r\r\n');
+  assert.equal(splitFrontmatter(odd), null);
+  assert.throws(() => parseMarkdown(odd), /no YAML frontmatter block/);
+});

@@ -16,10 +16,12 @@ import { MIF_IDENTITY_SIGNAL_KEYS } from "./mif-identity-signal-keys.mjs";
 // parseMarkdown (whose stricter LF-only copies in early drafts declared CRLF
 // documents conformant-yet-unstampable). A leading UTF-8 byte order mark is
 // not part of the document, as in parseMarkdown, so a document saved with one
-// is still recognised. Returns { fmText, rest } or null.
+// is still recognised; it is returned as `bom` ("" when there is none) so a
+// caller that writes the file back can keep it. Returns { bom, fmText, rest }
+// or null.
 export function splitFrontmatter(text) {
-  const m = String(text).match(/^\uFEFF?---\r?\n([\s\S]*?)\r?\n---(\r?\n?[\s\S]*)$/);
-  return m ? { fmText: m[1], rest: m[2] } : null;
+  const m = String(text).match(/^(\uFEFF?)---\r?\n([\s\S]*?)\r?\n---(\r?\n?[\s\S]*)$/);
+  return m ? { bom: m[1], fmText: m[2], rest: m[3] } : null;
 }
 
 // Genre-specific keys treated as MIF signals in their own right, beyond the

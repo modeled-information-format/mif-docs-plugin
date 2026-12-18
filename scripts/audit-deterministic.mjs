@@ -42,7 +42,7 @@ import { fileURLToPath } from "node:url";
 import { load as yamlLoad } from "js-yaml";
 
 import { splitFrontmatter, isAdrCarveout } from "./lib/mif-genre-signal.mjs";
-import { parseMarkdown, toJsonld, roundTripFromMarkdown, loadValidator, checkLevel } from "./lib/projection.mjs";
+import { parseMarkdown, normalizeText, toJsonld, roundTripFromMarkdown, loadValidator, checkLevel } from "./lib/projection.mjs";
 import {
   checkAll as checkLinks,
   readSiteBaseFromAstroConfig,
@@ -148,7 +148,9 @@ for (const file of files) {
     /* unparseable frontmatter surfaces via frontmatter-schema below */
   }
   if (fm === null || typeof fm !== "object" || Array.isArray(fm)) fm = {};
-  const body = split ? split.rest : text;
+  // Read the body as the engine does (\r\n as \n), or a heading line of a
+  // \r\n document ends in \r and is not seen as a heading.
+  const body = normalizeText(split ? split.rest : text);
   const genre = genreOfText(text);
   const status = typeof fm.status === "string" ? fm.status.toLowerCase() : null;
   let mutability = "mutable";

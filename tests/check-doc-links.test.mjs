@@ -243,3 +243,11 @@ test('buildRouteSet produces exactly one route per doc file', () => {
     },
   );
 });
+
+test('a leading byte order mark does not hide the frontmatter links', () => {
+  const doc = '---\ntitle: x\nhero:\n  actions:\n    - text: go\n      link: /nope/\n---\n\n[body](/also-nope/)\n';
+  const plain = extractLinks('docs/x.md', doc).map((l) => l.target);
+  const marked = extractLinks('docs/x.md', `\uFEFF${doc}`).map((l) => l.target);
+  assert.deepEqual(marked, plain);
+  assert.equal(plain.length, 2);
+});

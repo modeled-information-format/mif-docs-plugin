@@ -252,8 +252,9 @@ export function maskCode(content) {
 // The trailing newline after the closing `---` is optional -- a file whose
 // frontmatter ends at EOF (an editor that omits the final newline) still
 // splits correctly, matching scripts/lib/mif-genre-signal.mjs's own
-// splitFrontmatter(), which allows the same thing.
-const FRONTMATTER_RE = /^---\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/;
+// splitFrontmatter(), which allows the same thing. A leading byte order mark
+// is allowed for the same reason: it is not part of the document.
+const FRONTMATTER_RE = /^\uFEFF?---\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/;
 
 export function splitFrontmatter(content) {
   const m = content.match(FRONTMATTER_RE);
