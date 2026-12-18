@@ -68,6 +68,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   mif-rs 0.16.0 (one for each working directory, in the user's data folder),
   how to keep using a `.mif/vectors.db` from an earlier release, and what the
   problems `earlier-store-unused` and `missing-parent-dir` mean.
+- **`mif-validate`**: says which gate to run when the skill is served by the
+  `mif-mcp` server, where there are no node scripts: `validate_mif_document`
+  and the server's other tools. The node commands are unchanged for the plugin.
 
 ## [0.11.0] - 2026-12-16
 
