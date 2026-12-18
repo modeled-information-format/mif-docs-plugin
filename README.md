@@ -150,6 +150,7 @@ npm run hydrate-schema          # fetch canonical MIF schema -> schema/.cache
 npm run mif-validate -- path/to/doc.md --level 1
 npm run validate-plugin         # structural check: plugin/marketplace/.mcp manifests, every SKILL.md and its evals, every command and agent frontmatter
 npm run lint:md                 # markdownlint-cli2
+npm run sync-skill-references   # after editing a docs/ page that skills copy into their references/ folder
 ```
 
 ## License

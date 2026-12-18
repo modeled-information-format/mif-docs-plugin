@@ -82,6 +82,30 @@ the tooling is not installed rather than substituting string search.
 
 ## Link-completeness check
 
+### Which check you have
+
+Which check you can run depends on how this skill reached you. They are two
+checks, not one: the first works on a recipe before any document exists, the
+second on the member documents once they are written.
+
+| This skill came from | Run | It works on |
+| --- | --- | --- |
+| The mif-docs plugin (a `scripts/` folder is beside `skills/`) | `node scripts/planner-check.mjs <recipe>` | A recipe: its declared members and cross-links |
+| The `mif-mcp` server (a `skill://` resource, no `scripts/` folder) | The `check_document_set` tool with `files` | The written member documents |
+
+From `mif-mcp` there is no script. After the reconcile step, call
+`check_document_set` with `files`, an array of the member documents' paths. It
+reads each member and reports every `relationships[]` target that resolves to
+no member of the set: `complete` is true when there is none, and otherwise
+`unresolved` lists each one with the declaring `file`, the relationship `type`
+and the `target`. It knows nothing of the recipe, so it cannot tell you that a
+contracted cross-link was never written; compare the members with the recipe's
+cross-link contract yourself. With the plugin and a `mif-mcp` server both at
+hand, run `planner-check` on the recipe and `check_document_set` on the
+written set.
+
+### planner-check
+
 ```bash
 node scripts/planner-check.mjs <recipe>   # asserts every recipe member exists
                                            # and the cross-link graph closes

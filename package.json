@@ -17,6 +17,8 @@
     "provenance-corpus-check": "node scripts/provenance-corpus-check.mjs",
     "doctor": "node scripts/doctor.mjs",
     "check-doc-links": "node scripts/check-doc-links.mjs",
+    "sync-skill-references": "node scripts/sync-skill-references.mjs",
+    "check-skill-references": "node scripts/sync-skill-references.mjs --check",
     "test:hook": "node --test tests/*.test.mjs",
     "lint:md": "npm --prefix tools/lint ci --no-audit --no-fund && tools/lint/node_modules/.bin/markdownlint-cli2 \"**/*.md\" \"#node_modules\""
   },

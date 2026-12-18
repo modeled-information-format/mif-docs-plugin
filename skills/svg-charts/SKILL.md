@@ -59,7 +59,7 @@ Sources on these specific limits: <https://www.mermaidcreator.com/blog/mermaid-p
 Color in every diagram this skill writes carries information (`--semantic-color`, on by default;
 `--no-semantic-color` turns it off for one run). Follow the shared rules, role palette, legend,
 and dashed-versus-solid convention in [the diagram color
-reference](../../docs/reference/diagram-color.md).
+reference](references/diagram-color.md). Read it before you write the first diagram.
 
 ## Output contract
 
@@ -72,7 +72,7 @@ reference](../../docs/reference/diagram-color.md).
 3. Apply the calling document's stated brand colors when supplied
    (`--colors`), and say what each brand color means in the legend.
    Otherwise, unless `--no-semantic-color` is given, use the role palette in
-   [the diagram color reference](../../docs/reference/diagram-color.md),
+   [the diagram color reference](references/diagram-color.md),
    with a legend and a non-color cue (dashed border or label) for each
    meaning; say so explicitly rather than guessing brand intent.
 4. Keep the chart static: no `<script>`, no animation, no interactivity.
