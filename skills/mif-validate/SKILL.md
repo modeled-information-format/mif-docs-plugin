@@ -13,8 +13,9 @@ schema at `https://mif-spec.dev/schema/`.
 
 ## Which gate you have
 
-How you run the gate depends on how this skill reached you. The checks and the
-verdict are the same either way.
+How you run the gate depends on how this skill reached you. The gate itself,
+schema, level floor and lossless round trip, gives the same verdict either
+way.
 
 | This skill came from | Run the gate with |
 | --- | --- |
@@ -23,7 +24,7 @@ verdict are the same either way.
 
 From `mif-mcp` there are no node scripts and nothing to hydrate: the server
 carries the pinned schema. Nothing checks a document unless you call the tool,
-so call it after every write.
+so call it after every write of a document this gate covers.
 
 | To do this | Call this `mif-mcp` tool |
 | --- | --- |
@@ -31,7 +32,14 @@ so call it after every write.
 | Gate every document under a directory | `validate_mif_corpus` with `dir` and `level` |
 | Prove the round trip is lossless | `roundtrip_mif_document` with `file` |
 | Markdown to JSON-LD | `emit_jsonld_document` with `file` |
-| JSON-LD to markdown | `emit_markdown_document` with `file` |
+| JSON-LD to markdown | `validate_mif_document` on the JSON-LD, then `emit_markdown_document` with `file` |
+
+The server's `emit_markdown_document` proves the round trip but does not
+schema-check its input, where the node command does. Validate the JSON-LD
+first so that a schema-invalid document is not projected unnoticed.
+
+A document of `type: adr` is not gated here by either route: the ADR genre is
+checked by the structured-madr Action, as the `adr` skill says.
 
 A tool answers with the verdict, or with a problem that names what failed.
 Where the text below says "exits non-zero", read "answers with a problem".
