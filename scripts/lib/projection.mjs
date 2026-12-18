@@ -45,8 +45,23 @@ function stripIdPrefix(value) {
 // ---------------------------------------------------------------------------
 // markdown <-> {frontmatter, body}
 // ---------------------------------------------------------------------------
-export function parseMarkdown(text) {
-  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+// The text of a document as the engine reads it: without a leading UTF-8
+// byte order mark, and with every \r\n line ending as \n. A document saved
+// by a Windows editor (or checked out with core.autocrlf=true) then gives the
+// same frontmatter, body and JSON-LD `content` as the same document saved
+// with \n. A bare \r is not a line ending and is left alone. This is the
+// same reading as mif-rs's `mif_frontmatter::normalize_text`.
+export function normalizeText(text) {
+  const s = String(text);
+  return (s.charCodeAt(0) === 0xfeff ? s.slice(1) : s).replaceAll("\r\n", "\n");
+}
+
+export function parseMarkdown(input) {
+  const text = normalizeText(input);
+  // The text is normalised, so only \n is a line ending here. Accepting a
+  // leftover \r at a fence would read `---\r\r\n` as a document, which the
+  // raw split in mif-genre-signal.mjs (the guard, stamping) does not.
+  const m = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   if (!m) throw new Error("no YAML frontmatter block (expected leading ---)");
   const frontmatter = yamlLoad(m[1]) || {};
   const body = normalizeBody(m[2]);

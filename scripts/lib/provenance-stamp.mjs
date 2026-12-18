@@ -9,7 +9,9 @@
 // the ledger records no touch of the document by the given session, and
 // modifies only the `provenance` block and the `modified` timestamp — by
 // splicing exactly those lines of the raw frontmatter text, so every other
-// byte of the file survives verbatim. Idempotent: identical ledger facts
+// byte of the file survives verbatim, a leading byte order mark and \r\n
+// line endings included (a frontmatter block that mixes \r\n and \n comes
+// back with the line ending of its opening fence). Idempotent: identical ledger facts
 // produce identical bytes. The write is atomic (temp file + rename in the
 // same directory), so a concurrently-running reader — the parallel mif-guard
 // hook validating the same just-written file — sees either the pre-stamp or
@@ -163,7 +165,12 @@ export function highestSatisfiedLevel(text, validate = getValidator()) {
 function buildStampedText(text, expected) {
   const split = splitFrontmatter(text);
   if (!split) return { error: "no YAML frontmatter block" };
-  const { fmText, rest } = split;
+  const { bom, rest } = split;
+  // The frontmatter is spliced as \n-ended lines and written back with the
+  // line ending of the file's opening fence, so a \r\n document stays a
+  // \r\n document instead of getting \n on the lines stamping wrote.
+  const eol = text.startsWith(`${bom}---\r\n`) ? "\r\n" : "\n";
+  const fmText = split.fmText.replaceAll("\r\n", "\n");
 
   let fm;
   try {
@@ -187,7 +194,7 @@ function buildStampedText(text, expected) {
 
   let newFm = spliceTopLevelKey(fmText, "provenance", dumpTopLevel("provenance", provenance));
   newFm = spliceTopLevelKey(newFm, "modified", dumpTopLevel("modified", expected.modified));
-  return { text: `---\n${newFm}\n---${rest}` };
+  return { text: `${bom}---${eol}${newFm.replaceAll("\n", eol)}${eol}---${rest}` };
 }
 
 // ---------------------------------------------------------------------------
@@ -298,16 +305,15 @@ export function verifyFile({ filePath, ledgerFile, sessionId, lines }) {
     };
   }
 
-  let doc;
+  let jsonld;
   try {
-    doc = parseMarkdown(readFileSync(target, "utf8"));
+    jsonld = toJsonld(parseMarkdown(readFileSync(target, "utf8")));
   } catch (e) {
     return {
       verdict: "drift",
       diffs: [{ field: "(document)", expected: "parseable MIF markdown", actual: e.message }],
     };
   }
-  const jsonld = toJsonld(doc);
   const actualProv =
     jsonld.provenance && typeof jsonld.provenance === "object" ? jsonld.provenance : {};
 

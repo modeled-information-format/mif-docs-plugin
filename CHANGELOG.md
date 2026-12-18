@@ -62,6 +62,26 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- **Engine** (`scripts/lib/projection.mjs`): a document saved with Windows
+  (`\r\n`) line endings projects to the same JSON-LD as the same document
+  saved with `\n`. Its `content` kept the `\r\n` before, so the two copies
+  differed there, and differed from what mif-rs 0.18.1 gives. A leading UTF-8
+  byte order mark is no longer part of the document: such a file was reported
+  as having no frontmatter block, and the guard and the audit did not see it
+  as a MIF document. A bare `\r` is still not a line ending. The new
+  `normalizeText` is that reading of a text.
+- **Stamping** (`mif-provenance`): a stamped document keeps its leading byte
+  order mark and its `\r\n` line endings. The lines stamping wrote ended in
+  `\n` whatever the file used, so a `\r\n` document came back with both.
+- **`check-doc-links`**: a `link:` in the frontmatter of a document saved with
+  a byte order mark is checked; the frontmatter was read as body before.
+- **Audit** (`audit-deterministic`): the headings of a `\r\n` document are
+  seen; none were, so it had no title to fall back on.
+- **`mif-provenance verify`**: a document with no `id` is reported as drift
+  rather than ending the command with an exception.
+
 ## [0.12.0] - 2026-12-18
 
 ### Added

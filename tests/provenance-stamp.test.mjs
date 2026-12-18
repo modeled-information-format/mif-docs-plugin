@@ -372,6 +372,29 @@ test("a CRLF document is stampable (frontmatter split is shared with the project
   }
 });
 
+test("stamping keeps a document's byte order mark and its CRLF line endings", () => {
+  // Regression: the stamped lines were written with \n into a \r\n file,
+  // and a leading byte order mark was dropped on the way back to disk.
+  for (const doc of [`\uFEFF${L2_DOC}`, L2_DOC.replaceAll("\n", "\r\n"), `\uFEFF${L2_DOC.replaceAll("\n", "\r\n")}`]) {
+    const { base, file, ledger } = fixture({ doc });
+    try {
+      const res = stampFile({ filePath: file, ledgerFile: ledger, sessionId: SESSION });
+      assert.equal(res.stamped, true, JSON.stringify(res));
+      const out = readFileSync(file, "utf8");
+      assert.match(out, /trustLevel: user_stated/);
+      assert.equal(out.startsWith("\uFEFF"), doc.startsWith("\uFEFF"), "the byte order mark is kept as it was");
+      if (doc.includes("\r\n")) {
+        assert.equal(/[^\r]\n/.test(out), false, "no line of a CRLF document ends in a bare LF");
+      } else {
+        assert.equal(out.includes("\r"), false);
+      }
+      assert.equal(verifyFile({ filePath: file, ledgerFile: ledger, sessionId: SESSION }).verdict, "match");
+    } finally {
+      rmSync(base, { recursive: true, force: true });
+    }
+  }
+});
+
 test("verify compares structurally: wasGeneratedBy key order is formatting, not drift", () => {
   const { base, file, ledger } = fixture();
   try {
