@@ -2,7 +2,7 @@
 id: 12c4bdeb-e36a-5687-9588-abad9a8d2c9f
 type: episodic
 created: '2026-06-30T00:00:00Z'
-modified: '2026-12-18T12:00:00.000Z'
+modified: '2026-12-18T18:00:00.000Z'
 namespace: changelog/mif-docs
 title: Changelog
 tags:
@@ -61,6 +61,27 @@ The format is based on
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Added
+
+- **`sync-skill-references`** (`scripts/sync-skill-references.mjs`): copies
+  each shared `docs/` page a skill links to into that skill's own
+  `references/` folder, so the skill still reads whole when it is served as
+  one folder by the `mif-mcp` server. `docs/` stays the source. The copy drops
+  the MIF frontmatter, names its source, and turns site-relative links into
+  the published page's address. `npm run check-skill-references` fails CI on a
+  copy that is missing, stale or unexpected, and on a link in any markdown
+  file of a skill that leaves the skill's folder.
+
+### Changed
+
+- **Diagram-producing skills** and **`mif-frontmatter`**: the links to the
+  diagram color reference and the documentation taxonomy now point at the copy
+  in the skill's own `references/` folder.
+- **`doc-set-planner`**: says which link-completeness check to run when the
+  skill is served by the `mif-mcp` server, where there is no
+  `planner-check` script: the `check_document_set` tool, on the written
+  documents.
 
 ## [0.11.1] - 2026-12-18
 

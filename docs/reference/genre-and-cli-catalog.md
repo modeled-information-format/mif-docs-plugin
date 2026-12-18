@@ -2,7 +2,7 @@
 id: d0a5927e-bee7-5329-968b-3f52e09415ef
 type: semantic
 created: '2026-06-30T10:00:00Z'
-modified: '2026-11-25T18:06:10.000Z'
+modified: '2026-12-18T18:00:00.000Z'
 namespace: reference/catalog
 title: mif-docs genre and CLI catalog
 tags:
@@ -165,6 +165,7 @@ Every script is fail-closed: any failure exits non-zero.
 | `validate-plugin.mjs` | `validate-plugin [<plugin-root>]` | `0` `plugin.json`, `marketplace.json`, `.mcp.json`, every `SKILL.md` frontmatter and its `evals/evals.json`, and every `commands/**/*.md` and `agents/**/*.md` frontmatter valid; `1` any structural violation. |
 | `check-exemplars.mjs` | `check-exemplars` | `0` every genre's `good-l1.md` validates at L1 and `good.md` at its target level; `1` otherwise. |
 | `planner-check.mjs` | `planner-check [<recipe>]` | `0` recipe(s) decompose to real member skills and the cross-link graph is complete; `1` otherwise. |
+| `sync-skill-references.mjs` | `sync-skill-references [--check] [--root <dir>]` | `0` every `skills/<name>/references/` copy of a shared `docs/` page is in step with its source (written first unless `--check`); `1` a copy is missing or stale (`--check` only), a file under a `references/` folder is unaccounted for, a link in one of a skill's markdown files leaves that skill's folder, or a `references/` link has no registered source; `2` usage error (unknown argument). |
 | `mif-provenance.mjs` | `mif-provenance <stamp\|verify> <file> [--session <id>] [--ledger <path>]` \| `mif-provenance status [--session <id>] [--ledger <path>]` | `0` stamped / verify match / status healthy; `1` verify drift (including unwitnessed) or status found no `session_start` line for this session yet; `2` usage/environment error (unknown verb, no repo and no `--ledger`, ambiguous session, no session id available); `3` stamp declined (unwitnessed, not conformant, would regress the document's MIF level). |
 | `provenance-corpus-check.mjs` | `provenance-corpus-check [--dir <path>] [--ledger <path>]` | `0` report emitted (byte-idempotent over identical inputs — never gates on coverage); `1` empty corpus; `2` usage error. |
 | `engine-parity.mjs` | `engine-parity <path-to-mif-cli> [--expected <json>]` | `0` node and Rust verdicts agree everywhere outside the expected-disagreement ledger; `1` unexpected disagreement, stale/orphaned ledger entry, or harness fault (missing/unparseable ledger, schema not hydrated, binary cannot run, gutted corpus); `2` usage error (missing binary path, wrong working directory). |

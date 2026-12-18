@@ -52,13 +52,21 @@ export function normalizeOptions(opts = {}) {
 // explicit base serves from "/", and the caller should say so explicitly via
 // siteBase: "/" rather than have it silently guessed.
 export function readSiteBaseFromAstroConfig(configPath) {
-  const src = readFileSync(configPath, "utf8");
-  // Strip comments before matching, or a commented-out `// base: "/old"`
-  // above the real one wins and silently poisons the whole route model.
-  // Block comments go wholesale; line comments are cut only when the `//`
-  // sits outside a string literal, so `site: "https://..."` survives.
+  const code = stripJsComments(readFileSync(configPath, "utf8"));
+  const m = code.match(/\bbase:\s*["']([^"']+)["']/);
+  if (!m) {
+    throw new Error(`no base: "<path>" found in ${configPath} -- pass the site base explicitly`);
+  }
+  return m[1];
+}
+
+// Strip comments before matching, or a commented-out `// base: "/old"`
+// above the real one wins and silently poisons the whole route model.
+// Block comments go wholesale; line comments are cut only when the `//`
+// sits outside a string literal, so `site: "https://..."` survives.
+export function stripJsComments(src) {
   const noBlocks = src.replace(/\/\*[\s\S]*?\*\//g, " ");
-  const code = noBlocks
+  return noBlocks
     .split("\n")
     .map((line) => {
       let quote = null;
@@ -76,11 +84,6 @@ export function readSiteBaseFromAstroConfig(configPath) {
       return line;
     })
     .join("\n");
-  const m = code.match(/\bbase:\s*["']([^"']+)["']/);
-  if (!m) {
-    throw new Error(`no base: "<path>" found in ${configPath} -- pass the site base explicitly`);
-  }
-  return m[1];
 }
 
 // Fail-closed the same way scripts/lib/corpus.mjs's listL3Docs()/listTemplates()
