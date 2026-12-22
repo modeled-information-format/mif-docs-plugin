@@ -28,7 +28,7 @@ jobs:
   # Fail-closed: a published release must carry a non-empty CHANGELOG entry for
   # its version. Skips cleanly on a workflow_dispatch dry-run (no release tag).
   changelog-check:
-    uses: modeled-information-format/.github/.github/workflows/reusable-changelog-check.yml@905734d8acae211c2695e37c66920ceca0928f20
+    uses: modeled-information-format/.github/.github/workflows/reusable-changelog-check.yml@a3adc33ab363cb153693639a4129d2d294a57e4d
     with:
       version: ${{ github.event.release.tag_name }}
 
