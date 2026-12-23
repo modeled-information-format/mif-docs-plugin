@@ -17,7 +17,6 @@ permissions:
 jobs:
   # Every `uses:` in this repo MUST be pinned to a full 40-char commit SHA. Thin
   # caller of the org central pin-check reusable (consume, never reinvent).
-  # modeled-information-format/.github main @ c72b3fa
   pin-check:
     permissions:
       contents: read
@@ -26,7 +25,6 @@ jobs:
 
   # Workflow YAML lint via the central reusable-actionlint (verified, pinned
   # actionlint download lives in the reusable).
-  # modeled-information-format/.github main @ 905734d
   validate-workflows:
     permissions:
       contents: read
