@@ -62,6 +62,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- **Dependencies**: `puppeteer` 25.19.0 to 26.3.0. `@mermaid-js/mermaid-cli`
+  12.2.0 still declares puppeteer ^25 as a peer, so the plugin now ships a
+  `.npmrc` with `legacy-peer-deps=true`; `npm ci` stops on the mismatch without
+  it. The Dependabot rule that ignored puppeteer 26 is removed.
+
 ## [0.12.1] - 2026-12-18
 
 ### Fixed

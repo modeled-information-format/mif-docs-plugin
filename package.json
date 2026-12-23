@@ -1,7 +1,7 @@
 {
   "name": "mif-docs",
   "version": "0.12.1",
-  "description": "MIF-first documentation skill suite plugin \u2014 tooling (mif-validate, plugin manifest validation).",
+  "description": "MIF-first documentation skill suite plugin — tooling (mif-validate, plugin manifest validation).",
   "type": "module",
   "private": true,
   "license": "MIT",
@@ -28,6 +28,6 @@
     "ajv-formats": "3.0.1",
     "js-yaml": "5.6.1",
     "pdf-lib": "1.17.1",
-    "puppeteer": "25.19.0"
+    "puppeteer": "26.3.0"
   }
 }

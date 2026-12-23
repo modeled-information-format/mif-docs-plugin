@@ -55,14 +55,6 @@ updates:
       - "type/chore"
     commit-message:
       prefix: "deps"
-    ignore:
-      # @mermaid-js/mermaid-cli 12.2.0 peer-requires puppeteer ^25, so puppeteer
-      # 26 fails `npm ci`. The root package.json must carry no npm overrides
-      # (Claude Code does not apply them and then skips the plugin's package
-      # install), so there is no way to force it. Remove this entry when a
-      # mermaid-cli release accepts puppeteer 26.
-      - dependency-name: "puppeteer"
-        versions: ["26.x"]
     open-pull-requests-limit: 10
     groups:
       npm-0x:

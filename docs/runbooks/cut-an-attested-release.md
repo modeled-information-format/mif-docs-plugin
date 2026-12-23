@@ -301,7 +301,14 @@ confirm before cutting a release:
 node -e 'process.exit("overrides" in require("./package.json") ? 1 : 0)'
 ```
 
-Expected result: exit status 0. Confirm a command-line install with:
+Expected result: exit status 0.
+
+The root `.npmrc` sets `legacy-peer-deps=true`. `@mermaid-js/mermaid-cli`
+12.2.0 declares `puppeteer` ^25 as a peer while the plugin uses puppeteer 26,
+and `npm ci` stops on that mismatch without the setting. Remove the file when
+a `mermaid-cli` release accepts puppeteer 26.
+
+Confirm a command-line install with:
 
 ```bash
 claude plugin list | grep -A1 'mif-docs@modeled-information-format'
