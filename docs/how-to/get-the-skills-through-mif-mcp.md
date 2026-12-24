@@ -56,6 +56,12 @@ citations:
     url: https://github.com/modeled-information-format/mif-rs/blob/main/CHANGELOG.md
     accessed: '2026-12-23'
   - '@type': Citation
+    citationType: repository
+    citationRole: source
+    title: 'modeled-information-format/claude-code-plugins, docs/reference/registered-plugins.md and plugins/mif-mcp/README.md — the marketplace mif-mcp plugin, its install command, and the rule to install one of the two plugins'
+    url: https://github.com/modeled-information-format/claude-code-plugins/blob/main/docs/reference/registered-plugins.md
+    accessed: '2026-12-23'
+  - '@type': Citation
     citationType: specification
     citationRole: background
     title: 'Model Context Protocol — the protocol mif-mcp speaks over stdio'
@@ -86,7 +92,24 @@ tutorial has the commands.
 
 ## Step 1 — Register the server with your client
 
-`mif-mcp` speaks MCP over stdio. Give your client the command `mif-mcp`. A
+There are two ways to register it.
+
+**From the org marketplace.** The marketplace has a `mif-mcp` plugin that
+registers the server and ships no skills of its own. In Claude Code:
+
+```bash
+claude plugin marketplace add modeled-information-format/claude-code-plugins
+claude plugin install mif-mcp@modeled-information-format
+```
+
+The marketplace's catalogs list `mif-mcp` for GitHub Copilot CLI and Codex as
+well. Install this plugin or the mif-docs plugin, not both: each registers the
+same server. The mif-docs plugin on its own already starts `mif-mcp` when the
+binary is on `PATH`, and the server then serves its 43 skills beside the
+plugin's own files.
+
+**By hand, in any other MCP client.** `mif-mcp` speaks MCP over stdio. Give
+your client the command `mif-mcp`. A
 client that reads the `mcpServers` JSON form takes this entry:
 
 ```json

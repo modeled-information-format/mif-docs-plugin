@@ -9,7 +9,7 @@ tags:
   - arc42
   - architecture
   - mif-docs
-  - claude-code-plugin
+  - documentation-skill-suite
 ontology:
   '@type': OntologyReference
   id: mif-docs

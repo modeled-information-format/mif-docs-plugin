@@ -18,6 +18,18 @@ export default defineConfig({
   // (no node_modules there). Keeping the symlinked path lets resolution walk up
   // to site/node_modules.
   vite: { resolve: { preserveSymlinks: true } },
+  // Pages that moved. Released files (v0.12.1 and earlier) and other sites
+  // link to the old addresses, so each one still answers, with a redirect
+  // page. A source is a route under `base`; a destination is the full path,
+  // base included, because Astro does not add it.
+  redirects: {
+    "/adr/0001-align-adr-genre-to-structured-madr/": "/mif-docs-plugin/adr/adr-001-align-adr-genre-to-structured-madr/",
+    "/adr/0002-host-ontologies-in-a-separate-repo/": "/mif-docs-plugin/adr/adr-002-host-ontologies-in-a-separate-repo/",
+    "/adr/0003-attested-delivery-release-pattern/": "/mif-docs-plugin/adr/adr-003-attested-delivery-release-pattern/",
+    "/adr/0004-node-engine-authoritative-with-parity-gate/": "/mif-docs-plugin/adr/adr-004-node-engine-authoritative-with-parity-gate/",
+    "/adr/0005-provenance-consent-in-settings-hierarchy/": "/mif-docs-plugin/adr/adr-005-provenance-consent-in-settings-hierarchy/",
+    "/how-to/install-the-optional-mif-mcp-server/": "/mif-docs-plugin/how-to/install-mif-mcp-and-mif-cli/",
+  },
   integrations: [
     astroMermaid(),
     starlight({

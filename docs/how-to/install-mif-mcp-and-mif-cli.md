@@ -87,7 +87,8 @@ hooks and node scripts run on the Node engine, and neither
 `hooks/mif-guard.mjs` nor CI calls `mif-mcp` or `mif-cli` (ADR-004 keeps the
 Node engine authoritative). The plugin registers `mif-mcp` in its `.mcp.json`;
 with the binary absent that server does not start, and the plugin works as
-before.
+before. With `mif-mcp` 0.17.0 or later present, the server also serves 43 of
+the plugin's skills.
 
 What does need them: the semantic index and search of the `mif-corpus` skill,
 and the skills themselves in an MCP client that has no plugin.
@@ -165,8 +166,9 @@ resolves. Failures from either tool render as RFC 9457
 `application/problem+json` envelopes with `suggested_fix` hints.
 
 From a checkout of the plugin you can also run its advisory check, which
-reports the same PATH resolution and flags a version behind the latest mif-rs
-release without restarting anything:
+reports the same PATH resolution, flags a version behind the latest mif-rs
+release, and says when the `mif-mcp` it finds is older than 0.17.0 and so
+cannot serve skills, without restarting anything:
 
 ```bash
 npm run doctor

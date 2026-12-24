@@ -26,12 +26,18 @@ the canonical JSON-LD and validates fail-closed against
 
 ## Get the skills
 
-The skills are delivered two ways. Use either, or both.
+The skills are delivered two ways.
 
 | Delivery path | Works in | What you get |
 | --- | --- | --- |
 | [The plugin](#as-a-plugin) | Claude Code, GitHub Copilot CLI and Codex | All 47 skills and the node scripts. The fail-closed guard and provenance capture are hooks, documented for Claude Code |
 | [The `mif-mcp` server](#through-the-mif-mcp-server) | Any Model Context Protocol (MCP) client that supports the MCP skills extension | 43 skills and the server's fourteen tools |
+
+The two overlap. The mif-docs plugin registers the `mif-mcp` server itself, so
+with the plugin installed and `mif-mcp` 0.17.0 or later on `PATH`, the server
+also serves 43 of the same skills. The marketplace has a separate `mif-mcp`
+plugin that registers the same server: install one of the two plugins, not
+both.
 
 ### As a plugin
 
@@ -86,19 +92,38 @@ the packages are not installed either (that release's `package.json` set npm
 is the MCP server of the [mif-rs](https://github.com/modeled-information-format/mif-rs)
 project. Since version 0.17.0 it delivers the mif-docs skills over the MCP
 skills extension (`io.modelcontextprotocol/skills`), so a client needs no
-plugin to use them. Install the binary and register it with your client:
+plugin to use them. Install the binary:
 
 ```bash
 cargo install mif-mcp
 ```
+
+Then register the server with your client, in one of two ways.
+
+From the marketplace, with the `mif-mcp` plugin. It registers the server and
+ships no skills of its own. In Claude Code:
+
+```bash
+claude plugin marketplace add modeled-information-format/claude-code-plugins
+claude plugin install mif-mcp@modeled-information-format
+```
+
+The marketplace's catalogs list `mif-mcp` for GitHub Copilot CLI and Codex as
+well; the command forms are those under [As a plugin](#as-a-plugin), with
+`mif-mcp` in place of `mif-docs`. Do not install it beside the mif-docs
+plugin: each registers the same server, so both together start it twice.
+
+By hand, in any other MCP client. One that reads the `mcpServers` JSON form
+takes this entry:
 
 ```json
 {"mcpServers": {"mif-mcp": {"command": "mif-mcp", "args": ["--project", "/path/to/project"]}}}
 ```
 
 [Get the skills through mif-mcp](docs/how-to/get-the-skills-through-mif-mcp.md)
-has the steps, the attested release binaries, and what the server does not
-carry.
+has the steps and what the server does not carry.
+[Install mif-mcp and mif-cli](docs/how-to/install-mif-mcp-and-mif-cli.md) has
+the attested release binaries and how to verify them.
 
 ### Update
 
@@ -210,8 +235,10 @@ The two paths differ in one way that matters. The plugin's guard is a hook,
 documented for Claude Code. Nothing checks a document written from a skill the
 server delivered: call `validate_mif_document` on it.
 
-The plugin also registers `mif-mcp` in `.mcp.json`, so a plugin user with the
-binary on `PATH` has the fourteen tools as well. Without the binary the plugin
+The mif-docs plugin also registers `mif-mcp` in `.mcp.json`. A plugin user
+with `mif-mcp` 0.17.0 or later on `PATH` therefore has the fourteen tools, and
+is served 43 of the plugin's skills a second time by the server. Without the
+binary the plugin
 loses nothing: every gate, hook and skill in this repository runs on the Node
 engine alone, and `hooks/mif-guard.mjs` and CI never depend on `mif-mcp`.
 [Install mif-mcp and mif-cli](docs/how-to/install-mif-mcp-and-mif-cli.md) shows

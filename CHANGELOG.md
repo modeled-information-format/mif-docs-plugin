@@ -75,14 +75,22 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 
 - **Docs**: the README and the site describe mif-docs as a documentation skill
-  suite with two delivery paths of equal standing: the plugin, with the install
+  suite with two delivery paths: the plugin, with the install
   commands for Claude Code, GitHub Copilot CLI and Codex, and the `mif-mcp`
   server for any MCP client. The guard and provenance capture are stated as
   hooks documented for Claude Code. `mif-mcp` is no longer called an
   optional add-on with six tools: it has fourteen, and it delivers the skills.
+  The pages name the marketplace's `mif-mcp` plugin as a way to register the
+  server, and say to install it or the mif-docs plugin, not both.
+- **`doctor`**: reads `mif-mcp --version`, which the server has had since
+  mif-rs 0.16.0, and reports a `mif-mcp` older than 0.17.0, or one that prints
+  no version, as unable to serve the skills. It no longer calls the two tools
+  optional or says `mif-mcp` has no version output by design.
+- **Site**: the six pages that moved (the five decision records and the
+  install how-to) answer at their old addresses with a redirect.
 - **Docs**: `docs/how-to/install-the-optional-mif-mcp-server.md` is now
   `docs/how-to/install-mif-mcp-and-mif-cli.md`. Its page on the site moved with
-  it.
+  it; the old address redirects.
 - **Docs**: the five decision records are named `ADR-NNN-kebab-title.md`
   (`docs/adr/ADR-001-…` to `ADR-005-…`) and are cited as ADR-001 to ADR-005.
   Their pages on the site moved from `/adr/0001-…/` to `/adr/adr-001-…/`.
