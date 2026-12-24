@@ -1,6 +1,6 @@
 ---
 name: feature-spec
-description: Write a lightweight, AI-ready Feature Specification — a ~500-2000 token spec with Overview, EARS acceptance criteria, Design, and Edge Cases that an implementer or coding agent can act on directly. Use when a single feature needs a concise build-ready spec. Anti-trigger; for org-wide architecture use arc42-arch-doc, for a decision record use adr, for a multi-feature product doc use prd.
+description: Write a lightweight Feature Specification — a ~500-2000 token spec with Overview, EARS acceptance criteria, Design, and Edge Cases that an implementer or coding agent can act on directly. Use when a single feature needs a concise build-ready spec. Anti-trigger; for org-wide architecture use arc42-arch-doc, for a decision record use adr, for a multi-feature product doc use prd.
 argument-hint: "<the feature to specify>"
 ---
 
@@ -12,7 +12,7 @@ correctly — and no more. It is deliberately lightweight (~500-2000 tokens). It
 not a PRD (no market/persona framing), not an architecture doc (no system-wide
 views), and not an ADR (it records *what to build*, not *which option won*).
 
-## Pattern (industry: lightweight AI-ready feature spec)
+## Pattern (industry: lightweight feature spec a coding agent can act on)
 
 1. **Overview** — what the feature is and why, in a few sentences. State the user
    value and scope boundary. Keep it brief.

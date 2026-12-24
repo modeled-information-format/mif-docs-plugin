@@ -23,7 +23,7 @@
 // invocation (missing binary path, run from the wrong directory) is a
 // separate usage error (exit 2).
 //
-// The node engine is authoritative (ADR-0004): a disagreement is evidence for
+// The node engine is authoritative (ADR-004): a disagreement is evidence for
 // an upstream mif-rs issue, never a reason to change a document that the
 // node gates accept.
 import { execFileSync } from "node:child_process";

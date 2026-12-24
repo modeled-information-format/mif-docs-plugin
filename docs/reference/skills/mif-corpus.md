@@ -82,7 +82,7 @@ the store it manages, and the contracts it operates under.
 | Authors | Ranked discovery results and an ingest/stats report — never a verdict |
 | Purpose group | Authoring helpers |
 | MIF `conceptType` | `substrate` |
-| Backing tools | [mif-rs](https://github.com/modeled-information-format/mif-rs) `mif-mcp` (MCP) or `mif-cli`, both optional |
+| Backing tools | [mif-rs](https://github.com/modeled-information-format/mif-rs) `mif-mcp` (MCP) or `mif-cli`; the skill needs one of them |
 | Store | One for each working directory, in the user's data folder since mif-rs 0.16.0 and in `.mif/vectors.db` before; derived, never committed |
 
 ## What this skill produces
@@ -102,9 +102,10 @@ on — cross-link suggestions, coverage checks, corpus navigation. It is never
 a conformance verdict; that remains the exclusive business of
 `mif-validate`.
 
-## The optionality contract
+## What the skill needs
 
-The backing tools are an optional enhancement. The skill prefers a connected
+The skill needs one of the two backing tools, and nothing else in the suite
+needs either. The skill prefers a connected
 `mif-mcp` MCP server, falls back to a `mif-cli` binary on `PATH`, and — when
 neither exists — states plainly that the corpus layer is unavailable and
 points at the install route. It never fabricates scores or substitutes

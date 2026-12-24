@@ -59,7 +59,7 @@ citations:
   - '@type': Citation
     citationType: repository
     citationRole: source
-    title: 'modeled-information-format/mif-docs-plugin — the plugin README and scripts this tutorial walks through'
+    title: 'modeled-information-format/mif-docs-plugin — the README and scripts this tutorial walks through'
     url: https://github.com/modeled-information-format/mif-docs-plugin
 entity:
   name: Get Started with mif-docs
@@ -70,14 +70,27 @@ extensions:
 
 # Get Started with mif-docs
 
+mif-docs is a documentation skill suite, and there are two ways to get its
+skills: the plugin, which installs in Claude Code, GitHub Copilot CLI and
+Codex, and the `mif-mcp` server for any Model Context Protocol (MCP) client.
+The plugin path is being replaced by the `mif-mcp` path. Today the plugin is
+still needed for four skills the server does not serve (`audit-docs`,
+`mif-provenance`, `mif-to-pdf` and `svg-charts`) and for the guard and
+provenance hooks. This tutorial takes the plugin path, in Claude Code, because
+it ends at the guard. For the other, follow
+[Get the skills through mif-mcp](../../how-to/get-the-skills-through-mif-mcp/).
+
 By the end of this tutorial you will have installed the **mif-docs** plugin,
-authored your first MIF document, and watched the plugin's own validator accept
+authored your first Modeled Information Format (MIF) document, and watched the plugin's own validator accept
 it and its fail-closed guard let it through. No prior MIF knowledge is assumed —
 you learn by doing, and you finish with one document that demonstrably passes.
 
 ## Prerequisites
 
-- Claude Code installed, with the `claude` command on your `PATH`.
+- Claude Code installed, with the `claude` command on your `PATH`. The plugin
+  also installs in GitHub Copilot CLI and Codex (the commands are under Step
+  1), but Step 4 of this tutorial needs Claude Code: the guard is a hook
+  documented for Claude Code only.
 - Node.js 20+ installed (`node --version` prints a version) — the validator runs
   on Node.
 
@@ -90,9 +103,23 @@ claude plugin marketplace add modeled-information-format/claude-code-plugins
 claude plugin install mif-docs@modeled-information-format
 ```
 
-You now have **mif-docs** available, which ships 38 genre skills, seven
-substrate skills, and the `doc-set-planner`. The install also registers the
-PostToolUse guard you will meet in Step 4.
+The same marketplace serves two other tools. In GitHub Copilot CLI:
+
+```bash
+copilot plugin marketplace add modeled-information-format/claude-code-plugins
+copilot plugin install mif-docs@modeled-information-format
+```
+
+In Codex:
+
+```bash
+codex plugin marketplace add modeled-information-format/claude-code-plugins
+codex plugin add mif-docs@modeled-information-format
+```
+
+You now have **mif-docs** available, which ships 38 genre skills, eight
+substrate skills, and the `doc-set-planner`: 47 in all. In Claude Code the install also
+registers the PostToolUse guard you will meet in Step 4.
 
 ## Step 2 — Author your first MIF document
 
@@ -149,7 +176,7 @@ JSON-LD — follow the how-to guide. To look up every genre, recipe, and script,
 consult the catalog reference. To understand *why* each document is both a human
 artifact and a machine unit, read the explanation. And when you want semantic
 search over the documents you produce — "which doc covers X?", cross-link
-candidates — install the optional mif-rs tools and meet the `mif-corpus`
+candidates — install the mif-rs tools and meet the `mif-corpus`
 skill. When you want to know that a document's `provenance` block reflects
 what actually happened rather than what the model claims, see [Witness your
 documents' provenance](../../how-to/witness-document-provenance/). Each next step

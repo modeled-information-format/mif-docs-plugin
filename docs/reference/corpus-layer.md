@@ -56,10 +56,10 @@ extensions:
 
 # The Semantic Corpus Layer
 
-The corpus layer is the suite's optional semantic index: MIF documents
+The corpus layer is the suite's semantic index: MIF documents
 embedded into a local vector store and queried by meaning. It is provided by
-the `mif-corpus` substrate skill backed by the mif-rs tools, and it is an
-enhancement — no gate, hook, or genre skill depends on it.
+the `mif-corpus` substrate skill backed by the mif-rs tools. No gate, hook, or
+genre skill depends on it.
 
 ## Store
 
@@ -78,12 +78,18 @@ enhancement — no gate, hook, or genre skill depends on it.
 | Ingest | `ingest_mif_document` | `ingest` | validate, prove round-trip, embed, upsert |
 | Search | `search_documents` | `search` | ranked `(score, id)` list for a text query |
 | Similar | `find_similar_documents` | `find-similar` | ranked list for an ingested id, anchor excluded |
+| Passage | `get_passage` | `get-passage` | one section of an ingested document, as it was written (mif-rs 0.13.0 and later) |
 | Stats | `corpus_stats` | `corpus-stats` | count, embedding dimension, db path |
 | Validate | `validate_mif_document` | `validate` | canonical-schema verdict for a JSON-LD file |
 | Ontology | `resolve_ontology_reference` | `ontology resolve` | three-tier `extends` chain |
 
 Ingest is fail-closed: a document that fails schema validation or the
 lossless round-trip stores nothing.
+
+These are the operations the corpus layer uses. `mif-mcp` has fourteen tools
+in all, among them `ingest_mif_corpus` and `validate_mif_corpus` for a whole
+directory, and it also delivers the mif-docs skills to an MCP client: see
+[Get the skills through mif-mcp](../../how-to/get-the-skills-through-mif-mcp/).
 
 | Operation and release | What `score` is |
 | --- | --- |
@@ -99,7 +105,7 @@ beside the heading, text, and span of the passage that matched.
 
 ## Contracts
 
-- **Optionality** — with neither an `mif-mcp` server nor a `mif-cli` binary
+- **Availability** — with neither an `mif-mcp` server nor a `mif-cli` binary
   available, the corpus layer is unavailable and everything else in the
   plugin works unchanged. Skills state the absence; they never fabricate
   results.

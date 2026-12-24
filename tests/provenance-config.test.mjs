@@ -1,7 +1,7 @@
 // Tests for the mifProvenance config resolver (scripts/lib/provenance-config.mjs).
 //
 // The resolver is the consent surface for the whole mif-provenance helper
-// (ADR-0005), so these tests pin the contract's load-bearing properties:
+// (ADR-005), so these tests pin the contract's load-bearing properties:
 // both directions of the refusal-wins carve-out, the fail-closed posture on
 // malformed input, the all-defaults case, and determinism.
 

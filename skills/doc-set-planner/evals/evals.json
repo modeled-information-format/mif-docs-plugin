@@ -51,7 +51,7 @@
     },
     {
       "id": 4,
-      "prompt": "We need the full AI-ready spec channel for our new billing engine — problem statement, the solution spec, and the architecture with NFRs, all linked.",
+      "prompt": "We need the full spec set a coding agent can build our new billing engine from — problem statement, the solution spec, and the architecture with NFRs, all linked.",
       "expected_output": "Selects the ai-spec recipe: prd, feature-spec, and ai-architecture-doc, with the PRD realized-by the feature spec.",
       "files": [],
       "deterministic_checks": [

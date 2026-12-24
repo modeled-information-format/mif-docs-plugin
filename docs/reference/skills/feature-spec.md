@@ -72,7 +72,7 @@ extensions:
 
 # Skill reference: `feature-spec`
 
-The `feature-spec` skill authors one document genre: a **lightweight, AI-ready
+The `feature-spec` skill authors one document genre: a **lightweight
 feature specification** — a compact, build-ready spec an implementer or coding agent
 can act on directly. This reference describes what that document type is, how the
 skill produces one, when it earns its place, and the provenance and sources behind
@@ -80,7 +80,7 @@ it.
 
 | Property | Value |
 | --- | --- |
-| Authors | A lightweight, AI-ready feature specification |
+| Authors | A lightweight feature specification |
 | Purpose group | Product & feature specs |
 | MIF `conceptType` | `semantic` |
 | Target MIF level | 2 |

@@ -36,7 +36,7 @@ citations:
   - '@type': Citation
     citationType: tool
     citationRole: source
-    title: mif-docs — MIF documentation plugin for Claude Code
+    title: mif-docs — the MIF documentation skill suite
     url: https://github.com/modeled-information-format/mif-docs-plugin
   - '@type': Citation
     citationType: specification
@@ -60,7 +60,7 @@ entity:
   name: mif-docs skills by purpose
   entity_type: reference-document
 extensions:
-  x-skill-count: 46
+  x-skill-count: 47
   x-purpose-group-count: 14
 ---
 
@@ -69,7 +69,8 @@ extensions:
 Every skill the **mif-docs** suite ships, grouped by the job it does rather than
 by the genre it emits. Where the [genre and CLI catalog](../genre-and-cli-catalog/)
 is the terse lookup for scripts, recipes, and exit codes, this reference is the
-**index** to the suite's 46 skills: a one-line orientation per skill, grouped by
+**index** to the suite's 47 skills (38 genre skills, 8 authoring helpers and
+the orchestrator): a one-line orientation per skill, grouped by
 the job it does, with each name linking to its own deep reference doc — what the
 document type is, how the skill produces it, when it is beneficial, and the
 verified provenance and citations behind it. Consult a section; do not read it
@@ -86,7 +87,7 @@ Each skill name links to its full reference doc.
 | Group | Skills | What the group is for |
 | --- | --- | --- |
 | Orchestrator | [`doc-set-planner`](../skills/doc-set-planner/) | Decompose a broad subject into a coordinated document set and reconcile the cross-document graph. |
-| Authoring helpers | [`mif-frontmatter`](../skills/mif-frontmatter/), [`ears-acceptance-criteria`](../skills/ears-acceptance-criteria/), [`mif-validate`](../skills/mif-validate/), [`mif-corpus`](../skills/mif-corpus/), [`mif-provenance`](../skills/mif-provenance/), [`svg-charts`](../skills/svg-charts/), [`mif-to-pdf`](../skills/mif-to-pdf/) | Supply or check the MIF layer, the acceptance criteria, the chart assets, and the PDF rendering that genres ride on. |
+| Authoring helpers | [`mif-frontmatter`](../skills/mif-frontmatter/), [`ears-acceptance-criteria`](../skills/ears-acceptance-criteria/), [`mif-validate`](../skills/mif-validate/), [`mif-corpus`](../skills/mif-corpus/), [`mif-provenance`](../skills/mif-provenance/), [`svg-charts`](../skills/svg-charts/), [`mif-to-pdf`](../skills/mif-to-pdf/), [`audit-docs`](../skills/audit-docs/) | Supply or check the MIF layer, the acceptance criteria, the chart assets, and the PDF rendering that genres ride on, and audit the documents that result. |
 | Diátaxis quadrants | [`diataxis-tutorial`](../skills/diataxis-tutorial/), [`diataxis-how-to`](../skills/diataxis-how-to/), [`diataxis-reference`](../skills/diataxis-reference/), [`diataxis-explanation`](../skills/diataxis-explanation/) | The four user-need modes of product documentation. |
 | Architecture & design | [`arc42-arch-doc`](../skills/arc42-arch-doc/), [`c4-model-diagram`](../skills/c4-model-diagram/), [`google-design-doc`](../skills/google-design-doc/), [`ai-architecture-doc`](../skills/ai-architecture-doc/) | Describe how a system is structured and why. |
 | Decisions & proposals | [`adr`](../skills/adr/), [`engineering`](../skills/engineering/), [`rust-rfc`](../skills/rust-rfc/), [`python-pep`](../skills/python-pep/) | Record one decision, evaluate options before deciding, or propose one change for consensus. |
@@ -167,7 +168,7 @@ document to either output form.
 
 ### `mif-corpus`
 
-Semantic discovery over the suite's MIF documents via the optional mif-rs
+Semantic discovery over the suite's MIF documents via the mif-rs
 tools: ingest docs into a gitignored local vector store, search them by
 meaning, surface find-similar candidates for cross-linking, and report corpus
 statistics.
@@ -177,7 +178,7 @@ statistics.
   targets, or checking coverage before planning a doc set.
 - **Not this when:** proving conformance; that is `mif-validate`, and similarity
   is a suggestion signal, never a gate.
-- **Requires:** the optional `mif-mcp` server or `mif-cli` binary; states
+- **Requires:** the `mif-mcp` server or the `mif-cli` binary; states
   unavailability plainly when neither is installed.
 
 ### `mif-provenance`
@@ -192,7 +193,7 @@ actually touched the document. Trust ceiling: `user_stated` (a local,
 unsigned ledger), stated plainly on every stamp; `confidence` is never
 written. Opt-in, fail-closed consent under the `mifProvenance` settings key,
 where an explicit disable at any scope wins
-([ADR-0005](../../adr/0005-provenance-consent-in-settings-hierarchy/)). New to
+([ADR-005](../../adr/adr-005-provenance-consent-in-settings-hierarchy/)). New to
 this? [Witness your documents' provenance](../../how-to/witness-document-provenance/)
 is the user-facing walk-through.
 
@@ -245,6 +246,23 @@ frontmatter parser living inside this skill.
   this is a metadata-preserving utility conversion, not a layout engine.
 - **Requires:** the `pdf-lib` dependency (pure JS, no native binary, no
   headless browser).
+
+### `audit-docs`
+
+Audits a set of MIF documents against a registry of 17 checks, tiered by where
+each check is decided. Deterministic checks (schema and round-trip, links,
+ontology references, dates, structure, dangling relationship targets) run as
+scripts over the whole set. Three cross-document checks run as one review
+each. Seven per-file judgment checks run in batches, over only the files that
+changed since the last recorded audit.
+
+- **Authors:** an audit report, triage first, with machine-readable findings beside it — never a document genre.
+- **Reach for it when:** a set of MIF documents needs checking for conformance,
+  accuracy, taxonomy alignment or editorial consistency.
+- **Not this when:** one document needs a pass/fail conformance verdict; that
+  is `mif-validate`.
+- **Requires:** the plugin. The skill runs the plugin's node scripts, so the
+  `mif-mcp` server does not serve it.
 
 ## Diátaxis quadrants
 
@@ -426,7 +444,7 @@ criteria.
 
 ### `feature-spec`
 
-A lightweight, AI-ready feature specification — roughly 500–2000 tokens with
+A lightweight feature specification — roughly 500–2000 tokens with
 Overview, EARS acceptance criteria, Design, and Edge Cases, that an implementer or
 coding agent can act on directly.
 

@@ -72,7 +72,7 @@ extensions:
 
 # One Artifact, Two Readers
 
-Every document the **mif-docs** plugin produces is read by two audiences that
+Every document the **mif-docs** suite produces is read by two audiences that
 want incompatible things. A person wants an arc42 architecture document, a
 Diátaxis tutorial, a Keep a Changelog history — a native artifact in its own
 genre, written and read as that genre always was. A machine wants typed fields it

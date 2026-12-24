@@ -1,6 +1,6 @@
 {
   "recipe": "ai-spec",
-  "description": "Decompose a subject into the AI-ready spec channel: problem -> solution -> architecture.",
+  "description": "Decompose a subject into the spec channel a coding agent can build from: problem -> solution -> architecture.",
   "decomposition": "subject -> {prd, feature-spec, ai-architecture-doc}",
   "members": [
     { "skill": "prd", "covers": "problem statement, goals, requirements" },

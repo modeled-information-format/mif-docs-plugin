@@ -75,7 +75,7 @@ summary: >-
   (conformance) modes, so ADRs authored by the plugin never diverge from the org
   standard.
 x-aliases:
-  - ADR-0001
+  - ADR-001
 x-superseded-from-smadr: true
 x-decision-drivers:
   - flagship-genre
@@ -84,7 +84,7 @@ x-decision-drivers:
 x-genre: adr
 ---
 
-# ADR-0001: Align the adr Genre Fully to Structured MADR
+# ADR-001: Align the adr Genre Fully to Structured MADR
 
 ## Status
 
@@ -246,9 +246,9 @@ Mitigations:
 
 ## Related Decisions
 
-- [ADR-0002: Host Ontologies in a Separate Repository][adr-0002] - another reuse
+- [ADR-002: Host Ontologies in a Separate Repository][adr-0002] - another reuse
   of an org-shared, separately maintained source.
-- [ADR-0003: Attested-Delivery Release Pattern][adr-0003] - the release gate that
+- [ADR-003: Attested-Delivery Release Pattern][adr-0003] - the release gate that
   ships the conformant genre.
 
 ## Links
@@ -260,7 +260,7 @@ Mitigations:
 
 - **Date:** 2026-06-30
 - **Source:** mif-docs v0.1.0 genre alignment review
-- **Related ADRs:** ADR-0002, ADR-0003
+- **Related ADRs:** ADR-002, ADR-003
 
 ## Audit
 
@@ -280,6 +280,6 @@ earlier decouple-from-smadr direction was reversed in favor of full alignment.
 **Action Required:** Keep the `adr-smadr` CI job green in both `smadr` and `mif`
 modes for every shipped ADR.
 
-[adr-0002]: https://modeled-information-format.github.io/mif-docs-plugin/adr/0002-host-ontologies-in-a-separate-repo/
-[adr-0003]: https://modeled-information-format.github.io/mif-docs-plugin/adr/0003-attested-delivery-release-pattern/
+[adr-0002]: https://modeled-information-format.github.io/mif-docs-plugin/adr/adr-002-host-ontologies-in-a-separate-repo/
+[adr-0003]: https://modeled-information-format.github.io/mif-docs-plugin/adr/adr-003-attested-delivery-release-pattern/
 [smadr]: https://github.com/modeled-information-format/structured-madr

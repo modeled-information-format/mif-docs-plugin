@@ -86,7 +86,7 @@ jobs:
         run: |
           # The suite documents itself: every doc under docs/ is a full MIF
           # artifact. The project ADRs (docs/adr/, type: adr) are structured-MADR
-          # per ADR-0001 and issue #203 -- corpus.mjs carves them out here and the
+          # per ADR-001 and issue #203 -- corpus.mjs carves them out here and the
           # adr-smadr job below gates them instead. Gate everything else at the
           # level it claims so its provenance/citations cannot rot.
           # list-gated-docs.mjs fails closed (missing directory, empty result)
@@ -153,7 +153,7 @@ jobs:
           mif-level: '3'
           path: skills/adr/templates
           pattern: good.md
-      # The project's own ADRs are type: adr per ADR-0001 (issue #203) and are
+      # The project's own ADRs are type: adr per ADR-001 (issue #203) and are
       # carved out of the mif-validate corpus (scripts/lib/corpus.mjs); this
       # Action is their gate, in the same two modes as the template above.
       # The '*.md' pattern is NON-recursive, so this gate only sees direct

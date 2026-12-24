@@ -73,14 +73,14 @@ summary: >-
   substitution happens until that ledger is empty and the upstream capability
   gaps are closed.
 x-aliases:
-  - ADR-0004
+  - ADR-004
 x-decision-drivers:
   - single-authoritative-verdict
   - fail-closed-determinism
   - convergence-without-blocking
 ---
 
-# ADR-0004: Node Engine Stays Authoritative, Convergence Proven by a Parity Gate
+# ADR-004: Node Engine Stays Authoritative, Convergence Proven by a Parity Gate
 
 ## Status
 
@@ -251,9 +251,9 @@ dependencies in `hooks/` or required CI.
 
 ## Related Decisions
 
-- [ADR-0001: Align the adr Genre Fully to Structured MADR][adr-0001] — the
+- [ADR-001: Align the adr Genre Fully to Structured MADR][adr-0001] — the
   same pattern of delegating a class of validation to its canonical owner.
-- [ADR-0003: Attested-Delivery Release Pattern][adr-0003] — the attestation
+- [ADR-003: Attested-Delivery Release Pattern][adr-0003] — the attestation
   discipline the parity job applies to the binary it downloads.
 
 ## Links
@@ -265,7 +265,7 @@ dependencies in `hooks/` or required CI.
 
 - **Date:** 2026-07-05
 - **Source:** engine-convergence epic review (mif-docs-plugin#30)
-- **Related ADRs:** ADR-0001, ADR-0003
+- **Related ADRs:** ADR-001, ADR-003
 
 ## Audit
 
@@ -287,6 +287,6 @@ docs, 94 agreements, 4 expected disagreements (all mif-rs#38), 0 unexpected,
 **Action Required:** Prune the ledger as upstream fixes land; supersede this
 ADR before any engine substitution in the gates.
 
-[adr-0001]: ../0001-align-adr-genre-to-structured-madr/
-[adr-0003]: ../0003-attested-delivery-release-pattern/
+[adr-0001]: ../adr-001-align-adr-genre-to-structured-madr/
+[adr-0003]: ../adr-003-attested-delivery-release-pattern/
 [mif-rs]: https://github.com/modeled-information-format/mif-rs

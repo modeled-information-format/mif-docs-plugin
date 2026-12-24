@@ -208,7 +208,7 @@ impossible, not merely discouraged.
 ## Consent model
 
 Everything is opt-in and fail-closed, per
-[ADR-0005](../../../adr/0005-provenance-consent-in-settings-hierarchy/): the
+[ADR-005](../../../adr/adr-005-provenance-consent-in-settings-hierarchy/): the
 `mifProvenance` settings key (`capture`, `stamp`) defaults to off at every
 scope, an explicit disable at any scope defeats an enable at every other, and
 a malformed settings file disables rather than enables. The hook-mediated

@@ -57,7 +57,7 @@ never extent. State this ceiling when reporting a stamp result.
 
 ## Consent model
 
-Everything here is opt-in and fail-closed (ADR-0005): capture and stamping
+Everything here is opt-in and fail-closed (ADR-005): capture and stamping
 are off by default, configured under the `mifProvenance` settings key
 (`capture`: true/false, `stamp`: `"auto"`/`"ask"`/`"off"`), and an explicit
 disable at ANY settings scope defeats an enable at every other scope. A

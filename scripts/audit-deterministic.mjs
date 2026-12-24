@@ -175,7 +175,7 @@ for (const file of files) {
 }
 
 // ---------- frontmatter-schema + mif-level-gap ----------
-// ADR carve-out (this repo's ADR-0001, and the gdlc audit's confirmed false
+// ADR carve-out (this repo's ADR-001, and the gdlc audit's confirmed false
 // positive): `type: adr` docs are owned by the structured-madr validator, and
 // this suite's mif-validate keys on conceptType — running it against an ADR
 // reports a conflict that is EXPECTED, not a defect. ADRs are therefore

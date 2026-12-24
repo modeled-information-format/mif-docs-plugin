@@ -64,14 +64,18 @@ extensions:
 # How to Validate and Author a MIF Document
 
 Validate any document for MIF conformance, author a genre document that passes
-the fail-closed guard, and convert a document to JSON-LD. This guide assumes you
-already have the **mif-docs** plugin installed and know what kind of document you
-want to produce.
+the fail-closed guard, and convert a document to JSON-LD. This guide uses the
+node scripts and the guard hook of the **mif-docs** plugin, and assumes you know
+what kind of document you want to produce. If you get the skills from the
+`mif-mcp` server instead, validate with its `validate_mif_document` tool: see
+[Get the skills through mif-mcp](../get-the-skills-through-mif-mcp/).
 
 ## Prerequisites
 
-- The mif-docs plugin installed (`claude plugin install
-  mif-docs@modeled-information-format`).
+- The mif-docs plugin installed (in Claude Code, `claude plugin install
+  mif-docs@modeled-information-format`; the getting-started tutorial has the
+  commands for GitHub Copilot CLI and Codex). The guard this guide mentions is
+  a hook documented for Claude Code only.
 - Network access the first time you validate: `mif-validate` fetches the
   canonical schema itself when its cache is empty. Offline, run
   `npm run hydrate-schema` in the plugin once while you have a connection.

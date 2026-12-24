@@ -13,7 +13,7 @@ import { mkdtempSync, rmSync, writeFileSync, chmodSync } from 'node:fs';
 import { join, dirname, delimiter } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { findOnPath, compareVersions } from '../scripts/lib/doctor.mjs';
+import { findOnPath, compareVersions, servesSkills } from '../scripts/lib/doctor.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -97,7 +97,7 @@ test('compareVersions does not report a local build ahead of the latest release 
   assert.equal(cmp.stale, false);
 });
 
-test('compareVersions returns null when the local version is unknown (mif-mcp has no --version)', () => {
+test('compareVersions returns null when the local version is unknown (--version printed nothing)', () => {
   assert.equal(compareVersions(null, 'v0.6.0'), null);
 });
 
@@ -109,45 +109,66 @@ test('compareVersions returns null on an unparseable version string', () => {
   assert.equal(compareVersions('mif-cli dev-build', 'v0.6.0'), null);
 });
 
-test('the doctor CLI distinguishes a broken mif-cli from mif-mcp\'s expected no-version-output', () => {
-  // Regression: a --version failure must not read the same way for both
-  // binaries. mif-cli normally prints a version, so a failure there is a
-  // real signal (corrupted/incompatible binary); mif-mcp has no --version
-  // output by design (a stdio MCP server, not an interactive CLI), so its
-  // absence is expected and must not be reported as an error.
+test('servesSkills: mif-mcp serves the mif-docs skills from 0.17.0 on', () => {
+  assert.equal(servesSkills('mif-mcp 0.17.0'), true);
+  assert.equal(servesSkills('mif-mcp 0.18.1'), true);
+  assert.equal(servesSkills('mif-mcp 1.0.0'), true);
+  assert.equal(servesSkills('mif-mcp 0.16.0'), false);
+  assert.equal(servesSkills('mif-mcp 0.3.1'), false);
+});
+
+test('servesSkills: no --version output means a release before 0.16.0 or a broken binary, so no skills', () => {
+  assert.equal(servesSkills(null), false);
+  assert.equal(servesSkills(''), false);
+});
+
+test('servesSkills: an unparseable version is unknown, not a verdict', () => {
+  assert.equal(servesSkills('mif-mcp dev-build'), null);
+});
+
+// A stub binary on a scratch PATH: prints `out` on any invocation, or exits
+// 1 with nothing when `out` is null.
+function runDoctorWith(stubs) {
   const scratch = mkdtempSync(join(tmpdir(), 'doctor-test-'));
-  const stub = (name) => {
+  for (const [name, out] of Object.entries(stubs)) {
     const p = join(scratch, name);
-    // Any invocation, --version included, exits non-zero with no stdout --
-    // simulates both a broken mif-cli and the real mif-mcp's behavior.
-    writeFileSync(p, '#!/bin/sh\nexit 1\n');
+    writeFileSync(p, out === null ? '#!/bin/sh\nexit 1\n' : `#!/bin/sh\necho "${out}"\n`);
     chmodSync(p, 0o755);
-  };
-  stub('mif-cli');
-  stub('mif-mcp');
+  }
   try {
-    const r = spawnSync(process.execPath, [join(root, 'scripts/doctor.mjs')], {
+    return spawnSync(process.execPath, [join(root, 'scripts/doctor.mjs')], {
       cwd: root,
       encoding: 'utf8',
       env: { ...process.env, PATH: scratch },
     });
-    assert.equal(r.status, 0);
-    assert.match(r.stdout, /mif-cli:.*VERSION CHECK FAILED/);
-    assert.match(r.stdout, /mif-mcp:.*no version info \(this binary has no --version output by design\)/);
   } finally {
     rmSync(scratch, { recursive: true, force: true });
   }
+}
+
+test('the doctor CLI reads mif-mcp --version and reports a current one without a skills warning', () => {
+  const r = runDoctorWith({ 'mif-cli': 'mif-cli 0.18.1', 'mif-mcp': 'mif-mcp 0.18.1' });
+  assert.equal(r.status, 0);
+  assert.match(r.stdout, /mif-mcp: .* -- mif-mcp 0\.18\.1/);
+  assert.doesNotMatch(r.stdout, /CANNOT SERVE SKILLS/);
+  assert.doesNotMatch(r.stdout, /VERSION CHECK FAILED/);
+  assert.doesNotMatch(r.stdout, /optional/i);
 });
 
-test('the doctor CLI always exits 0, even with an empty PATH', () => {
-  // An empty PATH guarantees both binaries are reported missing -- the worst
-  // case for an advisory tool -- and it must still exit 0, not fail the gate.
-  const r = spawnSync(process.execPath, [join(root, 'scripts/doctor.mjs')], {
-    cwd: root,
-    encoding: 'utf8',
-    env: { ...process.env, PATH: '' },
-  });
-  assert.equal(r.status, 0, `expected exit 0, got ${r.status}: ${r.stderr}`);
-  assert.match(r.stdout, /NOT FOUND on PATH/);
-  assert.match(r.stdout, /advisory and always exits 0/);
+test('the doctor CLI reports a mif-mcp older than 0.17.0 as unable to serve skills', () => {
+  const r = runDoctorWith({ 'mif-cli': 'mif-cli 0.16.0', 'mif-mcp': 'mif-mcp 0.16.0' });
+  assert.equal(r.status, 0);
+  assert.match(r.stdout, /mif-mcp: .* -- mif-mcp 0\.16\.0.*CANNOT SERVE SKILLS.*0\.17\.0 or later/);
+  // mif-cli serves no skills, so it carries no such note at any version.
+  assert.doesNotMatch(r.stdout, /mif-cli:.*SKILLS/);
+});
+
+test('the doctor CLI reports a version failure for either binary, and no skills for a silent mif-mcp', () => {
+  // mif-mcp has printed a version since 0.16.0, so silence is no longer
+  // "by design": it is a release older than that, or a broken binary.
+  const r = runDoctorWith({ 'mif-cli': null, 'mif-mcp': null });
+  assert.equal(r.status, 0);
+  assert.match(r.stdout, /mif-cli:.*VERSION CHECK FAILED/);
+  assert.match(r.stdout, /mif-mcp:.*VERSION CHECK FAILED.*before 0\.16\.0.*CANNOT SERVE SKILLS/);
+  assert.doesNotMatch(r.stdout, /by design/);
 });

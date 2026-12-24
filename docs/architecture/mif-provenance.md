@@ -111,7 +111,7 @@ Four components, one external store:
 
 | Component | Code | Responsibility |
 | --- | --- | --- |
-| Config Resolver | `scripts/lib/provenance-config.mjs` | The single consent surface: deep-merge `mifProvenance` across the settings hierarchy with the refusal-wins carve-out; fail closed on every config error (ADR-0005). |
+| Config Resolver | `scripts/lib/provenance-config.mjs` | The single consent surface: deep-merge `mifProvenance` across the settings hierarchy with the refusal-wins carve-out; fail closed on every config error (ADR-005). |
 | Capture Hooks | `hooks/provenance-{session-start,post-tool-use,session-end}.mjs` | Append witnessed session facts to the ledger; consult the resolver first; fail open on every operational error. |
 | mif-provenance skill | `skills/mif-provenance/` + `scripts/mif-provenance.mjs` + `scripts/lib/provenance-stamp.mjs` | `stamp` (witnessed-only fields, fixed `user_stated` trust policy, never `confidence`) and `verify` (deterministic drift report, never restamps). |
 | Corpus Check | `scripts/provenance-corpus-check.mjs` | Witnessed-vs-asserted coverage by agent and model; byte-idempotent; wired into CI with a run-twice-and-diff gate. |
@@ -184,7 +184,7 @@ a hook-scheduling accident.
 
 | # | Decision | Where recorded |
 | --- | --- | --- |
-| 1 | Consent rides the settings hierarchy under one `mifProvenance` key; refusal wins over every precedence rule; config errors fail closed | [ADR-0005](../../adr/0005-provenance-consent-in-settings-hierarchy/) |
+| 1 | Consent rides the settings hierarchy under one `mifProvenance` key; refusal wins over every precedence rule; config errors fail closed | [ADR-005](../../adr/adr-005-provenance-consent-in-settings-hierarchy/) |
 | 2 | Ledger lives under the repo's own git dir, append-only JSONL, shared-contract with a future commit-trailer consumer | [Ledger contract](../../reference/provenance-ledger/) |
 | 3 | Trust ceiling fixed at `user_stated`; `confidence` never written | [Skill reference](../../reference/skills/mif-provenance/) |
 | 4 | Capture and mediated stamp share one PostToolUse process to make ordering deterministic | This spec, §3 |

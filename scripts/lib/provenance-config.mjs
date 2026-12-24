@@ -1,5 +1,5 @@
 // provenance-config.mjs — the one consent surface for the mif-provenance
-// helper (ADR-0005). Every capture hook and both skill verbs resolve their
+// helper (ADR-005). Every capture hook and both skill verbs resolve their
 // effective configuration through this module; nothing else reads the
 // `mifProvenance` settings key.
 //
