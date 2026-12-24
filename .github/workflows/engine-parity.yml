@@ -1,7 +1,7 @@
 name: engine-parity
 
 # Nightly (and on-demand) verdict-parity check between this repo's node
-# validation engine and the mif-rs Rust engine (ADR-0004: the node engine is
+# validation engine and the mif-rs Rust engine (ADR-004: the node engine is
 # authoritative). Deliberately NON-REQUIRED: it never runs on pull requests,
 # so it can never gate a merge — a parity break is a signal to file/track an
 # upstream mif-rs issue, not to block plugin work. Known, tracked

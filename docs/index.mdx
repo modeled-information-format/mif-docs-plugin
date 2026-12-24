@@ -1,65 +1,55 @@
 ---
 title: mif-docs
-description: A Claude Code documentation skill suite — one skill per document genre over a MIF Level-1 floor, every doc both human-readable and machine-conformant.
+description: A documentation skill suite — one skill per document genre over a Modeled Information Format (MIF) Level-1 floor, every doc both human-readable and machine-conformant. Delivered as a plugin and by the mif-mcp server.
 template: splash
 hero:
   tagline: One skill per document genre. Every doc, two readers — written once, read by a person and a parser.
   image:
     html: |
-      <svg viewBox="0 0 560 440" width="560" height="440" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One artifact, two readers — a single MIF document read as human Markdown and machine JSON-LD, round-tripping losslessly.">
+      <svg class="mif-hero" viewBox="0 0 560 440" width="560" height="440" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One artifact, two readers — a single MIF document read as human Markdown and machine JSON-LD, round-tripping losslessly.">
         <title>One artifact, two readers</title>
         <desc>A single source document fans out to a human-readable Markdown panel (amber) and a machine-parseable JSON-LD panel (cyan), joined by a lossless round-trip, under the chevron-M mark and a mif-validate conformance badge.</desc>
-        <defs>
-          <linearGradient id="mif-field" x1="0" y1="0" x2="560" y2="440" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#0A0D13"/>
-            <stop offset="1" stop-color="#0E121B"/>
-          </linearGradient>
-          <linearGradient id="mif-spine" x1="280" y1="156" x2="280" y2="188" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#E8EEF6" stop-opacity="0"/>
-            <stop offset="1" stop-color="#7C8AA0" stop-opacity="0.6"/>
-          </linearGradient>
-        </defs>
-        <rect width="560" height="440" rx="20" fill="url(#mif-field)"/>
-        <rect x="12" y="12" width="536" height="416" rx="14" fill="none" stroke="#222C3C" stroke-width="1.5"/>
+        <rect class="field" width="560" height="440" rx="20"/>
+        <rect class="frame" x="12" y="12" width="536" height="416" rx="14" stroke-width="1.5"/>
         <g transform="translate(238 30) scale(1.55)" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M6 42 L6 6 L24 29" stroke="#34D3E8"/>
-          <path d="M24 29 L42 6 L42 42" stroke="#F5B642"/>
-          <path d="M24 25.6 L27.4 29 L24 32.4 L20.6 29 Z" fill="#E8EEF6" stroke="none"/>
+          <path class="machine" d="M6 42 L6 6 L24 29"/>
+          <path class="human" d="M24 29 L42 6 L42 42"/>
+          <path class="node" d="M24 25.6 L27.4 29 L24 32.4 L20.6 29 Z" stroke="none"/>
         </g>
-        <text x="356" y="68" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="26" font-weight="700" letter-spacing="0.04em" fill="#E8EEF6">MIF</text>
-        <text x="280" y="114" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" letter-spacing="0.1em" fill="#7C8AA0">ONE SOURCE ARTIFACT</text>
-        <rect x="206" y="124" width="148" height="30" rx="7" fill="#151B27" stroke="#2E3A4D"/>
-        <text x="280" y="143" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#AEBCCF">--- frontmatter ---</text>
-        <path d="M280 154 L280 188" stroke="url(#mif-spine)" stroke-width="2"/>
-        <path d="M280 188 C 280 206, 145 196, 145 214 M280 188 C 280 206, 415 196, 415 214" stroke="#3C4B63" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <text class="primary" x="356" y="68" font-size="26" font-weight="700" letter-spacing="0.04em">MIF</text>
+        <text class="muted" x="280" y="114" text-anchor="middle" font-size="12" letter-spacing="0.1em">ONE SOURCE ARTIFACT</text>
+        <rect class="frame" x="206" y="124" width="148" height="30" rx="7"/>
+        <text class="secondary" x="280" y="143" text-anchor="middle" font-size="12.5">--- frontmatter ---</text>
+        <path class="frame" d="M280 154 L280 188" stroke-width="2"/>
+        <path class="frame" d="M280 188 C 280 206, 145 196, 145 214 M280 188 C 280 206, 415 196, 415 214" stroke-width="1.5" stroke-dasharray="3 4"/>
         <g>
-          <rect x="34" y="214" width="222" height="150" rx="12" fill="#0E121B" stroke="#2E3A4D"/>
-          <path d="M34 226 a12 12 0 0 1 12 -12 h198 a12 12 0 0 1 12 12 v10 h-222 z" fill="#2A2110"/>
-          <circle cx="52" cy="231" r="5" fill="#F5B642"/>
-          <text x="66" y="235" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" font-weight="700" fill="#F5B642">human-readable</text>
-          <text x="48" y="272" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#E8EEF6"># A decision, in prose</text>
-          <rect x="48" y="285" width="180" height="7" rx="3.5" fill="#3C4B63"/>
-          <rect x="48" y="299" width="194" height="7" rx="3.5" fill="#2E3A4D"/>
-          <rect x="48" y="313" width="150" height="7" rx="3.5" fill="#2E3A4D"/>
-          <text x="48" y="346" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="11.5" letter-spacing="0.04em" fill="#7C8AA0">Markdown · a person reads</text>
+          <rect class="frame" x="34" y="214" width="222" height="150" rx="12"/>
+          <path d="M34 226 a12 12 0 0 1 12 -12 h198 a12 12 0 0 1 12 12 v10 h-222 z" style="fill: var(--mif-human); fill-opacity: 0.14"/>
+          <circle cx="52" cy="231" r="5" style="fill: var(--mif-human)"/>
+          <text class="human-text" x="66" y="235" font-size="13" font-weight="700">human-readable</text>
+          <text class="primary promise" x="48" y="272" font-size="15" font-weight="700"># A decision, in prose</text>
+          <rect x="48" y="285" width="180" height="7" rx="3.5" style="fill: var(--sl-color-gray-4)"/>
+          <rect x="48" y="299" width="194" height="7" rx="3.5" style="fill: var(--sl-color-gray-5)"/>
+          <rect x="48" y="313" width="150" height="7" rx="3.5" style="fill: var(--sl-color-gray-5)"/>
+          <text class="muted" x="48" y="346" font-size="11.5" letter-spacing="0.04em">Markdown · a person reads</text>
         </g>
         <g>
-          <rect x="304" y="214" width="222" height="150" rx="12" fill="#0E121B" stroke="#2E3A4D"/>
-          <path d="M304 226 a12 12 0 0 1 12 -12 h198 a12 12 0 0 1 12 12 v10 h-222 z" fill="#0A2630"/>
-          <circle cx="322" cy="231" r="5" fill="#34D3E8"/>
-          <text x="336" y="235" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" font-weight="700" fill="#34D3E8">machine-parseable</text>
-          <text x="318" y="270" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#7C8AA0">{</text>
-          <text x="332" y="288" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5"><tspan fill="#34D3E8">"@type"</tspan><tspan fill="#7C8AA0">: </tspan><tspan fill="#F5B642">"Decision"</tspan><tspan fill="#7C8AA0">,</tspan></text>
-          <text x="332" y="306" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5"><tspan fill="#34D3E8">"entity"</tspan><tspan fill="#7C8AA0">: </tspan><tspan fill="#AEBCCF">{ … }</tspan></text>
-          <text x="318" y="324" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#7C8AA0">}</text>
-          <text x="318" y="346" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="11.5" letter-spacing="0.04em" fill="#7C8AA0">JSON-LD · a parser resolves</text>
+          <rect class="frame" x="304" y="214" width="222" height="150" rx="12"/>
+          <path d="M304 226 a12 12 0 0 1 12 -12 h198 a12 12 0 0 1 12 12 v10 h-222 z" style="fill: var(--mif-machine); fill-opacity: 0.14"/>
+          <circle cx="322" cy="231" r="5" style="fill: var(--mif-machine)"/>
+          <text class="machine-text" x="336" y="235" font-size="13" font-weight="700">machine-parseable</text>
+          <text class="muted" x="318" y="270" font-size="12.5">{</text>
+          <text x="332" y="288" font-size="12.5"><tspan class="machine-text">"@type"</tspan><tspan class="muted">: </tspan><tspan class="human-text">"Decision"</tspan><tspan class="muted">,</tspan></text>
+          <text x="332" y="306" font-size="12.5"><tspan class="machine-text">"entity"</tspan><tspan class="muted">: </tspan><tspan class="secondary">{ … }</tspan></text>
+          <text class="muted" x="318" y="324" font-size="12.5">}</text>
+          <text class="muted" x="318" y="346" font-size="11.5" letter-spacing="0.04em">JSON-LD · a parser resolves</text>
         </g>
-        <path d="M256 300 L304 300" stroke="#7C8AA0" stroke-width="1.5"/>
-        <path d="M268 294 L256 300 L268 306" stroke="#F5B642" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M292 294 L304 300 L292 306" stroke="#34D3E8" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-        <rect x="156" y="386" width="248" height="30" rx="15" fill="#0B2618" stroke="#34C77B" stroke-opacity="0.5"/>
-        <circle cx="178" cy="401" r="4.5" fill="#34C77B"/>
-        <text x="194" y="405" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" letter-spacing="0.02em"><tspan fill="#34C77B">mif-validate</tspan><tspan fill="#AEBCCF"> · lossless round-trip · L1→L3</tspan></text>
+        <path class="frame" d="M256 300 L304 300" stroke-width="1.5"/>
+        <path class="human" d="M268 294 L256 300 L268 306" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+        <path class="machine" d="M292 294 L304 300 L292 306" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+        <rect x="100" y="386" width="360" height="30" rx="15" style="fill: var(--mif-valid); fill-opacity: 0.12; stroke: var(--mif-valid); stroke-opacity: 0.5"/>
+        <circle cx="122" cy="401" r="4.5" style="fill: var(--mif-valid)"/>
+        <text x="136" y="405" font-size="11.5" letter-spacing="0.02em"><tspan style="fill: var(--mif-valid)">mif-validate</tspan><tspan class="secondary"> · lossless round-trip · L1→L3</tspan></text>
       </svg>
   actions:
     - text: Get started
@@ -78,9 +68,23 @@ hero:
       link: https://modeled-information-format.github.io/
       icon: external
       variant: minimal
+    - text: Specification
+      link: https://mif-spec.dev/
+      icon: external
+      variant: minimal
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+mif-docs is a documentation skill suite over the Modeled Information Format
+(MIF). Its skills are delivered two ways: as a plugin installed in Claude Code,
+and by the `mif-mcp` server to any Model Context Protocol (MCP) client that
+supports the MCP skills extension. Pick the one your client takes.
+
+<CardGrid>
+  <LinkCard title="Get the skills as a plugin" href="tutorials/getting-started/" description="For Claude Code. Install the plugin from the org marketplace: every skill, the node scripts, and the fail-closed guard hook." />
+  <LinkCard title="Get the skills through mif-mcp" href="how-to/get-the-skills-through-mif-mcp/" description="For any MCP client. Register the mif-mcp server: it delivers the skills over the MCP skills extension, with fourteen tools to validate and search what you write." />
+</CardGrid>
 
 These docs follow the [Diátaxis](https://diataxis.fr/) framework — four modes, each
 matched to a different need — plus the architecture, the decision records, and the
@@ -95,6 +99,6 @@ validated by `mif-validate`: the same artifact a person reads and a parser resol
   <LinkCard title="Explanation" href="explanation/one-artifact-two-readers/" description="Understanding-oriented. Why each document is at once a human artifact and a machine-conformant unit." />
   <LinkCard title="Witness your documents' provenance" href="how-to/witness-document-provenance/" description="Task-oriented. Turn on hook-observed provenance, watch it appear, and know what to do when a document looks wrong — opt-in, and your 'no' always wins." />
   <LinkCard title="Architecture" href="architecture/arc42/" description="The suite's own arc42 and C4 architecture — how the engine, genres, and MIF substrate fit together." />
-  <LinkCard title="Decisions (ADRs)" href="adr/0001-align-adr-genre-to-structured-madr/" description="The architecture decision records — the context and consequences behind each choice." />
+  <LinkCard title="Decisions (ADRs)" href="adr/adr-001-align-adr-genre-to-structured-madr/" description="The architecture decision records — the context and consequences behind each choice." />
   <LinkCard title="MIF ecosystem docs" href="https://modeled-information-format.github.io/docs/" description="The broader MIF ecosystem documentation, served at the org root. The normative spec lives at mif-spec.dev." />
 </CardGrid>

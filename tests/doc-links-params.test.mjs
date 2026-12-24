@@ -410,3 +410,27 @@ test('checkAll fails closed by default on a README/index collision, and reports 
     assert.equal(collision.target, null);
   });
 });
+
+// Decision records are named ADR-NNN-kebab-title.md (org style guide). The
+// docs loader slugs an entry id, which lower-cases it, so the route is the
+// lower-cased file name. The exemption is that one shape and nothing wider.
+test('a decision record named ADR-NNN-kebab-title maps to its lower-cased route', () => {
+  assert.equal(
+    routeForDocFile('docs/adr/ADR-004-node-engine-authoritative.md'),
+    '/mif-docs-plugin/adr/adr-004-node-engine-authoritative/',
+  );
+  assert.deepEqual(checkKebabCase(['docs/adr/ADR-004-node-engine-authoritative.md'], {}), []);
+});
+
+test('the ADR file-name exemption does not reach other uppercase names or directories', () => {
+  assert.deepEqual(checkKebabCase(['docs/adr/ADR-4-short-number.md'], {}), [
+    'docs/adr/ADR-4-short-number.md: path segment "ADR-4-short-number" is not lowercase-kebab-case',
+  ]);
+  assert.deepEqual(checkKebabCase(['docs/adr/Adr-004-mixed-case.md'], {}), [
+    'docs/adr/Adr-004-mixed-case.md: path segment "Adr-004-mixed-case" is not lowercase-kebab-case',
+  ]);
+  assert.deepEqual(checkKebabCase(['docs/ADR-004-a-folder/page.md'], {}), [
+    'docs/ADR-004-a-folder/page.md: path segment "ADR-004-a-folder" is not lowercase-kebab-case',
+  ]);
+  assert.equal(routeForDocFile('docs/adr/0001-foo.md'), '/mif-docs-plugin/adr/0001-foo/');
+});

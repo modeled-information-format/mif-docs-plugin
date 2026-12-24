@@ -82,7 +82,7 @@ test('a `.md`-suffixed inline link is reported not-found, even at the right dept
 
 test('a `.md`-suffixed reference-style [label]: target definition is reported not-found', () => {
   // The exact coverage gap a naive inline-link-only extractor would miss --
-  // idiomatic in this repo's docs/adr/0004 and docs/adr/0005.
+  // idiomatic in this repo's docs/adr/ADR-004 and docs/adr/ADR-005.
   withScratchDocs(
     {
       'docs/three.md': '# Three\n\nSee [ref] for more.\n\n[ref]: ../two.md\n',

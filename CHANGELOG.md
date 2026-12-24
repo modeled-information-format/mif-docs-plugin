@@ -55,12 +55,43 @@ extensions:
 
 # Changelog
 
-All notable changes to the **mif-docs** Claude Code plugin are documented here.
+All notable changes to **mif-docs**, the documentation skill suite, are documented here.
 The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Added
+
+- **Docs**: `docs/how-to/get-the-skills-through-mif-mcp.md`, a how-to for
+  getting the skills in any Model Context Protocol (MCP) client from the
+  `mif-mcp` server, which has delivered them over the MCP skills extension
+  since its 0.17.0.
+- **Repository**: `CONTRIBUTING.md`, `.editorconfig` and `.markdownlint.json`
+  (the last two copied unchanged from the org's `.github` repository), and a
+  `style-gate` workflow that runs the org style check on pull requests.
+
+### Changed
+
+- **Docs**: the README and the site describe mif-docs as a documentation skill
+  suite with two delivery paths of equal standing: the plugin for Claude Code,
+  and the `mif-mcp` server for any MCP client. `mif-mcp` is no longer called an
+  optional add-on with six tools: it has fourteen, and it delivers the skills.
+- **Docs**: `docs/how-to/install-the-optional-mif-mcp-server.md` is now
+  `docs/how-to/install-mif-mcp-and-mif-cli.md`. Its page on the site moved with
+  it.
+- **Docs**: the five decision records are named `ADR-NNN-kebab-title.md`
+  (`docs/adr/ADR-001-…` to `ADR-005-…`) and are cited as ADR-001 to ADR-005.
+  Their pages on the site moved from `/adr/0001-…/` to `/adr/adr-001-…/`.
+- **`check-doc-links`**: a decision record named `ADR-NNN-kebab-title.md` is
+  accepted, and its route is the lower-cased file name, as the site serves it.
+- **Site**: `mif-brand.css` is the org's canonical stylesheet, with a
+  `mif-brand.css.lock` beside it; the home page's hero image takes its colors
+  from the stylesheet, so it follows the light theme; the "MIF ecosystem"
+  sidebar group lists the org's current sites.
+- **Lint**: the markdownlint rules are the org's canonical ones. The repo's own
+  100-character line limit (MD013) is no longer enforced.
 
 ## [0.12.1] - 2026-12-18
 

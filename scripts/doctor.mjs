@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // doctor.mjs -- advisory check for the optional mif-rs tools (mif-cli, mif-mcp).
 //
-// Both binaries are an OPTIONAL enhancement (ADR-0004 keeps the Node engine
+// Both binaries are an OPTIONAL enhancement (ADR-004 keeps the Node engine
 // authoritative); this script never fails the build or gate sequence, it
 // only reports what it finds. Surfaced by mif-docs-plugin#39: the mif-mcp
 // MCP connector failed with "Executable not found in $PATH" with no earlier
@@ -23,7 +23,7 @@ const BINARIES = [
   { name: "mif-mcp", hasVersionFlag: false },
 ];
 const REPO = "modeled-information-format/mif-rs";
-const INSTALL_HOWTO = "docs/how-to/install-the-optional-mif-mcp-server.md";
+const INSTALL_HOWTO = "docs/how-to/install-mif-mcp-and-mif-cli.md";
 
 function localVersion(path) {
   try {

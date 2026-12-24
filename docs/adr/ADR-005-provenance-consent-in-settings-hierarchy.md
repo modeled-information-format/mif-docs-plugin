@@ -76,14 +76,14 @@ summary: >-
   only non-refusal values, an explicit disable at any scope defeats enablement at
   every other scope, and configuration errors fail closed to disabled.
 x-aliases:
-  - ADR-0005
+  - ADR-005
 x-decision-drivers:
   - consent-before-observation
   - fail-closed-misconfiguration
   - no-novel-config-surface
 ---
 
-# ADR-0005: Provenance Consent Rides the Settings Hierarchy, and Refusal Wins
+# ADR-005: Provenance Consent Rides the Settings Hierarchy, and Refusal Wins
 
 ## Status
 
@@ -265,7 +265,7 @@ outside the resolver reading the `mifProvenance` key.
 
 ## Related Decisions
 
-- [ADR-0004: Node Engine Stays Authoritative, Convergence Proven by a Parity
+- [ADR-004: Node Engine Stays Authoritative, Convergence Proven by a Parity
   Gate][adr-0004] — the same no-model-in-the-path determinism discipline this
   decision applies to configuration resolution.
 
@@ -280,7 +280,7 @@ outside the resolver reading the `mifProvenance` key.
 
 - **Date:** 2026-07-11
 - **Source:** the mif-provenance Epic (mif-docs-plugin#63, Story #64)
-- **Related ADRs:** ADR-0004
+- **Related ADRs:** ADR-004
 
 ## Audit
 
@@ -302,6 +302,6 @@ consulting the resolver before any observation I/O.
 scopes (an enterprise layer would need an explicit place in the refusal
 ordering — which, per this decision, is "refusal wins from there too").
 
-[adr-0004]: ../0004-node-engine-authoritative-with-parity-gate/
+[adr-0004]: ../adr-004-node-engine-authoritative-with-parity-gate/
 [ledger]: ../../reference/provenance-ledger/
 [skill-ref]: ../../reference/skills/mif-provenance/

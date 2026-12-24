@@ -100,6 +100,13 @@ export function listDocFiles(opts = {}) {
 
 const KEBAB_SEGMENT = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
+// The one file name with uppercase letters the route model accepts: a
+// decision record, `ADR-NNN-kebab-title`, as the org style guide names them.
+// Starlight's docs loader slugs an entry id, which lower-cases it, so
+// docs/adr/ADR-004-foo.md is served at /adr/adr-004-foo/ -- routeForDocFile
+// lower-cases exactly this shape and nothing else.
+const ADR_BASENAME = /^ADR-[0-9]{3}-[a-z0-9]+(-[a-z0-9]+)*$/;
+
 function relUnderRoot(file, docsRoot) {
   const prefix = `${docsRoot}/`;
   return file.startsWith(prefix) ? file.slice(prefix.length) : file;
@@ -138,6 +145,9 @@ export function checkKebabCase(files, opts = {}) {
       // fail loud, or a route like /adr/README/foo/ reaches the model
       // unflagged (issue #213 review follow-up, round 1).
       if (isReadmeIndexFile && i === lastIndex) return;
+      // A decision record's own file name (see ADR_BASENAME); a directory of
+      // that shape still fails.
+      if (i === lastIndex && ADR_BASENAME.test(seg)) return;
       if (!KEBAB_SEGMENT.test(seg)) {
         problems.push(`${f}: path segment "${seg}" is not lowercase-kebab-case`);
       }
@@ -148,12 +158,15 @@ export function checkKebabCase(files, opts = {}) {
 
 // docs/architecture/mif-provenance.md -> /mif-docs-plugin/architecture/mif-provenance/
 // docs/index.mdx                      -> /mif-docs-plugin/
+// docs/adr/ADR-004-foo.md             -> /mif-docs-plugin/adr/adr-004-foo/
 // docs/adr/README.md                  -> /mif-docs-plugin/adr/  (only with readmeAsIndex: true)
 // docs/README.md                      -> /mif-docs-plugin/README/  (a docs-ROOT README is
 //                                        never the index, with or without readmeAsIndex)
 export function routeForDocFile(file, opts = {}) {
   const { docsRoot, siteBase, readmeAsIndex } = normalizeOptions(opts);
-  const rel = relUnderRoot(file, docsRoot).replace(/\.mdx?$/, "");
+  const raw = relUnderRoot(file, docsRoot).replace(/\.mdx?$/, "");
+  const cut = raw.lastIndexOf("/") + 1;
+  const rel = ADR_BASENAME.test(raw.slice(cut)) ? raw.slice(0, cut) + raw.slice(cut).toLowerCase() : raw;
   // README-as-index is a SUBDIRECTORY convention only -- a docs-root
   // README.md gets its own ordinary route (e.g. /readme/), never the site
   // root, which already belongs to index.md/mdx. `/README$/i` (requires a
@@ -300,7 +313,7 @@ function extractMarkdownLinks(text) {
 }
 
 // Reference-style link definitions: [label]: target -- idiomatic in this
-// repo's ADRs (docs/adr/0004, docs/adr/0005) and NOT handled by a naive
+// repo's ADRs (docs/adr/ADR-004, docs/adr/ADR-005) and NOT handled by a naive
 // inline-link-only extractor, which is exactly the coverage gap that made
 // this a live 404 class.
 function extractReferenceDefs(text) {

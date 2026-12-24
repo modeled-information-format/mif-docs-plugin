@@ -36,7 +36,7 @@ citations:
   - '@type': Citation
     citationType: tool
     citationRole: source
-    title: mif-docs — MIF documentation plugin for Claude Code
+    title: mif-docs — the MIF documentation skill suite
     url: https://github.com/modeled-information-format/mif-docs-plugin
   - '@type': Citation
     citationType: specification
@@ -167,7 +167,7 @@ document to either output form.
 
 ### `mif-corpus`
 
-Semantic discovery over the suite's MIF documents via the optional mif-rs
+Semantic discovery over the suite's MIF documents via the mif-rs
 tools: ingest docs into a gitignored local vector store, search them by
 meaning, surface find-similar candidates for cross-linking, and report corpus
 statistics.
@@ -177,7 +177,7 @@ statistics.
   targets, or checking coverage before planning a doc set.
 - **Not this when:** proving conformance; that is `mif-validate`, and similarity
   is a suggestion signal, never a gate.
-- **Requires:** the optional `mif-mcp` server or `mif-cli` binary; states
+- **Requires:** the `mif-mcp` server or the `mif-cli` binary; states
   unavailability plainly when neither is installed.
 
 ### `mif-provenance`
@@ -192,7 +192,7 @@ actually touched the document. Trust ceiling: `user_stated` (a local,
 unsigned ledger), stated plainly on every stamp; `confidence` is never
 written. Opt-in, fail-closed consent under the `mifProvenance` settings key,
 where an explicit disable at any scope wins
-([ADR-0005](../../adr/0005-provenance-consent-in-settings-hierarchy/)). New to
+([ADR-005](../../adr/adr-005-provenance-consent-in-settings-hierarchy/)). New to
 this? [Witness your documents' provenance](../../how-to/witness-document-provenance/)
 is the user-facing walk-through.
 
@@ -426,7 +426,7 @@ criteria.
 
 ### `feature-spec`
 
-A lightweight, AI-ready feature specification — roughly 500–2000 tokens with
+A lightweight feature specification — roughly 500–2000 tokens with
 Overview, EARS acceptance criteria, Design, and Edge Cases, that an implementer or
 coding agent can act on directly.
 

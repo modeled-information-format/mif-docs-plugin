@@ -72,7 +72,7 @@ summary: >-
   artifact, so there is one authoritative ontology with no committed duplicate to
   drift.
 x-aliases:
-  - ADR-0002
+  - ADR-002
 x-superseded-from-smadr: true
 x-decision-drivers:
   - shared-corpus
@@ -83,7 +83,7 @@ x-hydration:
   - release-vendored
 ---
 
-# ADR-0002: Host Ontologies in a Separate Repository
+# ADR-002: Host Ontologies in a Separate Repository
 
 ## Status
 
@@ -243,9 +243,9 @@ Mitigations:
 
 ## Related Decisions
 
-- [ADR-0001: Align the adr Genre Fully to Structured MADR][adr-0001] - another
+- [ADR-001: Align the adr Genre Fully to Structured MADR][adr-0001] - another
   reuse of an org-maintained, separately validated source.
-- [ADR-0003: Attested-Delivery Release Pattern][adr-0003] - the release that
+- [ADR-003: Attested-Delivery Release Pattern][adr-0003] - the release that
   vendors the ontology into the verified artifact.
 
 ## Links
@@ -257,7 +257,7 @@ Mitigations:
 
 - **Date:** 2026-06-30
 - **Source:** mif-docs v0.1.0 ontology-sourcing review
-- **Related ADRs:** ADR-0001, ADR-0003
+- **Related ADRs:** ADR-001, ADR-003
 
 ## Audit
 
@@ -277,6 +277,6 @@ ontology stays in the sibling repo, hydrated at dev and vendored at release.
 **Action Required:** Keep `validate-ontology` wired as the release gate and out
 of routine push CI.
 
-[adr-0001]: https://modeled-information-format.github.io/mif-docs-plugin/adr/0001-align-adr-genre-to-structured-madr/
-[adr-0003]: https://modeled-information-format.github.io/mif-docs-plugin/adr/0003-attested-delivery-release-pattern/
+[adr-0001]: https://modeled-information-format.github.io/mif-docs-plugin/adr/adr-001-align-adr-genre-to-structured-madr/
+[adr-0003]: https://modeled-information-format.github.io/mif-docs-plugin/adr/adr-003-attested-delivery-release-pattern/
 [ontologies]: https://github.com/modeled-information-format/ontologies

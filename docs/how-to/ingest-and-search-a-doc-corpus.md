@@ -63,9 +63,9 @@ candidates, "which doc covers X?".
 
 ## Prerequisites
 
-- The optional mif-rs tooling: either the `mif-mcp` MCP server connected in
-  your session, or the `mif-cli` binary on `PATH`. The
-  [install how-to](../install-the-optional-mif-mcp-server/) covers both
+- The mif-rs tooling: either the `mif-mcp` MCP server connected in
+  your client, or the `mif-cli` binary on `PATH`. The
+  [install how-to](../install-mif-mcp-and-mif-cli/) covers both
   routes — attested release binaries verified with `gh attestation verify`,
   or `cargo install mif-cli mif-mcp`.
 - Network access for the first run only — the embedding model downloads into

@@ -85,7 +85,7 @@ summary: >-
   provenance, fail-closed verified before upload; modeled on
   research-harness-template, every action SHA-pinned via the central pin-check.
 x-aliases:
-  - ADR-0003
+  - ADR-003
 x-superseded-from-smadr: true
 x-decision-drivers:
   - supply-chain-integrity
@@ -96,7 +96,7 @@ x-signer-workflow: .github/workflows/release.yml
 x-verify-command: gh attestation verify --signer-workflow
 ---
 
-# ADR-0003: Adopt the Attested-Delivery Release Pattern
+# ADR-003: Adopt the Attested-Delivery Release Pattern
 
 ## Status
 
@@ -281,9 +281,9 @@ Mitigations:
 
 ## Related Decisions
 
-- [ADR-0001: Align the adr Genre Fully to Structured MADR][adr-0001] - the genre
+- [ADR-001: Align the adr Genre Fully to Structured MADR][adr-0001] - the genre
   whose conformant output this pipeline ships.
-- [ADR-0002: Host Ontologies in a Separate Repository][adr-0002] - the ontology
+- [ADR-002: Host Ontologies in a Separate Repository][adr-0002] - the ontology
   vendored into the attested artifact.
 - [Runbook: Cut an Attested Release][runbook] - the operational procedure that
   executes this pattern.
@@ -297,7 +297,7 @@ Mitigations:
 
 - **Date:** 2026-06-30
 - **Source:** mif-docs v0.1.0 release-architecture review
-- **Related ADRs:** ADR-0001, ADR-0002
+- **Related ADRs:** ADR-001, ADR-002
 
 ## Audit
 
@@ -317,7 +317,7 @@ releases use the attested-delivery pattern with a fail-closed verify gate.
 **Action Required:** Keep `pin-check` green and the `gh attestation verify`
 gate fail-closed before every upload.
 
-[adr-0001]: https://modeled-information-format.github.io/mif-docs-plugin/adr/0001-align-adr-genre-to-structured-madr/
-[adr-0002]: https://modeled-information-format.github.io/mif-docs-plugin/adr/0002-host-ontologies-in-a-separate-repo/
+[adr-0001]: https://modeled-information-format.github.io/mif-docs-plugin/adr/adr-001-align-adr-genre-to-structured-madr/
+[adr-0002]: https://modeled-information-format.github.io/mif-docs-plugin/adr/adr-002-host-ontologies-in-a-separate-repo/
 [runbook]: https://github.com/modeled-information-format/mif-docs-plugin/blob/main/docs/runbooks/cut-an-attested-release.md
 [attest]: https://github.com/actions/attest-build-provenance

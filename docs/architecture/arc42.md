@@ -66,11 +66,16 @@ extensions:
 
 ## 1. Introduction and Goals
 
-mif-docs is a Claude Code plugin (v0.1.0, repo
+mif-docs is a documentation skill suite (repo
 `modeled-information-format/mif-docs-plugin`, MIT) that ships one authoring skill
-per documentation genre and makes every document it produces a MIF (Modeled
-Information Format) conformant artifact. The plugin documents itself with its own
-skills — this arc42 document is one such artifact.
+per documentation genre and makes every document it produces a Modeled
+Information Format (MIF) conformant artifact. The skills reach an author two
+ways: as a plugin installed in Claude Code, and from the `mif-mcp` server of the
+mif-rs project, which delivers them to any Model Context Protocol (MCP) client
+over the MCP skills extension. This document describes the plugin: the skills,
+the node scripts, the guard hook and the release pipeline in this repository.
+The suite documents itself with its own skills — this arc42 document is one such
+artifact.
 
 Top quality goals:
 

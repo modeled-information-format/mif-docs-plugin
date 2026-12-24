@@ -107,7 +107,7 @@ into a coherent set.
 | Recipe | Produces |
 | --- | --- |
 | diataxis | The four Diátaxis quadrants — tutorial, how-to, reference, explanation |
-| ai-spec | An AI-ready spec — feature spec plus an AI-architecture doc and EARS criteria |
+| ai-spec | A spec a coding agent can build from — feature spec plus an AI-architecture doc and EARS criteria |
 | kiro | The AWS Kiro three-document set — requirements.md, design.md, tasks.md |
 | architecture | An architecture set — arc42 and/or C4 with an ADR decision log |
 

@@ -90,8 +90,8 @@ This is the `ai-spec` recipe done by hand, so you understand what the
 
 ## Step 1 — Write the feature spec
 
-Invoke the `feature-spec` skill on the feature. It produces a lightweight,
-AI-ready specification — an Overview, EARS acceptance criteria, a Design section,
+Invoke the `feature-spec` skill on the feature. It produces a lightweight
+specification a coding agent can act on — an Overview, EARS acceptance criteria, a Design section,
 and Edge Cases:
 
 ```text

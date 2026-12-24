@@ -1,6 +1,6 @@
 name: release
 
-# Attested delivery for the mif-docs Claude Code plugin.
+# Attested delivery for mif-docs, the documentation skill suite.
 #
 # The release artifact is a REPRODUCIBLE source tarball built with `git archive`
 # from the tagged commit tree (no build toolchain, deterministic bytes), attested

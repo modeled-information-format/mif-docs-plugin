@@ -35,7 +35,7 @@ citations:
   - '@type': Citation
     citationType: tool
     citationRole: source
-    title: mif-docs — MIF documentation plugin for Claude Code
+    title: mif-docs — the MIF documentation skill suite
     url: https://github.com/modeled-information-format/mif-docs-plugin
   - '@type': Citation
     citationType: specification
@@ -70,7 +70,7 @@ extensions:
 
 # mif-docs genre and CLI catalog
 
-An exhaustive lookup for the **mif-docs v0.5.0** plugin: every skill it ships,
+An exhaustive lookup for the **mif-docs** documentation skill suite: every skill it ships,
 every doc-set recipe, and every script in `scripts/` with its arguments and exit
 behavior. Consult an entry; do not read this end to end.
 
@@ -96,7 +96,7 @@ Each genre ships `good-l1.md` (L1 floor), `good.md` (target level), `bad.md`, an
 | `sre-runbook` | Tactical step-by-step incident runbook | `procedural` | 2 |
 | `playbook` | Strategic multi-incident operations playbook | `procedural` | 3 |
 | `prd` | Product Requirements Document | `semantic` | 3 |
-| `feature-spec` | Lightweight AI-ready feature specification | `semantic` | 2 |
+| `feature-spec` | Lightweight feature specification a coding agent can act on | `semantic` | 2 |
 | `ai-architecture-doc` | Composite AI-spec architecture document | `semantic` | 3 |
 | `kiro-requirements` | Kiro `requirements.md` (user stories + EARS) | `semantic` | 3 |
 | `kiro-design` | Kiro `design.md` (technical design) | `semantic` | 3 |
@@ -130,7 +130,7 @@ that every genre rides on, plus the multi-document engine.
 | `mif-frontmatter` | Author MIF Level 1–3 frontmatter for any document, climbing L1→L3 as detail allows. |
 | `ears-acceptance-criteria` | Turn a requirement or driver into an EARS-notation acceptance criterion. |
 | `mif-validate` | Deterministically prove a document is MIF-conformant and convert between forms. |
-| `mif-corpus` | Semantically index and query MIF docs via the optional mif-rs tools; suggestion signal, never a gate. |
+| `mif-corpus` | Semantically index and query MIF docs via the mif-rs tools (`mif-mcp` or `mif-cli`); suggestion signal, never a gate. |
 | `mif-provenance` | Stamp hook-witnessed provenance into frontmatter and verify blocks against the session ledger; witnessed, never asserted. |
 | `svg-charts` | Generate a standalone `.svg` chart file (and its `<img>` embed line) for cases beyond Mermaid's documented range. |
 | `mif-to-pdf` | Convert a MIF JSON-LD document to PDF, embedding every frontmatter field as PDF metadata (Info dictionary + a custom lossless XMP packet). |
@@ -145,7 +145,7 @@ recipe names its member genres and the cross-document relationship graph that
 | Recipe | Decomposes into |
 | --- | --- |
 | `diataxis` | tutorial + how-to + reference + explanation |
-| `ai-spec` | AI-ready specification set (feature-spec + ai-architecture-doc + EARS criteria) |
+| `ai-spec` | Specification set a coding agent can build from (feature-spec + ai-architecture-doc + EARS criteria) |
 | `kiro` | Kiro three-document set: requirements + design + tasks |
 | `architecture` | Architecture set: arc42 + C4 + ADRs |
 
@@ -172,7 +172,7 @@ Every script is fail-closed: any failure exits non-zero.
 
 ### Which engine is authoritative
 
-The **node engine is authoritative** for every gate in this suite (ADR-0004):
+The **node engine is authoritative** for every gate in this suite (ADR-004):
 `mif-validate`, the CI validation jobs, and the fail-closed write guard all
 run `scripts/lib/projection.mjs`. The mif-rs Rust engine is compared against
 it by the non-required nightly `engine-parity` workflow; a disagreement is

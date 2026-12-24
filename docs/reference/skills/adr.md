@@ -103,7 +103,7 @@ behind it.
 An ADR records one architecturally significant decision: a choice that is costly
 to change, shapes structure or dependencies, or constrains future work. The genre
 is the plugin's flagship, and per the suite's own accepted decision record —
-[ADR-0001](../../../adr/0001-align-adr-genre-to-structured-madr/) — it is aligned
+[ADR-001](../../../adr/adr-001-align-adr-genre-to-structured-madr/) — it is aligned
 **fully** to **Structured MADR** (`structured-madr`), the
 `modeled-information-format` org's canonical ADR format, built on the open
 [MADR](https://adr.github.io/madr/) template. A Structured MADR document names the
@@ -168,7 +168,7 @@ operational familiarity), weighs the options (direct HTTP, shared database, a
 message broker) with the risks of each, then records the decision: a broker,
 accepted because it decouples deploys at the cost of new operational surface. The
 consequences section states the tradeoff plainly. The suite's own
-[ADR-0001](../../../adr/0001-align-adr-genre-to-structured-madr/) is itself a
+[ADR-001](../../../adr/adr-001-align-adr-genre-to-structured-madr/) is itself a
 worked example of the genre.
 
 ## Provenance & citations
@@ -178,14 +178,14 @@ worked example of the genre.
   the open MADR template, <https://adr.github.io/madr/>, maintained within the ADR
   community, <https://adr.github.io/>.
 - **Governing decision:** the alignment is recorded in the suite's accepted
-  [ADR-0001](../../../adr/0001-align-adr-genre-to-structured-madr/), which reversed
+  [ADR-001](../../../adr/adr-001-align-adr-genre-to-structured-madr/), which reversed
   an earlier decouple direction.
 - **Skill provenance:** authored by the `adr` skill in the mif-docs plugin,
   <https://github.com/modeled-information-format/mif-docs-plugin>; its exemplars and
   `evals/` define the pattern.
 - **Validation:** ADRs are validated by the `structured-madr` Action in `smadr` and
   `mif` modes (the `adr-smadr` CI job); the genre is exempt from the suite's
-  `mif-validate` per ADR-0001.
+  `mif-validate` per ADR-001.
 - **Index:** this skill is one entry in the [skills by purpose](../../skills-by-purpose/)
   catalog; its sibling decisions-and-proposals genres are
   [rust-rfc](../rust-rfc/) and [python-pep](../python-pep/).
