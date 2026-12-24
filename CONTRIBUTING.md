@@ -35,6 +35,11 @@ npm run test:hook                # the node test suite
 npm run lint:md                  # markdownlint
 ```
 
+After changing a dependency in `package.json` or `package-lock.json`, also
+run `npm run check-installed-copy`: it installs the packages the way an
+installed copy gets them, from those two files alone with no `.npmrc` and
+scripts off, which `npm ci` in a checkout does not prove.
+
 After editing a `docs/` page that skills copy into their `references/` folder,
 run `npm run sync-skill-references`.
 

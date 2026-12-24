@@ -2,7 +2,7 @@
 id: 92a151d5-4a2e-5bef-a34d-4338d3e5a430
 type: semantic
 created: '2026-07-15T18:00:00Z'
-modified: '2026-07-16T13:20:19.537Z'
+modified: '2026-12-24T13:18:28.000Z'
 namespace: reference/skills
 title: 'Skill reference: mif-to-pdf'
 tags:
@@ -149,11 +149,15 @@ below):
   ```` ```mermaid ```` fence is rendered by an actual Mermaid layout engine —
   a headless Chromium instance launched via `@mermaid-js/mermaid-cli` and
   Puppeteer — and the resulting PNG is embedded in the page, the same way a
-  figure is. This is the one genuinely non-offline-by-default part of the
-  skill: Puppeteer downloads its own Chromium binary at install time (no
-  network calls happen at conversion time — the render is fully local, but
-  the binary itself is a real few-hundred-MB dependency this skill did not
-  previously carry). A browser is launched once per document (shared across
+  figure is. This is the one part of the skill that needs a browser binary
+  (a few hundred MB) on the machine. No network calls happen at conversion
+  time: the render is fully local. In a checkout, `npm ci` runs Puppeteer's
+  install script, which downloads the browser. An installed copy's packages
+  are installed with scripts off, so the browser is not downloaded there:
+  the browser cannot be launched, the script prints a warning, and every
+  `mermaid` fence in the document renders as source text until
+  `npx puppeteer browsers install chrome` is run in the installed folder.
+  A browser is launched once per document (shared across
   every mermaid fence in it, not one browser per diagram) and only when the
   document actually contains one. If a diagram fails to render — malformed
   Mermaid syntax, a rendering-engine error — the fence falls back to the

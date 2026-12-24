@@ -2,7 +2,7 @@
 id: bcb731a5-1b66-5990-af7a-f68629fe3be1
 type: procedural
 created: '2026-06-30T10:00:00Z'
-modified: '2026-11-25T18:06:10.000Z'
+modified: '2026-12-24T13:18:28.000Z'
 namespace: runbook/mif-docs-release
 title: 'mif-docs: Cut an Attested Release'
 tags:
@@ -301,7 +301,27 @@ confirm before cutting a release:
 node -e 'process.exit("overrides" in require("./package.json") ? 1 : 0)'
 ```
 
-Expected result: exit status 0. Confirm a command-line install with:
+Expected result: exit status 0.
+
+Claude Code also does not run that install in the repository. The package
+manager runs in a folder that holds only a copy of `package.json` and
+`package-lock.json`, with scripts off and a frozen lockfile, so it reads no
+`.npmrc`, and it accepts registry packages only. `npm ci` in a checkout can
+pass where that install fails. A failed install leaves the installed copy
+with no `node_modules`: `mif-validate` cannot run and the guard blocks
+writes. Make the same install before cutting a release (it needs the
+network; CI runs it as the `installed-copy` job):
+
+```bash
+npm run check-installed-copy
+```
+
+Expected result: a last line starting `check-installed-copy: OK -- added`,
+and exit status 0. The command also fails on `overrides`, on a
+`lockfileVersion` other than 2 or 3, on a dependency that is not a registry
+package, and on a difference between the two files.
+
+Confirm a command-line install with:
 
 ```bash
 claude plugin list | grep -A1 'mif-docs@modeled-information-format'

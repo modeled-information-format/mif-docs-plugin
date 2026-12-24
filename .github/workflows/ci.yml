@@ -131,6 +131,29 @@ jobs:
       - name: Markdown lint
         run: npm run lint:md
 
+  # A client that installs mif-docs as a plugin runs the package manager in a
+  # folder that holds only package.json and package-lock.json: no .npmrc is
+  # read, scripts are off, and only registry packages are accepted. `npm ci`
+  # in the checkout (the validate job) does not prove that install: a project
+  # .npmrc with legacy-peer-deps hid a peer conflict from every gate in #314.
+  # This job makes the real install in an empty folder. It runs no `npm ci`
+  # in the checkout on purpose: the script uses Node built-ins only.
+  installed-copy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: Packages install the way an installed copy gets them
+        run: npm run check-installed-copy
+
   # The flagship adr genre is fully aligned to structured-MADR; validate it with
   # the canonical structured-madr GitHub Action (SHA-pinned) in BOTH modes.
   adr-smadr:
