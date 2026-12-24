@@ -2,7 +2,7 @@
 id: bcb731a5-1b66-5990-af7a-f68629fe3be1
 type: procedural
 created: '2026-06-30T10:00:00Z'
-modified: '2026-11-25T18:06:10.000Z'
+modified: '2026-12-24T13:45:00.000Z'
 namespace: runbook/mif-docs-release
 title: 'mif-docs: Cut an Attested Release'
 tags:
@@ -301,7 +301,41 @@ confirm before cutting a release:
 node -e 'process.exit("overrides" in require("./package.json") ? 1 : 0)'
 ```
 
-Expected result: exit status 0. Confirm a command-line install with:
+Expected result: exit status 0.
+
+Claude Code also does not run that install in the repository. The package
+manager runs in a folder that holds only a copy of `package.json` and
+`package-lock.json`, with scripts off and a frozen lockfile, so it reads no
+`.npmrc`. It accepts registry packages only, and it is stopped after 60
+seconds. `npm ci` in a checkout can pass where that install fails. A failed
+install leaves the installed copy with no `node_modules`: `mif-validate`
+cannot run and the guard blocks writes. Make the same install before cutting
+a release (it needs the network; the `validate` job in CI and the gate step
+of the release workflow run it too):
+
+```bash
+npm run check-installed-copy
+```
+
+Expected result: a last line such as
+`check-installed-copy: OK -- added 205 packages in 5s (took 5.6 s of the 60 s limit)`,
+and exit status 0. Read the margin: an install that nears the limit here
+will pass it on a slower machine. The command fails when:
+
+- the install takes longer than 60 seconds;
+- `package.json` has `overrides`;
+- the lockfile's `lockfileVersion` is not 2 or 3;
+- a dependency is not a registry package (git, GitHub, file, link, workspace
+  or a remote archive), a tarball link is not `https`, or a lockfile entry
+  has no exact version;
+- `package.json` and the lockfile do not list the same dependencies;
+- a lockfile of another package manager (`bun.lock`, `bun.lockb`,
+  `yarn.lock`, `pnpm-lock.yaml`) sits beside `package.json`.
+
+When `npm-shrinkwrap.json` exists, npm reads it in place of
+`package-lock.json`, and so does the command.
+
+Confirm a command-line install with:
 
 ```bash
 claude plugin list | grep -A1 'mif-docs@modeled-information-format'

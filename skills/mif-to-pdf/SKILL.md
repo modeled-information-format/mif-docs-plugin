@@ -58,13 +58,22 @@ footnotes, and raw HTML beyond `<img>` remain out of scope.
 diagram."** A ```` ```mermaid ```` block renders as a real diagram image,
 produced by an actual Mermaid layout engine running in a headless Chromium
 (via `@mermaid-js/mermaid-cli` + Puppeteer, launched once per document and
-shared across every diagram in it). This adds a real dependency: Puppeteer
-downloads its own Chromium binary at install time (a few hundred MB, one
-time, regardless of whether a given document uses mermaid), and each
+shared across every diagram in it). This adds a real dependency: a
+Chromium binary (a few hundred MB), and each
 conversion of a document containing a mermaid fence launches a local
 headless browser process — no document content ever leaves the machine
 (fully local, no network calls), but the Chromium binary itself is a
-real, non-trivial addition to what is otherwise a lightweight tool. If the
+real, non-trivial addition to what is otherwise a lightweight tool. In a
+checkout, `npm ci` runs Puppeteer's install script, which downloads the
+binary. An installed copy's packages are installed with scripts off, so
+the binary is not downloaded there. Puppeteer keeps its browser in a
+per-user cache (`~/.cache/puppeteer` unless `PUPPETEER_CACHE_DIR` names
+another folder), so the launch works only when the Chrome version this
+Puppeteer expects is already in that cache, or
+`PUPPETEER_EXECUTABLE_PATH` names a browser. Otherwise the launch fails,
+the script prints a warning, and every mermaid fence in the document
+renders as source text until `npx puppeteer browsers install chrome` is
+run in the installed folder. If a
 diagram fails to render (malformed Mermaid syntax, a rendering-engine
 error) the fence falls back to the same legible-source-text rendering as
 every other language, rather than aborting the whole document.

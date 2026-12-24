@@ -50,6 +50,11 @@ jobs:
         run: |
           set -euo pipefail
           npm ci
+          # The install an installed copy gets: package.json and the lockfile
+          # alone in a new folder, no .npmrc, scripts off, 60 seconds. A
+          # release that fails it would leave every installed copy with no
+          # node_modules and the guard blocking writes.
+          npm run check-installed-copy
           npm run validate-plugin
           npm run hydrate-schema
           # scripts/list-gated-docs.mjs is the one shared corpus definition

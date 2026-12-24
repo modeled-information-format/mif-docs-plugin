@@ -55,6 +55,16 @@ jobs:
           node-version: '24'
       - name: Install
         run: npm ci
+      # A client that installs mif-docs as a plugin runs the package manager
+      # in a folder that holds only package.json and the lockfile: no .npmrc
+      # is read, scripts are off, only registry packages are accepted, and
+      # the install is stopped after 60 seconds. The `npm ci` above does not
+      # prove that install: a project .npmrc with legacy-peer-deps hid a peer
+      # conflict from every gate in #314. This step makes the real install in
+      # a new empty folder. It is a step of this job, and not a job of its
+      # own, because this job is a required check.
+      - name: Packages install the way an installed copy gets them
+        run: npm run check-installed-copy
       - name: Validate plugin manifest + SKILL.md, command, and agent frontmatter
         run: npm run validate-plugin
       - name: Hydrate canonical MIF schema
