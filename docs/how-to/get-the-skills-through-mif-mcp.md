@@ -73,8 +73,9 @@ extensions:
 Use the mif-docs skills in a Model Context Protocol (MCP) client by connecting
 the `mif-mcp` server. The server delivers the skills over the MCP skills
 extension (`io.modelcontextprotocol/skills`), so the client needs no plugin.
-This is one of the two ways to get the skills. The other is the plugin for
-Claude Code, which the getting-started tutorial installs.
+This is one of the two ways to get the skills. The other is the plugin, which
+installs in Claude Code, GitHub Copilot CLI and Codex; the getting-started
+tutorial has the commands.
 
 ## Prerequisites
 
@@ -123,7 +124,7 @@ skill carries its templates and the reference pages it links to.
 ## Step 4 — Validate what was written
 
 Call `validate_mif_document` on the new file. Do this every time. The plugin's
-fail-closed guard is a Claude Code hook, and the server has no part in it, so
+fail-closed guard is a hook of the plugin, and the server has no part in it, so
 nothing checks a document written from a served skill unless you call the
 tool. A failed check answers with an RFC 9457 problem that names the field at
 fault.

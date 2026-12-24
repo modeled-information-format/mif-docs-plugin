@@ -71,9 +71,9 @@ extensions:
 # Get Started with mif-docs
 
 mif-docs is a documentation skill suite, and there are two ways to get its
-skills: the plugin for Claude Code, and the `mif-mcp` server for any Model
-Context Protocol (MCP) client. This tutorial takes the plugin path. For the
-other, follow [Get the skills through mif-mcp](../../how-to/get-the-skills-through-mif-mcp/).
+skills: the plugin, which installs in Claude Code, GitHub Copilot CLI and
+Codex, and the `mif-mcp` server for any Model Context Protocol (MCP) client.
+This tutorial takes the plugin path, in Claude Code. For the other, follow [Get the skills through mif-mcp](../../how-to/get-the-skills-through-mif-mcp/).
 
 By the end of this tutorial you will have installed the **mif-docs** plugin,
 authored your first Modeled Information Format (MIF) document, and watched the plugin's own validator accept
@@ -82,7 +82,10 @@ you learn by doing, and you finish with one document that demonstrably passes.
 
 ## Prerequisites
 
-- Claude Code installed, with the `claude` command on your `PATH`.
+- Claude Code installed, with the `claude` command on your `PATH`. The plugin
+  also installs in GitHub Copilot CLI and Codex (the commands are under Step
+  1), but Step 4 of this tutorial needs Claude Code: the guard is a hook
+  documented for Claude Code only.
 - Node.js 20+ installed (`node --version` prints a version) — the validator runs
   on Node.
 
@@ -95,9 +98,23 @@ claude plugin marketplace add modeled-information-format/claude-code-plugins
 claude plugin install mif-docs@modeled-information-format
 ```
 
+The same marketplace serves two other tools. In GitHub Copilot CLI:
+
+```bash
+copilot plugin marketplace add modeled-information-format/claude-code-plugins
+copilot plugin install mif-docs@modeled-information-format
+```
+
+In Codex:
+
+```bash
+codex plugin marketplace add modeled-information-format/claude-code-plugins
+codex plugin add mif-docs@modeled-information-format
+```
+
 You now have **mif-docs** available, which ships 38 genre skills, seven
-substrate skills, and the `doc-set-planner`. The install also registers the
-PostToolUse guard you will meet in Step 4.
+substrate skills, and the `doc-set-planner`. In Claude Code the install also
+registers the PostToolUse guard you will meet in Step 4.
 
 ## Step 2 — Author your first MIF document
 

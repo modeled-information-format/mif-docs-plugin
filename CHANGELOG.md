@@ -75,8 +75,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 
 - **Docs**: the README and the site describe mif-docs as a documentation skill
-  suite with two delivery paths of equal standing: the plugin for Claude Code,
-  and the `mif-mcp` server for any MCP client. `mif-mcp` is no longer called an
+  suite with two delivery paths of equal standing: the plugin, with the install
+  commands for Claude Code, GitHub Copilot CLI and Codex, and the `mif-mcp`
+  server for any MCP client. The guard and provenance capture are stated as
+  hooks documented for Claude Code. `mif-mcp` is no longer called an
   optional add-on with six tools: it has fourteen, and it delivers the skills.
 - **Docs**: `docs/how-to/install-the-optional-mif-mcp-server.md` is now
   `docs/how-to/install-mif-mcp-and-mif-cli.md`. Its page on the site moved with

@@ -77,12 +77,13 @@ hero:
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 mif-docs is a documentation skill suite over the Modeled Information Format
-(MIF). Its skills are delivered two ways: as a plugin installed in Claude Code,
+(MIF). Its skills are delivered two ways: as a plugin, which installs in Claude Code,
+GitHub Copilot CLI and Codex,
 and by the `mif-mcp` server to any Model Context Protocol (MCP) client that
 supports the MCP skills extension. Pick the one your client takes.
 
 <CardGrid>
-  <LinkCard title="Get the skills as a plugin" href="tutorials/getting-started/" description="For Claude Code. Install the plugin from the org marketplace: every skill, the node scripts, and the fail-closed guard hook." />
+  <LinkCard title="Get the skills as a plugin" href="tutorials/getting-started/" description="For Claude Code, GitHub Copilot CLI and Codex. Install the plugin from the org marketplace: every skill and the node scripts. Its guard hook is documented for Claude Code." />
   <LinkCard title="Get the skills through mif-mcp" href="how-to/get-the-skills-through-mif-mcp/" description="For any MCP client. Register the mif-mcp server: it delivers the skills over the MCP skills extension, with fourteen tools to validate and search what you write." />
 </CardGrid>
 

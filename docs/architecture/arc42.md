@@ -70,7 +70,8 @@ mif-docs is a documentation skill suite (repo
 `modeled-information-format/mif-docs-plugin`, MIT) that ships one authoring skill
 per documentation genre and makes every document it produces a Modeled
 Information Format (MIF) conformant artifact. The skills reach an author two
-ways: as a plugin installed in Claude Code, and from the `mif-mcp` server of the
+ways: as a plugin, which installs in Claude Code, GitHub Copilot CLI and Codex,
+and from the `mif-mcp` server of the
 mif-rs project, which delivers them to any Model Context Protocol (MCP) client
 over the MCP skills extension. This document describes the plugin: the skills,
 the node scripts, the guard hook and the release pipeline in this repository.
@@ -102,8 +103,9 @@ Stakeholders:
 - **SHA-pinned actions** — every GitHub Action is pinned to a commit SHA; CI
   enforces it with `pin-check`.
 - **MIT licensed** — the plugin and all bundled tooling ship under MIT.
-- **Claude Code host** — the plugin runs inside the Claude Code host and obeys
-  its skill, hook, and marketplace contracts.
+- **Plugin host** — the plugin is written to Claude Code's skill, hook, and
+  marketplace contracts. GitHub Copilot CLI and Codex install it from the same
+  marketplace; its hooks are documented for Claude Code only.
 
 ## 3. Context and Scope
 

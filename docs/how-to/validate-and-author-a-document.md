@@ -72,8 +72,10 @@ what kind of document you want to produce. If you get the skills from the
 
 ## Prerequisites
 
-- The mif-docs plugin installed (`claude plugin install
-  mif-docs@modeled-information-format`).
+- The mif-docs plugin installed (in Claude Code, `claude plugin install
+  mif-docs@modeled-information-format`; the getting-started tutorial has the
+  commands for GitHub Copilot CLI and Codex). The guard this guide mentions is
+  a hook documented for Claude Code only.
 - Network access the first time you validate: `mif-validate` fetches the
   canonical schema itself when its cache is empty. Offline, run
   `npm run hydrate-schema` in the plugin once while you have a connection.

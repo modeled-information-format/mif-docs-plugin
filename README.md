@@ -30,19 +30,43 @@ The skills are delivered two ways. Use either, or both.
 
 | Delivery path | Works in | What you get |
 | --- | --- | --- |
-| [The plugin](#as-a-plugin) | Claude Code | All 47 skills, the node scripts, and the fail-closed guard hook |
+| [The plugin](#as-a-plugin) | Claude Code, GitHub Copilot CLI and Codex | All 47 skills and the node scripts. The fail-closed guard and provenance capture are hooks, documented for Claude Code |
 | [The `mif-mcp` server](#through-the-mif-mcp-server) | Any Model Context Protocol (MCP) client that supports the MCP skills extension | 43 skills and the server's fourteen tools |
 
 ### As a plugin
 
-From the `modeled-information-format` plugin marketplace:
+The `modeled-information-format` plugin marketplace lists mif-docs for three
+tools. Add the marketplace, then install the plugin.
+
+Claude Code:
 
 ```bash
 claude plugin marketplace add modeled-information-format/claude-code-plugins
 claude plugin install mif-docs@modeled-information-format
 ```
 
-Nothing else needs running. Claude Code installs the plugin's npm packages
+GitHub Copilot CLI:
+
+```bash
+copilot plugin marketplace add modeled-information-format/claude-code-plugins
+copilot plugin install mif-docs@modeled-information-format
+```
+
+Codex:
+
+```bash
+codex plugin marketplace add modeled-information-format/claude-code-plugins
+codex plugin add mif-docs@modeled-information-format
+```
+
+Each install makes the skills available. The plugin's hooks are another
+matter: the fail-closed guard and provenance capture are registered in
+`hooks/hooks.json` against Claude Code's hook events, and are documented for
+Claude Code only. In GitHub Copilot CLI or Codex, do not count on the guard:
+run `mif-validate` on each document yourself.
+
+The rest of this section describes the install in Claude Code. Nothing else
+needs running there: Claude Code installs the plugin's npm packages
 with it. The canonical MIF schema is fetched, not shipped: the first time
 `mif-validate` or the fail-closed guard hook runs, it downloads the pinned
 schema from `mif-spec.dev` and checks every file against the sha256 recorded
@@ -78,7 +102,8 @@ carry.
 
 ### Update
 
-A command-line install of the plugin follows the marketplace's pinned release:
+A command-line install of the plugin follows the marketplace's pinned release.
+In Claude Code:
 
 ```bash
 claude plugin marketplace update modeled-information-format
@@ -181,9 +206,9 @@ tools.
   `validate_mif_corpus`, `ingest_mif_corpus` and `check_document_set`. A
   failed call answers with an RFC 9457 problem+json envelope.
 
-The two paths differ in one way that matters. The plugin's guard is a Claude
-Code hook, so it runs only there. Nothing checks a document written from a
-skill the server delivered: call `validate_mif_document` on it.
+The two paths differ in one way that matters. The plugin's guard is a hook,
+documented for Claude Code. Nothing checks a document written from a skill the
+server delivered: call `validate_mif_document` on it.
 
 The plugin also registers `mif-mcp` in `.mcp.json`, so a plugin user with the
 binary on `PATH` has the fourteen tools as well. Without the binary the plugin
