@@ -33,11 +33,18 @@ The skills are delivered two ways.
 | [The plugin](#as-a-plugin) | Claude Code, GitHub Copilot CLI and Codex | All 47 skills and the node scripts. The fail-closed guard and provenance capture are hooks, documented for Claude Code |
 | [The `mif-mcp` server](#through-the-mif-mcp-server) | Any Model Context Protocol (MCP) client that supports the MCP skills extension | 43 skills and the server's fourteen tools |
 
+The plugin path is being replaced by the `mif-mcp` path. The org marketplace
+lists the mif-docs plugin as legacy: it is being replaced by the `mif-mcp`
+plugin, which delivers these skills from the `mif-mcp` server, and it stays
+listed until that plugin covers what it does. Today the plugin is still needed
+for four skills the server does not serve (`audit-docs`, `mif-provenance`,
+`mif-to-pdf` and `svg-charts`) and for the guard and provenance hooks. Both
+paths are documented here.
+
 The two overlap. The mif-docs plugin registers the `mif-mcp` server itself, so
 with the plugin installed and `mif-mcp` 0.17.0 or later on `PATH`, the server
-also serves 43 of the same skills. The marketplace has a separate `mif-mcp`
-plugin that registers the same server: install one of the two plugins, not
-both.
+also serves 43 of the same skills. The marketplace's `mif-mcp` plugin
+registers the same server: install one of the two plugins, not both.
 
 ### As a plugin
 
@@ -158,7 +165,7 @@ gh attestation verify mif-docs-plugin-v0.1.0.tar.gz \
 | Layer | Skills |
 | --- | --- |
 | **Genre skills** | `diataxis-tutorial`, `diataxis-how-to`, `diataxis-reference`, `diataxis-explanation`, `arc42-arch-doc`, `c4-model-diagram`, `google-design-doc`, `engineering`, `adr`, `rust-rfc`, `python-pep`, `changelog`, `sre-runbook`, `playbook`, `prd`, `feature-spec`, `ai-architecture-doc`, `kiro-requirements`, `kiro-design`, `kiro-tasks`, `academic`, `systematic-review`, `computing-paper`, `humanities-mla`, `humanities-chicago`, `clinical-submission`, `nist-sp`, `regulatory-disclosure`, `compliance-audit`, `security-pentest`, `legal-memo`, `market-research-report`, `business-plan`, `sustainability-report`, `trend-analysis`, `competitive-quadrant`, `briefing`, `exec-summary` |
-| **Shared substrate** | `mif-frontmatter` (L1–L3 authoring), `ears-acceptance-criteria`, `mif-validate` (deterministic canonical-schema gate), `mif-corpus` (semantic index over MIF docs via the mif-rs tools), `mif-provenance` (witnessed, hook-observed provenance stamping and verification), `svg-charts` (standalone SVG chart files for cases beyond Mermaid's range), `mif-to-pdf` (converts a MIF JSON-LD document to PDF, embedding every frontmatter field as PDF metadata) |
+| **Shared substrate** | `mif-frontmatter` (L1–L3 authoring), `ears-acceptance-criteria`, `mif-validate` (deterministic canonical-schema gate), `mif-corpus` (semantic index over MIF docs via the mif-rs tools), `mif-provenance` (witnessed, hook-observed provenance stamping and verification), `svg-charts` (standalone SVG chart files for cases beyond Mermaid's range), `mif-to-pdf` (converts a MIF JSON-LD document to PDF, embedding every frontmatter field as PDF metadata), `audit-docs` (audits a set of MIF documents: script checks first, then bounded cross-document and per-file review) |
 | **Orchestration** | `doc-set-planner` (engine) + the `diataxis` / `ai-spec` / `kiro` / `architecture` recipes |
 
 ## Documentation

@@ -64,7 +64,7 @@ entity:
   entity_type: reference-document
 extensions:
   x-genre-count: 38
-  x-substrate-count: 7
+  x-substrate-count: 8
   x-recipe-count: 4
 ---
 
@@ -120,7 +120,7 @@ Each genre ships `good-l1.md` (L1 floor), `good.md` (target level), `bad.md`, an
 | `briefing` | One-page briefing / standup update | `episodic` | 3 |
 | `exec-summary` | 1-2 page BLUF decision-oriented executive summary | `semantic` | 3 |
 
-## Substrate skills (7) and the planner
+## Substrate skills (8) and the planner
 
 These do not author a finished genre artifact; they supply or check the MIF layer
 that every genre rides on, plus the multi-document engine.
@@ -134,6 +134,7 @@ that every genre rides on, plus the multi-document engine.
 | `mif-provenance` | Stamp hook-witnessed provenance into frontmatter and verify blocks against the session ledger; witnessed, never asserted. |
 | `svg-charts` | Generate a standalone `.svg` chart file (and its `<img>` embed line) for cases beyond Mermaid's documented range. |
 | `mif-to-pdf` | Convert a MIF JSON-LD document to PDF, embedding every frontmatter field as PDF metadata (Info dictionary + a custom lossless XMP packet). |
+| `audit-docs` | Audit a set of MIF documents: deterministic script checks, then at most three cross-document reviews and batched per-file review of changed files only. |
 | `doc-set-planner` | Plan a subject into a coordinated SET of documents, fan out to genres, reconcile the relationship graph. |
 
 ## Doc-set recipes (4)

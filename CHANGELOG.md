@@ -68,6 +68,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   getting the skills in any Model Context Protocol (MCP) client from the
   `mif-mcp` server, which has delivered them over the MCP skills extension
   since its 0.17.0.
+- **Docs**: `docs/reference/skills/audit-docs.md`, the reference page for the
+  `audit-docs` skill, which had none. The catalog pages now count 47 skills:
+  38 genre skills, 8 substrate skills and `doc-set-planner`.
 - **Repository**: `CONTRIBUTING.md`, `.editorconfig` and `.markdownlint.json`
   (the last two copied unchanged from the org's `.github` repository), and a
   `style-gate` workflow that runs the org style check on pull requests.
@@ -82,6 +85,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   optional add-on with six tools: it has fourteen, and it delivers the skills.
   The pages name the marketplace's `mif-mcp` plugin as a way to register the
   server, and say to install it or the mif-docs plugin, not both.
+  They say once that the plugin path is being replaced by the `mif-mcp` path,
+  as the org marketplace's catalog does, and that the plugin is still needed
+  for the four skills the server does not serve and for the guard and
+  provenance hooks.
+- **Skills**: `feature-spec` and the `doc-set-planner` `ai-spec` recipe and
+  eval no longer use the term "AI-ready", which the org style standard bans.
+  The recipe's id and file name are unchanged.
 - **`doctor`**: reads `mif-mcp --version`, which the server has had since
   mif-rs 0.16.0, and reports a `mif-mcp` older than 0.17.0, or one that prints
   no version, as unable to serve the skills. It no longer calls the two tools

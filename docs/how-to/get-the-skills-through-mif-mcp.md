@@ -81,7 +81,10 @@ the `mif-mcp` server. The server delivers the skills over the MCP skills
 extension (`io.modelcontextprotocol/skills`), so the client needs no plugin.
 This is one of the two ways to get the skills. The other is the plugin, which
 installs in Claude Code, GitHub Copilot CLI and Codex; the getting-started
-tutorial has the commands.
+tutorial has the commands. The plugin path is being replaced by this one.
+Today the plugin is still needed for the four skills listed under
+[What the server does not carry](#what-the-server-does-not-carry) and for the
+guard and provenance hooks.
 
 ## Prerequisites
 

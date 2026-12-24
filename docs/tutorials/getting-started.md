@@ -73,7 +73,12 @@ extensions:
 mif-docs is a documentation skill suite, and there are two ways to get its
 skills: the plugin, which installs in Claude Code, GitHub Copilot CLI and
 Codex, and the `mif-mcp` server for any Model Context Protocol (MCP) client.
-This tutorial takes the plugin path, in Claude Code. For the other, follow [Get the skills through mif-mcp](../../how-to/get-the-skills-through-mif-mcp/).
+The plugin path is being replaced by the `mif-mcp` path. Today the plugin is
+still needed for four skills the server does not serve (`audit-docs`,
+`mif-provenance`, `mif-to-pdf` and `svg-charts`) and for the guard and
+provenance hooks. This tutorial takes the plugin path, in Claude Code, because
+it ends at the guard. For the other, follow
+[Get the skills through mif-mcp](../../how-to/get-the-skills-through-mif-mcp/).
 
 By the end of this tutorial you will have installed the **mif-docs** plugin,
 authored your first Modeled Information Format (MIF) document, and watched the plugin's own validator accept
@@ -112,8 +117,8 @@ codex plugin marketplace add modeled-information-format/claude-code-plugins
 codex plugin add mif-docs@modeled-information-format
 ```
 
-You now have **mif-docs** available, which ships 38 genre skills, seven
-substrate skills, and the `doc-set-planner`. In Claude Code the install also
+You now have **mif-docs** available, which ships 38 genre skills, eight
+substrate skills, and the `doc-set-planner`: 47 in all. In Claude Code the install also
 registers the PostToolUse guard you will meet in Step 4.
 
 ## Step 2 — Author your first MIF document

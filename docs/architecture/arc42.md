@@ -148,9 +148,9 @@ Level 1 decomposes mif-docs into four black boxes:
   regulated/compliance-report genres, four research/market-intelligence
   genres, one business-planning genre, and two business-communication
   genres — see [skills by purpose](../../reference/skills-by-purpose/) for the
-  full grouping) plus 7 substrate skills (mif-frontmatter L1–L3,
+  full grouping) plus 8 substrate skills (mif-frontmatter L1–L3,
   ears-acceptance-criteria, mif-validate, mif-corpus, mif-provenance,
-  svg-charts, mif-to-pdf) and `doc-set-planner` (engine plus the diataxis, ai-spec,
+  svg-charts, mif-to-pdf, audit-docs) and `doc-set-planner` (engine plus the diataxis, ai-spec,
   kiro, and architecture recipes). Each genre ships `good-l1.md`, `good.md`,
   `bad.md`, and `evals/evals.json`.
 - **`scripts/`** — the deterministic tooling: `mif-validate`, `mif-convert`
