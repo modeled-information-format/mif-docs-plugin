@@ -2,7 +2,7 @@
 id: d8972202-0b4d-52ea-89d7-90abe228e820
 type: semantic
 created: '2026-06-30T11:00:00Z'
-modified: '2026-07-28T19:29:33.015Z'
+modified: '2026-12-24T13:45:00.000Z'
 namespace: reference/skills
 title: mif-docs skills by purpose
 tags:
@@ -244,8 +244,14 @@ frontmatter parser living inside this skill.
 - **Not this when:** the source is still Markdown (convert with
   `mif-convert emit-jsonld` first) or a styled/typeset document is wanted —
   this is a metadata-preserving utility conversion, not a layout engine.
-- **Requires:** the `pdf-lib` dependency (pure JS, no native binary, no
-  headless browser).
+- **Requires:** the `pdf-lib` dependency (pure JS, no native binary). A
+  document with a `mermaid` fence also needs a headless Chrome for
+  Puppeteer to draw the diagram. An installed copy's packages are installed
+  with scripts off, so that browser is not downloaded there: unless a
+  matching one is already in Puppeteer's per-user cache or
+  `PUPPETEER_EXECUTABLE_PATH` names one, each `mermaid` fence renders as
+  source text until `npx puppeteer browsers install chrome` is run in the
+  installed folder.
 
 ### `audit-docs`
 

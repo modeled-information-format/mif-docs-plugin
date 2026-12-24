@@ -66,10 +66,14 @@ headless browser process — no document content ever leaves the machine
 real, non-trivial addition to what is otherwise a lightweight tool. In a
 checkout, `npm ci` runs Puppeteer's install script, which downloads the
 binary. An installed copy's packages are installed with scripts off, so
-the binary is not downloaded there: the browser cannot be launched, the
-script prints a warning, and every mermaid fence in the document renders
-as source text until `npx puppeteer browsers install chrome` is run in
-the installed folder. If a
+the binary is not downloaded there. Puppeteer keeps its browser in a
+per-user cache (`~/.cache/puppeteer` unless `PUPPETEER_CACHE_DIR` names
+another folder), so the launch works only when the Chrome version this
+Puppeteer expects is already in that cache, or
+`PUPPETEER_EXECUTABLE_PATH` names a browser. Otherwise the launch fails,
+the script prints a warning, and every mermaid fence in the document
+renders as source text until `npx puppeteer browsers install chrome` is
+run in the installed folder. If a
 diagram fails to render (malformed Mermaid syntax, a rendering-engine
 error) the fence falls back to the same legible-source-text rendering as
 every other language, rather than aborting the whole document.

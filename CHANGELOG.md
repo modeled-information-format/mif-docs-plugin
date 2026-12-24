@@ -2,7 +2,7 @@
 id: 12c4bdeb-e36a-5687-9588-abad9a8d2c9f
 type: episodic
 created: '2026-06-30T00:00:00Z'
-modified: '2026-12-24T13:18:28.000Z'
+modified: '2026-12-24T13:45:00.000Z'
 namespace: changelog/mif-docs
 title: Changelog
 tags:
@@ -74,13 +74,18 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **Repository**: `CONTRIBUTING.md`, `.editorconfig` and `.markdownlint.json`
   (the last two copied unchanged from the org's `.github` repository), and a
   `style-gate` workflow that runs the org style check on pull requests.
-- **CI**: `npm run check-installed-copy` and the `installed-copy` job, which
-  install the npm packages the way an installed copy of the plugin gets them:
-  `npm ci --ignore-scripts` in a new folder that holds only `package.json`
-  and `package-lock.json`, with no `.npmrc` and an empty cache. It also fails
-  on what makes that install be skipped or refused: `overrides` in
-  `package.json`, a `lockfileVersion` other than 2 or 3, a dependency that is
-  not a registry package, and a difference between the two files. `npm ci` in
+- **CI**: `npm run check-installed-copy`, which installs the npm packages the
+  way an installed copy of the plugin gets them: `npm ci --ignore-scripts` in
+  a new folder that holds only `package.json` and the lockfile, with no
+  `.npmrc` and an empty cache, stopped after 60 seconds. The `validate` job
+  and the release workflow's gate step run it. It also fails on what makes
+  that install be skipped or refused: `overrides` in `package.json`, a
+  `lockfileVersion` other than 2 or 3, a dependency that is not a registry
+  package, a tarball link that is not `https`, a lockfile entry with no exact
+  version, a difference between the two files, and a `bun.lock`, `bun.lockb`,
+  `yarn.lock` or `pnpm-lock.yaml` beside `package.json`. It reads
+  `npm-shrinkwrap.json` in place of `package-lock.json` when there is one, as
+  npm does. `npm ci` in
   a checkout reads the project and user `.npmrc`, so a peer conflict hidden by
   `legacy-peer-deps` passed every gate there (#314) and would have left each
   installed copy with no `node_modules` and the guard blocking writes.
@@ -105,8 +110,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **Docs**: the `mif-to-pdf` skill and its reference page no longer say that
   Puppeteer downloads its browser when the packages are installed. An
   installed copy's packages are installed with scripts off, so the browser is
-  not downloaded there, and each `mermaid` fence renders as source text until
-  `npx puppeteer browsers install chrome` is run in the installed folder.
+  not downloaded there. Unless a matching one is already in Puppeteer's
+  per-user cache or `PUPPETEER_EXECUTABLE_PATH` names one, each `mermaid`
+  fence renders as source text until `npx puppeteer browsers install chrome`
+  is run in the installed folder. `docs/reference/skills-by-purpose.md` no
+  longer says `mif-to-pdf` needs no headless browser.
 - **`doctor`**: reads `mif-mcp --version`, which the server has had since
   mif-rs 0.16.0, and reports a `mif-mcp` older than 0.17.0, or one that prints
   no version, as unable to serve the skills. It no longer calls the two tools

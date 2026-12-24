@@ -2,7 +2,7 @@
 id: 92a151d5-4a2e-5bef-a34d-4338d3e5a430
 type: semantic
 created: '2026-07-15T18:00:00Z'
-modified: '2026-12-24T13:18:28.000Z'
+modified: '2026-12-24T13:45:00.000Z'
 namespace: reference/skills
 title: 'Skill reference: mif-to-pdf'
 tags:
@@ -153,9 +153,13 @@ below):
   (a few hundred MB) on the machine. No network calls happen at conversion
   time: the render is fully local. In a checkout, `npm ci` runs Puppeteer's
   install script, which downloads the browser. An installed copy's packages
-  are installed with scripts off, so the browser is not downloaded there:
-  the browser cannot be launched, the script prints a warning, and every
-  `mermaid` fence in the document renders as source text until
+  are installed with scripts off, so the browser is not downloaded there.
+  Puppeteer keeps its browser in a per-user cache (`~/.cache/puppeteer`
+  unless `PUPPETEER_CACHE_DIR` names another folder), so the launch works
+  only when the Chrome version this Puppeteer expects is already in that
+  cache, or `PUPPETEER_EXECUTABLE_PATH` names a browser. Otherwise the
+  launch fails, the script prints a warning, and every `mermaid` fence in
+  the document renders as source text until
   `npx puppeteer browsers install chrome` is run in the installed folder.
   A browser is launched once per document (shared across
   every mermaid fence in it, not one browser per diagram) and only when the
