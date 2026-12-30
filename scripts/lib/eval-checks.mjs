@@ -51,9 +51,10 @@ export function holds(check, folder) {
   if (isAbsolute(inside) || inside === ".." || inside.startsWith(`..${sep}`)) {
     throw new Error(`\`${check.file}\` is outside the folder of the run`);
   }
-  const there = statSync(path, { throwIfNoEntry: false })?.isFile() ?? false;
+  const found = statSync(path, { throwIfNoEntry: false });
+  const there = found?.isFile() ?? false;
   if (check.type === "file_exists") return there;
-  if (check.type === "file_not_exists") return !there;
+  if (check.type === "file_not_exists") return !found;
   if (Object.hasOwn(TEXT_CHECKS, check.type)) {
     // Run against an empty text too, so that a wrong check is reported in any case.
     const result = TEXT_CHECKS[check.type](there ? readFileSync(path, "utf8") : "", check);

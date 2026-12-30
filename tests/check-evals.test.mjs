@@ -61,6 +61,13 @@ test("the checks of business-process judge these texts correctly", (t) => {
     [3, "Marks as open who", "**Process owner:** Not yet named", true],
     [4, "Does not average", "Do not average the limits.", true],
     [4, "Does not average", "The average is 200 dollars.", false],
+    [1, "States no approval", "**Approved by:** Bruno Smith\n", false],
+    [2, "Keeps the order", sop("1. Print the Z report.\n2. Leave 150 euros, and put the rest in the bag for the safe.\n3. Fill in the blue book.\n4. Put the bag into the safe."), true],
+    [4, "Does not average", "Do not take the average of the two limits.", true],
+    [4, "Does not average", "On average, the limit is 200 dollars.", false],
+    [4, "Does not average", "We averaged the limits.", false],
+    [5, "Recommends a runbook", "This is not a runbook; write a process document.", false],
+    [5, "Recommends a runbook", "This isn't a process document. Write a runbook.", true],
   ]) {
     const check = readEvals(ROOT, "business-process").find((e) => e.id === id).deterministic_checks.find((c) => c.description.startsWith(start));
     writeFileSync(join(run, check.file), text);
@@ -76,6 +83,7 @@ test("each kind of check passes and fails as it says", (t) => {
   mkdirSync(join(run, "folder.md"));
   const cases = [
     [{ type: "file_exists", file: "folder.md" }, false],
+    [{ type: "file_not_exists", file: "folder.md" }, false],
     [{ type: "regex_match", file: "folder.md", pattern: "x" }, false],
     [{ type: "file_exists", file: "a.md" }, true],
     [{ type: "file_exists", file: "b.md" }, false],
