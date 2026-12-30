@@ -86,8 +86,11 @@ source does.
 
 `type: procedural`. Reach the highest level that the source supports, and do not fill a field
 with a guess to get there. Level 3 needs `temporal.validFrom`, the day since when the work is
-done this way. Many sources do not say it. Then level 2 is the right result: leave out `validFrom` alone, and
-keep `temporal` with `recordedAt`, because level 2 needs it:
+done this way. Many sources do not say it. Then level 2 is the right result: leave out
+`validFrom` alone. Level 2 needs `modified`, `namespace`, and `temporal` with `recordedAt`.
+Check it with `mif-validate --level 2`.
+
+The templates show the levels:
 
 - `templates/good-l1.md` is the floor: `id`, `type`, and `created`. Check it with
   `mif-validate --level 1`.

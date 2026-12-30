@@ -4,8 +4,8 @@
 //
 //   node scripts/check-evals.mjs <skill> <eval-id> <folder> [--json]
 //
-// Exit codes: 0 every check holds; 1 at least one does not; 2 usage error, or
-// a check that is itself wrong.
+// Exit codes: 0 every check holds; 1 at least one does not; 2 usage error, a
+// check that is itself wrong, or a validator that could not decide.
 import { dirname, join } from "node:path";
 import { statSync } from "node:fs";
 import { fileURLToPath } from "node:url";

@@ -46,12 +46,13 @@ function need(check, key) {
   return check[key];
 }
 
-// Whether mif-validate accepts the file at a level. It exits with 1 for a file
-// that is not valid, and with another code if it could not decide.
+// Whether mif-validate accepts the file at a level. Node also exits with 1 when
+// the validator itself breaks, so a rejection must be in the validator's words.
 function atLevel(path, level) {
-  const { status, stderr } = spawnSync(process.execPath, [VALIDATOR, path, "--level", String(level)], { encoding: "utf8" });
-  if (status !== 0 && status !== 1) throw new Error(`mif-validate could not decide: ${stderr}`);
-  return status === 0;
+  const { status, stderr, error, signal } = spawnSync(process.execPath, [VALIDATOR, path, "--level", String(level)], { encoding: "utf8" });
+  if (status === 0) return true;
+  if (status === 1 && /RESULT: INVALID|cannot read\/project/.test(stderr)) return false;
+  throw new Error(`mif-validate could not decide: ${error?.message ?? signal ?? stderr}`);
 }
 
 // Whether one check holds for the files in `folder`. A file that is not there
