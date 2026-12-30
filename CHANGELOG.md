@@ -143,6 +143,19 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **Lint**: the markdownlint rules are the org's canonical ones. The repo's own
   100-character line limit (MD013) is no longer enforced.
 
+### Fixed
+
+- **`validate-ontology`**: passes, and runs in CI and before a release. It failed
+  with 60 problems, and no workflow ran it (#323). It accepts the nine core
+  relationship types of MIF, checks the ontology against the hydrated schema
+  version, and covers every template and every page in `docs/`. The `audit-docs`
+  check `ontology-reference` uses the same rules, so it no longer reports
+  `relates-to` and `derived-from`.
+- **`hydrate-ontology`**: reads the ontology from a pinned commit and refuses
+  other bytes than the pinned sha256. The pinned `mif-docs` 1.2.0 defines the
+  document types of all templates; the 19 templates whose type is new there name
+  that version.
+
 ## [0.12.1] - 2026-12-18
 
 ### Fixed

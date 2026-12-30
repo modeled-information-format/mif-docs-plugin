@@ -66,7 +66,7 @@ extensions:
 
 This runbook refreshes the two cached inputs the **mif-docs** plugin validates
 against: the canonical **MIF JSON Schema** (pulled from `mif-spec.dev/schema`)
-and the **mif-docs ontology** (pulled from the sibling
+and the **mif-docs ontology** (pulled from a pinned commit of the
 `modeled-information-format/ontologies` repo). Both are *caches, never the
 authority* — the plugin hydrates them, records the resolved version, and falls
 back to the last hydrated copy when offline.
@@ -83,8 +83,9 @@ Confirm these before you start.
 - Local checkout of the `mif-docs-plugin` repo with `npm ci` already run.
 - Network reachability to `https://mif-spec.dev/schema` (for the schema) — see
   section 6 for offline behaviour.
-- A sibling checkout of `modeled-information-format/ontologies` at `../ontologies`
-  relative to the plugin repo (the path `hydrate-ontology` reads from).
+- Network reachability to `https://raw.githubusercontent.com` (for the ontology).
+  Without it, a checkout of `modeled-information-format/ontologies` at
+  `../ontologies`, relative to the plugin repo, serves if it holds the same bytes.
 
 ## 3. When to re-hydrate
 
@@ -123,17 +124,19 @@ fine; a newer MIF release does not show up here until the pin moves.
 
 ## 5. Hydrate the ontology
 
-Pull the mif-docs ontology from the sibling `../ontologies` repo into the local
-ontology cache.
+Pull the pinned mif-docs ontology into the local ontology cache. The pin is
+`COMMIT` and `SHA256` in `scripts/hydrate-ontology.mjs`; a change in the
+`ontologies` repo changes nothing here until both move. The head of that script
+says how to move them.
 
 ```bash
 npm run hydrate-ontology
 ```
 
-Expected result: the ontology is refreshed from `../ontologies`. If the command
-errors that the sibling path is missing, clone or update
-`modeled-information-format/ontologies` at `../ontologies` and re-run — this is
-the most common failure, and it is a path problem, not a schema problem.
+Expected result: `hydrated the mif-docs ontology from` and the pinned address. If
+the command says that the bytes do not match the pinned sha256, nothing was
+cached: `COMMIT` and `SHA256` do not belong together, or the sibling checkout is
+at another commit.
 
 ## 6. Offline behaviour (read vs release)
 
@@ -170,8 +173,8 @@ Prove the refreshed ontology is internally consistent and the caches resolve.
 npm run validate-ontology
 ```
 
-Expected result: `validate-ontology` exits 0 — the ontology YAML conforms and the
-namespaces/subtypes are intact. As an end-to-end check, run `mif-validate` on any
+Expected result: `validate-ontology` exits 0 — the ontology fits its schema, and
+every entity type and relationship that a template or a page names resolves. As an end-to-end check, run `mif-validate` on any
 shipped exemplar and confirm there is **no** schema-resolution warning:
 
 ```bash
@@ -192,8 +195,11 @@ warning, confirming docs now validate against the freshly hydrated schema.
   with no edit to the doc → the resolved schema/ontology version changed under
   you. Re-hydrate both caches, re-run `validate-ontology`, and re-validate the
   affected docs so the verdict is reproducible against a known version.
-- **`hydrate-ontology` cannot find the source** → the `../ontologies` sibling
-  checkout is missing or on the wrong branch; fix the path and re-run.
+- **`hydrate-ontology` cannot find the source** → the network does not reach
+  GitHub, and there is no `../ontologies` checkout; restore either and re-run.
+- **`validate-ontology` names a type that is not defined** → the document names a
+  type that the pinned ontology does not have. Correct the document, or add the
+  type in the `ontologies` repo and then move the pin.
 
 <!--
 MIF Level 3 (highest this genre supports). The frontmatter lets a machine

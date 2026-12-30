@@ -69,12 +69,14 @@ jobs:
         run: npm run validate-plugin
       - name: Hydrate canonical MIF schema
         run: npm run hydrate-schema
-      # Ontology validation runs at DEV (sibling ../ontologies) and at RELEASE,
-      # where the mif-docs ontology is vendored/pulled into the build artifact.
-      # It is intentionally NOT in push/PR CI: the ontology lives in the private
-      # modeled-information-format/ontologies repo, unreachable here without auth.
-      # `npm run validate-ontology` is the gate; the release workflow runs it
-      # against the vendored ontology.
+      # The mif-docs ontology lives in the public repository
+      # modeled-information-format/ontologies. hydrate-ontology reads it at the
+      # commit and digest that the script pins, so a change there cannot break
+      # this job. release.yml runs the same two steps.
+      - name: Hydrate the pinned mif-docs ontology
+        run: npm run hydrate-ontology
+      - name: Every type and relationship that a document names is in the ontology
+        run: npm run validate-ontology
       - name: MIF-validate every shipped good.md template
         run: |
           # scripts/list-gated-docs.mjs is the one shared corpus definition

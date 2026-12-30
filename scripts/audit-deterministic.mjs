@@ -55,6 +55,7 @@ import { classifyProvenance } from "./lib/provenance-classify.mjs";
 import { gitDatesOf, declaredDatesOf, detectDateClustering, checkTemporal, isShallowRepo } from "./lib/temporal-git.mjs";
 import { discoverFiles, sha256, genreOfText } from "./lib/audit-state.mjs";
 import { SCHEMA_ID, CHECK_IDS_BY_TIER } from "./lib/audit-findings.mjs";
+import { ontologyProblems } from "./lib/ontology.mjs";
 
 const PLUGIN_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 // relationship-graph is the registry's one split check: its structural half
@@ -413,41 +414,17 @@ if (enabled.has("ontology-reference")) {
     });
   }
   if (onto) {
-    const entityTypes = new Set((onto.entity_types || []).map((t) => t.name));
-    const relTypes = new Set(Object.keys(onto.relationships || {}));
-    const ontologyId = onto.ontology?.id;
     for (const doc of corpus) {
       const ref = doc.fm.ontology || doc.fm["x-ontology"];
       if (!ref || typeof ref !== "object") continue; // no ontology binding is not a defect
-      if (ref.id && ref.id !== ontologyId) {
+      for (const { problem, advice } of ontologyProblems({ ...doc.fm, relationships: doc.relationships }, onto)) {
         addFinding({
           check_id: "ontology-reference",
           files: [doc.file],
           severity: "medium",
-          summary: `ontology id "${ref.id}" does not match the resolvable ontology "${ontologyId}"`,
-          recommendation: "Point the binding at a real, published ontology id.",
+          summary: problem,
+          recommendation: advice,
         });
-      }
-      const entityType = doc.fm.entity?.entity_type || doc.fm["x-ontology"]?.entity_type;
-      if (entityType && !entityTypes.has(entityType)) {
-        addFinding({
-          check_id: "ontology-reference",
-          files: [doc.file],
-          severity: "medium",
-          summary: `entity_type "${entityType}" is not defined in the ${ontologyId} ontology`,
-          recommendation: `Use one of the ontology's defined entity types (${[...entityTypes].join(", ")}).`,
-        });
-      }
-      for (const r of doc.relationships) {
-        if (r?.type && !relTypes.has(r.type)) {
-          addFinding({
-            check_id: "ontology-reference",
-            files: [doc.file],
-            severity: "medium",
-            summary: `relationship type "${r.type}" is not declared in the ${ontologyId} ontology`,
-            recommendation: `Use a declared relationship type (${[...relTypes].join(", ")}).`,
-          });
-        }
       }
     }
   }

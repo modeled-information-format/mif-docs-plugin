@@ -243,7 +243,7 @@ Quality tree (goal → scenario):
 | Risk / debt | Impact | Mitigation |
 | --- | --- | --- |
 | Schema drift between cache and `mif-spec.dev` | Stale conformance verdicts | `hydrate-schema` re-resolves and re-locks `VENDOR.lock` on each CI run. |
-| Ontology lives in a separate repo | A breaking ontology change can fail validation | `validate-ontology` gates the hydrated copy; the release vendors a pinned copy. |
+| Ontology lives in a separate repo | A breaking ontology change can fail validation | `hydrate-ontology` pins a commit and a sha256, and `validate-ontology` gates that copy in CI and before a release. |
 | Offline schema fallback | Validation may use an outdated copy | The fallback emits a warning so the staleness is visible. |
 
 ## 12. Glossary
