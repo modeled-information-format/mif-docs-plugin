@@ -1,0 +1,232 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 6baf0497-5d83-4c80-8a8f-bf6c7dc1d206
+      type: procedural
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # Run your first command
+
+      In ten minutes you will print a greeting with our CLI.
+
+      ## Prerequisites
+
+      - A terminal, and Node 22.
+
+      ## Step 1: Install the CLI
+
+      ```bash
+      npm install -g hello-cli
+      ```
+
+      You should see `added 1 package`.
+
+      ## Step 2: Greet someone
+
+      ```bash
+      hello Ada
+      ```
+
+      You should see `Hello, Ada!`.
+
+      ## Next
+
+      You ran your first command. The how-to guides show what else it can do.
+  faults:
+    - check: Has a Prerequisites section
+      replace:
+        - text: '## Prerequisites'
+          by: '## Before'
+    - check: Has a numbered Step 1
+      replace:
+        - text: '## Step 1: Install'
+          by: '## Install'
+    - check: Has at least two ordered steps
+      replace:
+        - text: '## Step 2: Greet'
+          by: '## Greet'
+    - check: No TODO placeholder markers
+      replace:
+        - text: '## Next'
+          by: '## TODO'
+    - check: 'MIF frontmatter declares type: procedural'
+      replace:
+        - text: 'type: procedural'
+          by: 'type: tutorial'
+'2':
+  files:
+    transcript.md: |
+      It lists every flag, which is reference. A tutorial is learning-oriented: one
+      path, and a result after each step.
+
+      # Send your first message
+
+      ## Prerequisites
+
+      - An account.
+
+      ## Step 1: Send it
+
+      ```bash
+      msg send "Hello"
+      ```
+
+      You should see `sent`.
+  faults:
+    - check: Names the specific Diataxis mode it drifted into
+      replace:
+        - text: reference
+          by: much
+    - check: States that a tutorial is learning-oriented
+      replace:
+        - text: learning-oriented
+          by: friendly
+    - check: Corrected version has ordered numbered steps
+      replace:
+        - text: '## Step 1: Send'
+          by: '## Send'
+    - check: Corrected version keeps a Prerequisites section
+      replace:
+        - text: '## Prerequisites'
+          by: '## Before'
+    - check: Corrected version has no TODO placeholder markers
+      replace:
+        - text: You should see
+          by: 'TODO: You should see'
+'3':
+  files:
+    transcript.md: |
+      ---
+      id: 7cb015a8-6e94-4d91-9b90-ca7d8ed2e307
+      type: procedural
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # Make your first contribution
+
+      ## Prerequisites
+
+      - Git, and a clone of this repository.
+
+      ## Step 1: Run the tests
+
+      ```bash
+      npm test
+      ```
+
+      You should see `0 failed`.
+
+      ## Step 2: Fix a typo and commit it
+
+      ```bash
+      git commit -am "docs: fix a typo"
+      ```
+
+      You should see your commit in `git log`.
+  faults:
+    - check: Adds a Prerequisites section
+      replace:
+        - text: '## Prerequisites'
+          by: '## Before'
+    - check: Has a numbered Step 1
+      replace:
+        - text: '## Step 1: Run'
+          by: '## Run'
+    - check: Has at least two ordered steps
+      replace:
+        - text: '## Step 2: Fix'
+          by: '## Fix'
+    - check: 'Emits MIF frontmatter with type: procedural'
+      replace:
+        - text: 'type: procedural'
+          by: 'type: tutorial'
+'4':
+  files:
+    transcript.md: |
+      A tutorial. The aim is confidence, and people gain it by doing one thing that
+      works.
+
+      A how-to serves someone who already knows the product and has a task. A
+      reference is for looking things up.
+  faults:
+    - check: Recommends the tutorial mode
+      replace:
+        - text: tutorial
+          by: lesson
+    - check: Contrasts with the how-to genre
+      replace:
+        - text: how-to
+          by: recipe
+    - check: Contrasts with the reference genre
+      replace:
+        - text: reference
+          by: list
+    - check: Ties the recommendation to learner confidence or learning, not task completion
+      replace:
+        - text: confidence
+          by: speed
+'5':
+  files:
+    transcript.md: |
+      # Set up your workspace
+
+      This lesson uses a Mac. The Windows steps are in their own how-to.
+
+      ## Prerequisites
+
+      - A Mac, and an invitation e-mail.
+
+      ## Step 1: Install the app
+
+      Open the link in the e-mail. You should see the app in your Dock.
+  faults:
+    - check: Has a numbered Step 1
+      replace:
+        - text: '## Step 1: Install'
+          by: '## Install'
+    - check: Has a Prerequisites section
+      replace:
+        - text: '## Prerequisites'
+          by: '## Before'
+    - check: No TODO placeholder markers
+      replace:
+        - text: You should see
+          by: 'TODO: You should see'
+    - check: Does not use 'choose whichever fits' branching language
+      replace:
+        - text: This lesson uses a Mac.
+          by: On Mac or Windows, choose whichever fits.
+'6':
+  files:
+    transcript.md: |
+      ## Step 1: Start the server
+
+      ```bash
+      npm start
+      ```
+
+      You should now see `listening on 3000`.
+
+      ## Step 2: Open the page
+
+      Open `http://localhost:3000`. You should see "It works".
+  faults:
+    - check: Adds a self-check checkpoint phrase after a step
+      replace:
+        - text: You should now see
+          by: It prints
+        - text: You should see
+          by: It says
+    - check: Retains numbered steps
+      replace:
+        - text: '## Step 1: Start'
+          by: '## Start'
+    - check: Does not introduce a troubleshooting section
+      replace:
+        - text: '## Step 2: Open'
+          by: |-
+            ## If it fails, troubleshoot
+
+            ## Step 2: Open

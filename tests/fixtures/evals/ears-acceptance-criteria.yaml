@@ -1,0 +1,161 @@
+'1':
+  files:
+    transcript.md: |
+      If a user enters a wrong password five times within ten minutes, then the auth
+      service shall lock the account for 15 minutes.
+
+      The pattern is Unwanted behavior. "Five" and "15" are my assumptions.
+  faults:
+    - check: Uses the Unwanted-behavior If/then template
+      replace:
+        - text: shall lock
+          by: locks
+    - check: Does not name the system generically as 'the system'
+      replace:
+        - text: |-
+            the auth
+            service shall
+          by: the system shall
+    - check: Contains no placeholder text
+      replace:
+        - text: five times
+          by: TBD times
+'2':
+  files:
+    transcript.md: |
+      When an upload exceeds 25 MB, the upload API shall reject it with status 413 and
+      a message that states the limit.
+  faults:
+    - check: Uses the Event-driven When/shall template
+      replace:
+        - text: shall reject
+          by: rejects
+    - check: Preserves the 413 status code from the input
+      replace:
+        - text: '413'
+          by: '400'
+    - check: Does not misclassify a one-time trigger as the State-driven While template
+      replace:
+        - text: When an upload
+          by: While an upload
+'3':
+  files:
+    transcript.md: |
+      State-driven, because the condition lasts:
+
+      While the connection is degraded, the sync client shall retry with exponential
+      backoff.
+  faults:
+    - check: Uses the State-driven While/shall template
+      replace:
+        - text: shall retry
+          by: retries
+    - check: Does not misuse the Unwanted If/then template for an ongoing state
+      replace:
+        - text: While the connection
+          by: If the connection
+    - check: Preserves the exponential-backoff detail from the input
+      replace:
+        - text: exponential
+          by: some
+'4':
+  files:
+    transcript.md: |
+      1. The export service shall let a signed-in user export their data.
+      2. If an export fails, then the export service shall notify the user.
+      3. When an export completes, the mail service shall send a download link.
+  faults:
+    - check: Produces at least three separate 'shall' statements, one per bullet
+      replace:
+        - text: shall send
+          by: sends
+    - check: Uses the Unwanted/If-then template for the export-failure bullet
+      replace:
+        - text: If an export fails, then
+          by: On failure,
+    - check: Uses the Event-driven/When template for the export-completion bullet
+      replace:
+        - text: When an export completes,
+          by: At the end,
+'5':
+  files:
+    transcript.md: |
+      The job scheduler shall start jobs in FIFO order.
+  faults:
+    - check: Uses the required EARS keyword 'shall'
+      replace:
+        - text: shall start
+          by: starts
+    - check: Preserves the FIFO ordering detail from the input
+      replace:
+        - text: FIFO
+          by: the right
+    - check: Does not introduce an If-conditional for an always-true invariant
+      replace:
+        - text: The job scheduler
+          by: If jobs wait, the job scheduler
+'6':
+  files:
+    transcript.md: |
+      Where dark mode is enabled, the chart renderer shall use the high-contrast
+      palette.
+  faults:
+    - check: Uses the Optional Where/shall template
+      replace:
+        - text: Where dark
+          by: When dark
+    - check: Does not misuse the Unwanted If/then template for a feature toggle
+      replace:
+        - text: Where dark
+          by: If dark
+    - check: Preserves the high-contrast palette detail from the input
+      replace:
+        - text: high-contrast
+          by: dark
+'7':
+  files:
+    transcript.md: |
+      Two. Each response can fail alone, so split them:
+
+      1. When a payment fails, the checkout service shall log the error.
+      2. When a payment fails, the checkout service shall notify the customer by email.
+  faults:
+    - check: Produces at least one Event-driven When/shall criterion
+      replace:
+        - text: When a payment fails,
+          by: On failure,
+    - check: Splits the compound requirement into at least two separate 'shall' statements
+      replace:
+        - text: shall notify
+          by: notifies
+    - check: Retains the logging behavior from the input
+      replace:
+        - text: log the error
+          by: stop
+    - check: Retains the notification behavior from the input
+      replace:
+        - text: notify the customer by email
+          by: stop
+'8':
+  files:
+    transcript.md: |
+      "Fast" cannot be tested. Which page, and how fast? Until you decide, I assume a
+      threshold:
+
+      When a user opens the dashboard, the web client shall show it within 2 seconds
+      for 95 of 100 visits.
+  faults:
+    - check: Does not name 'the app' verbatim as the concrete system
+      replace:
+        - text: the web client shall
+          by: the app shall
+    - check: Does not leave the unobservable word 'fast' unqualified in a final criterion
+      replace:
+        - text: shall show it within 2 seconds
+          by: shall be fast
+    - check: Engages with the ambiguity by asking for or proposing a measurable threshold
+      replace:
+        - text: |-
+            Until you decide, I assume a
+            threshold:
+          by: 'Here it is:'

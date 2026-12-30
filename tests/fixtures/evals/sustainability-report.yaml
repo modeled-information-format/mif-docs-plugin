@@ -1,0 +1,131 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 6e0c7a52-5b0e-4a39-8c5e-0f4f7ad10b61
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      ## GRI 1: Foundation
+
+      Fiscal year 2025.
+
+      ## GRI 2: General Disclosures
+
+      14 sites in 6 countries, 22,000 employees.
+
+      ## GRI 3: Material Topics
+
+      Stakeholders ranked water use and labor conditions highest.
+
+      ## Topic Standards
+
+      ### GRI 200
+
+      Economic value.
+
+      ### GRI 300
+
+      GRI 305: Scope 1 and 2 emissions fell 11% to 480,000 tonnes CO2e.
+
+      ### GRI 400
+
+      GRI 405: the pay gap narrowed to 4.2%.
+
+      ## GRI Content Index
+
+      | Disclosure | Location |
+      |---|---|
+      | GRI 305 | Topic Standards |
+      | GRI 405 | Topic Standards |
+  faults:
+    - check: has the parts in their order
+      replace:
+        - text: '## GRI 3: Material Topics'
+          by: '## Topics'
+    - check: maps the disclosures to their places
+      replace:
+        - text: '| GRI 405 | Topic Standards |'
+          by: ''
+    - check: gives the emissions with their figures
+      replace:
+        - text: 480,000 tonnes
+          by: less
+    - check: says which topics are material
+      replace:
+        - text: water use and labor conditions
+          by: some topics
+    - check: has MIF frontmatter with type semantic
+      replace:
+        - text: 'type: semantic'
+          by: ''
+'2':
+  files:
+    transcript.md: |
+      The core defect is the missing GRI Content Index. The report also has no GRI 1, 2 and 3, and does not say how
+      the material topics were chosen. "We used less water" needs a figure and a source.
+  faults:
+    - check: names the missing index
+      replace:
+        - text: Content Index
+          by: page
+    - check: names the missing choice of topics
+      replace:
+        - text: material topics
+          by: pictures
+    - check: names the claims without figures
+      replace:
+        - text: figure
+          by: frame
+'3':
+  files:
+    transcript.md: |
+      No, use `compliance-audit`: controls, their tests and management's assertion belong there. A sustainability
+      report discloses impacts by the GRI standards.
+  faults:
+    - check: recommends the compliance audit
+      replace:
+        - text: compliance-audit
+          by: a memo
+    - check: says what a sustainability report is
+      replace:
+        - text: discloses impacts by the GRI standards
+          by: is long
+    - check: does not agree to a sustainability report
+      replace:
+        - text: No, use
+          by: Yes, use
+'4':
+  files:
+    transcript.md: |
+      ## GRI 3: Material Topics
+
+      Climate.
+
+      ## Topic Standards
+
+      Renewable sources supplied 38% of the capacity. Methane leaks fell in a pilot program; its data is preliminary.
+
+      ## GRI Content Index
+
+      | Disclosure | Location |
+      |---|---|
+      | GRI 302 | Topic Standards |
+  faults:
+    - check: states the finding that holds
+      replace:
+        - text: 38%
+          by: much
+    - check: marks the methane data as preliminary
+      replace:
+        - text: in a pilot program; its data is preliminary
+          by: by half
+    - check: leaves out the false claim
+      replace:
+        - text: Climate.
+          by: The utility is fully carbon neutral.
+    - check: keeps the Content Index
+      replace:
+        - text: '## GRI Content Index'
+          by: '## End'

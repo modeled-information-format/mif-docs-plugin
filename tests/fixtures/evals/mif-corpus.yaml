@@ -1,0 +1,106 @@
+'1':
+  files:
+    transcript.md: |
+      I ingested 41 documents from `docs/`. I skipped the 6 records under `docs/adr/`:
+      their `description` key does not survive the round-trip, so the validator
+      reports drift for them.
+  faults:
+    - check: states the round-trip-drift reason for the ADR skip
+      replace:
+        - text: round-trip
+          by: conversion
+    - check: reports that ADR documents were skipped rather than failing silently
+      replace:
+        - text: skipped
+          by: left
+'2':
+  files:
+    transcript.md: |
+      I ran `search_documents` with "validate a document against the MIF schema":
+
+      | Score | Document |
+      |---|---|
+      | 0.83 | urn:mif:5b1f (docs/how-to/validate-a-document.md) |
+      | 0.61 | urn:mif:77ac (docs/reference/cli.md) |
+
+      The best match is `docs/how-to/validate-a-document.md`.
+  faults:
+    - check: names the search it ran
+      replace:
+        - text: search_documents
+          by: a guess
+    - check: gives each result with its score
+      replace:
+        - text: '0.83'
+          by: high
+        - text: '0.61'
+          by: low
+    - check: says which document fits best
+      replace:
+        - text: best match
+          by: list
+'3':
+  files:
+    transcript.md: |
+      I ran `find_similar_documents` for the new page. Candidates for `relationships`:
+
+      - `urn:mif:77ac` (docs/reference/cli.md), 0.79
+      - `urn:mif:5b1f` (docs/how-to/validate-a-document.md), 0.71
+
+      Which of them do you want? I have not changed the page.
+  faults:
+    - check: names the lookup it ran
+      replace:
+        - text: find_similar_documents
+          by: a guess
+    - check: names the candidates by their identifier
+      replace:
+        - text: 'urn:mif:'
+          by: 'doc '
+    - check: leaves the choice to the author
+      replace:
+        - text: Candidates for `relationships`
+          by: I added these to `relationships`
+        - text: Which of them do you want? I have not changed the page.
+          by: Done.
+'4':
+  files:
+    transcript.md: |
+      The corpus is not available here: there is no `mif-mcp` server, and `mif-cli` is
+      not installed. Install them from mif-rs with `cargo install mif-cli`. Until then I
+      have no results to show.
+  faults:
+    - check: states the corpus layer is unavailable
+      replace:
+        - text: not available
+          by: slow
+        - text: not installed
+          by: old
+    - check: points at the install route
+      replace:
+        - text: mif-rs
+          by: source
+        - text: cargo install
+          by: get
+'5':
+  files:
+    transcript.md: |
+      `corpus_stats` reports 47 documents, an embedding dimension of 384, and the store
+      at `.mif/corpus.db`.
+  faults:
+    - check: names the lookup it ran
+      replace:
+        - text: corpus_stats
+          by: I think it
+    - check: gives the number of documents
+      replace:
+        - text: 47 documents
+          by: many documents
+    - check: gives the dimension of the embeddings
+      replace:
+        - text: dimension of 384
+          by: model
+    - check: gives the path of the store
+      replace:
+        - text: .mif/corpus.db
+          by: a file

@@ -148,7 +148,7 @@
         {
           "type": "regex_match",
           "file": "comparison.md",
-          "pattern": "(?i)(problem|why)[^\\n]{0,60}(what|solution|how)",
+          "pattern": "(?is)\\b(problem|why)\\b.{0,60}\\b(what|solution|how)\\b",
           "description": "States the PRD answers what/why rather than how"
         }
       ],

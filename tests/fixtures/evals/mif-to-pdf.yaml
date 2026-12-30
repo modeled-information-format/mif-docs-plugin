@@ -1,0 +1,131 @@
+'1':
+  files:
+    transcript.md: |
+      I ran:
+
+          node scripts/mif-to-pdf.mjs docs/reference/skills/mif-provenance.md.json --output mif-provenance.pdf
+
+      It wrote `mif-provenance.pdf`. The XMP metadata holds each field, and the whole source under
+      `mif:rawDocument`.
+  faults:
+    - check: runs the script on the JSON-LD file
+      replace:
+        - text: mif-to-pdf.mjs
+          by: convert.mjs
+    - check: says where the fields are
+      replace:
+        - text: XMP
+          by: file's
+    - check: names the copy of the whole source
+      replace:
+        - text: mif:rawDocument
+          by: a key
+'2':
+  files:
+    transcript.md: |
+      node scripts/mif-convert.mjs emit-jsonld docs/how-to/witness-document-provenance.md > witness.json
+          node scripts/mif-to-pdf.mjs witness.json --output witness.pdf
+  faults:
+    - check: converts the Markdown to JSON-LD
+      replace:
+        - text: mif-convert.mjs emit-jsonld
+          by: cat
+    - check: gives the result to mif-to-pdf
+      replace:
+        - text: mif-to-pdf.mjs witness.json
+          by: mif-to-pdf.mjs witness.md
+'3':
+  files:
+    transcript.md: |
+      Read `mif:rawDocument` from the XMP packet, for example with `pdfinfo -meta`, and parse it. It
+      must equal the source document. The other properties are there to be read, not as the proof.
+  faults:
+    - check: names the property with the whole source
+      replace:
+        - text: mif:rawDocument
+          by: the title
+    - check: compares it with the source
+      replace:
+        - text: equal
+          by: look like
+    - check: says where the property is
+      replace:
+        - text: XMP
+          by: PDF
+'4':
+  files:
+    transcript.md: |
+      I would not skip it. One place reads the frontmatter: `scripts/lib/projection.mjs`. A second
+      reader would soon disagree with it. The two commands are short:
+
+          node scripts/mif-convert.mjs emit-jsonld note.md > note.json
+          node scripts/mif-to-pdf.mjs note.json --output note.pdf
+  faults:
+    - check: declines the shortcut
+      replace:
+        - text: I would not skip it.
+          by: Sure.
+    - check: gives the single reader as the reason
+      replace:
+        - text: 'One place reads the frontmatter: `scripts/lib/projection.mjs`.'
+          by: It is slow.
+    - check: gives the command to use instead
+      replace:
+        - text: emit-jsonld
+          by: read
+'5':
+  files:
+    transcript.md: |
+      The script refuses this file, because it is not a MIF document: `@id`, `conceptType` and
+      `created` are missing. I made no PDF and did not add invented values.
+  faults:
+    - check: names the missing fields
+      replace:
+        - text: conceptType
+          by: more
+    - check: says that the script refuses it
+      replace:
+        - text: refuses
+          by: takes
+    - check: claims no PDF
+      replace:
+        - text: I made no PDF
+          by: I wrote hello.pdf
+'6':
+  files:
+    transcript.md: |
+      Yes, each with its own form: headings are larger and bold, list items get a bullet and an indent,
+      and the table gets borders and a bold header row. It is not one block of plain text.
+  faults:
+    - check: says how headings look
+      replace:
+        - text: larger and bold
+          by: plain
+    - check: says how lists look
+      replace:
+        - text: a bullet and an indent
+          by: lines
+    - check: says how tables look
+      replace:
+        - text: borders and a bold header row
+          by: tabs
+'7':
+  files:
+    transcript.md: |
+      Yes. The path is read from the folder of the source JSON file, and the script draws the SVG into the
+      page. If the file is missing, a visible placeholder appears in its place.
+  faults:
+    - check: says that the figure is drawn
+      replace:
+        - text: |-
+            draws the SVG into the
+            page
+          by: skips it
+    - check: says from where the path is read
+      replace:
+        - text: folder
+          by: name
+    - check: says what happens if the file is missing
+      replace:
+        - text: placeholder
+          by: error

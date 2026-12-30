@@ -16,8 +16,12 @@ issue.
 3. Make the change. A skill lives in `skills/<name>/`, with its `SKILL.md`,
    its templates and its evals. The suite's own documentation lives in `docs/`,
    and every page there is a MIF document.
-4. Add a line under `[Unreleased]` in `CHANGELOG.md`.
-5. Open a pull request against `main`.
+4. If you add or change an eval, update `tests/fixtures/evals/<skill>.yaml`. Each
+   eval has a good sample there, and each of its `deterministic_checks` at least
+   one planted mistake: a text to replace, or a file to delete or create. Run
+   `node --test tests/check-evals.test.mjs`.
+5. Add a line under `[Unreleased]` in `CHANGELOG.md`.
+6. Open a pull request against `main`.
 
 Never commit to `main` directly. Pin every GitHub Action to a full commit SHA.
 

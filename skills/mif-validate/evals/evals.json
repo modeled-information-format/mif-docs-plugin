@@ -75,10 +75,10 @@
       "files": [],
       "deterministic_checks": [
         {
-          "type": "file_contains",
+          "type": "regex_match",
           "file": "restored.md",
-          "literal": "id: scratch-note-api-timeout",
-          "description": "Frontmatter carries the id derived from the JSON-LD @id"
+          "pattern": "(?m)^id: .*404c33f0-3023-5844-868e-335e7326a345",
+          "description": "Frontmatter carries the id of the JSON-LD @id"
         },
         {
           "type": "file_contains",

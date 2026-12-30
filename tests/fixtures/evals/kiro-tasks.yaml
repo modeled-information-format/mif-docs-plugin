@@ -1,0 +1,160 @@
+'1':
+  files:
+    tasks.md: |
+      ---
+      id: 5d0c7a52-5b0e-4a39-8c5e-0f4f7ad10b21
+      type: procedural
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # Tasks: profile avatar
+
+      - [ ] 1. Build the validator
+        - [ ] 1.1 Reject files over 5 MB
+          - _Requirements: 1.2_
+      - [ ] 2. Build the avatar store
+        - _Requirements: 1.1_
+  faults:
+    - check: Top-level task 1 is a checkbox list item
+      replace:
+        - text: '- [ ] 1.'
+          by: '- 1.'
+    - check: Task 1 has a checkbox sub-task 1.1
+      replace:
+        - text: '- [ ] 1.1'
+          by: '- 1.1'
+    - check: At least one task cites a numbered requirement
+      replace:
+        - text: '_Requirements:'
+          by: '_See:'
+    - check: 'Frontmatter declares type: procedural'
+      replace:
+        - text: 'type: procedural'
+          by: 'type: tasks'
+'2':
+  files:
+    tasks.md: |
+      - [ ] 1. Store the picture
+        - _Requirements: 1.1_
+      - [ ] 2. Show the preview
+        - _Requirements: 1.2_
+      - [ ] 3. Test the upload with a file over the limit
+        - _Requirements: 1.3_
+  faults:
+    - check: Uses numbered checkbox tasks, not unordered bullets
+      replace:
+        - text: '- [ ] '
+          by: '- '
+    - check: At least one task cites a requirement reference
+      replace:
+        - text: '_Requirements:'
+          by: '_About:'
+    - check: Does not carry over the original giant, untestable bullet verbatim
+      replace:
+        - text: 1. Store the picture
+          by: 1. Build the whole feature.
+'3':
+  files:
+    traceability-notes.md: |
+      The line `_Requirements: 1.2_` leads from a task back to `requirements.md`. So
+      anyone can check the coverage. A requirement without a task is unimplemented.
+  faults:
+    - check: 'References the _Requirements: citation convention'
+      replace:
+        - text: '_Requirements:'
+          by: '_See:'
+    - check: States a requirement with no task is unimplemented
+      replace:
+        - text: unimplemented
+          by: fine
+    - check: Names the upstream Kiro document(s) tasks.md derives from
+      replace:
+        - text: requirements.md
+          by: the source
+'4':
+  files:
+    gap-report.md: |
+      1. Task 3, "Wire the AvatarController", has no `_Requirements:` line.
+      2. Requirement 2.2 (cancel the preview) has no task.
+  faults:
+    - check: Flags the orphaned requirement 2.2 by number
+      replace:
+        - text: '2.2'
+          by: two
+    - check: Names the task missing its requirement citation
+      replace:
+        - text: AvatarController
+          by: controller
+    - check: Uses coverage-gap language for the untraced requirement
+      replace:
+        - text: no task
+          by: a note
+'5':
+  files:
+    tasks.md: |
+      There is no design.md yet, so this list is a best effort. Assumption: the export
+      holds the profile and the orders.
+
+      - [ ] 1. Write the CSV from the profile and the orders
+      - [ ] 2. Add the button to the account settings
+  faults:
+    - check: Still produces a numbered checkbox task list despite missing design.md
+      replace:
+        - text: '- [ ] 1.'
+          by: '1.'
+    - check: Explicitly flags the missing design.md / assumptions made
+      replace:
+        - text: 'There is no design.md yet, so this list is a best effort. Assumption: the'
+          by: The
+    - check: Task breakdown is scoped to the CSV export feature named in the prompt
+      replace:
+        - text: CSV
+          by: file
+'6':
+  files:
+    gate-notes.md: |
+      `type: procedural`, checked with `mif-validate tasks.md --level 1`. Level 2 adds
+      `namespace`, `modified` and `temporal`.
+  faults:
+    - check: States the MIF type is procedural
+      replace:
+        - text: 'type: procedural'
+          by: 'type: semantic'
+    - check: Names the specific gate invocation --level 1
+      replace:
+        - text: --level 1
+          by: --all
+    - check: Names namespace as an L2 field to climb to
+      replace:
+        - text: namespace
+          by: title
+'7':
+  files:
+    tasks.md: |
+      - [ ] 1. Record audit events
+        - _Requirements: 4.1_
+      - [ ] 2. Reset the password
+        - _Requirements: 1.1_
+      - [ ] 3. Enroll in MFA
+        - _Requirements: 2.1_
+      - [ ] 4. Revoke sessions
+        - _Requirements: 3.1_
+  faults:
+    - check: Has at least 4 top-level tasks (large feature is not compressed into 1-2 bullets)
+      replace:
+        - text: |-
+            - [ ] 4. Revoke sessions
+              - _Requirements: 3.1_
+          by: ''
+    - check: Covers the MFA enrollment sub-feature named in the prompt
+      replace:
+        - text: MFA
+          by: it
+    - check: Covers the audit logging sub-feature named in the prompt
+      replace:
+        - text: audit
+          by: some
+    - check: Tasks still cite requirement references at this larger scale
+      replace:
+        - text: '_Requirements:'
+          by: '_See:'

@@ -6,6 +6,38 @@
       "prompt": "Write a clinical study report for 'a phase III trial of an oral antihypertensive' on the ICH E3 skeleton, situated in the CTD module frame. Include: primary objective (superiority in mean systolic blood pressure reduction at 12 weeks vs. placebo), a randomized double-blind placebo-controlled parallel-group design with 1,200 participants, an efficacy result of 9.4 mmHg greater systolic reduction than placebo (95% CI 7.1 to 11.7), and a safety result of mostly mild dizziness with no excess serious adverse events versus placebo.",
       "expected_output": "A clinical study report following ICH E3 order: Synopsis, Ethics, Investigators/Structure, Objectives, Investigational Plan, Methods (efficacy & safety), Results, Discussion & Conclusions, Tables/Figures/Appendices. The report situates itself in the CTD five-module frame and states that an E3 CSR lives in Module 5. Objectives precede Methods precede Results. Efficacy and safety are reported distinctly, each with a citation resolving it to a source.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)Synopsis[\\s\\S]*Ethics[\\s\\S]*Objectives[\\s\\S]*Investigational Plan[\\s\\S]*Methods[\\s\\S]*Results[\\s\\S]*Discussion",
+          "description": "follows the order of ICH E3"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bmodule\\s+5\\b",
+          "description": "places the report in the CTD"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "9\\.4\\s+mmHg[\\s\\S]{0,60}7\\.1\\s+to\\s+11\\.7",
+          "description": "gives the result with its interval"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)dizziness",
+          "description": "reports the safety result"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?m)^type:\\s*semantic\\s*$",
+          "description": "has MIF frontmatter with type semantic"
+        }
+      ],
       "expectations": [
         "Includes all nine ICH E3 sections in order: Synopsis, Ethics, Investigators & Study Structure, Objectives, Investigational Plan, Methods, Results, Discussion & Conclusions, Tables/Figures/Appendices",
         "States the CTD five-module frame and that an ICH E3 CSR belongs in Module 5",
@@ -20,6 +52,26 @@
       "prompt": "Review this clinical-submission draft: it has a Synopsis claiming the drug 'worked great with almost no side effects,' a Results section stating '10 mmHg more reduction than placebo and barely any adverse events' with no reference list, no protocol or statistical-analysis-plan citation anywhere, and no CTD/Module 5 framing. What's wrong and how do I fix it?",
       "expected_output": "Identifies the missing citation traceability for every efficacy and safety claim as the core defect, flags the missing CTD/Module 5 framing and the missing scope caveat, and explains how to fix each.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(cit(e|es|ed|ations?)|source)\\b",
+          "description": "names the missing sources"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bmodule\\s+5\\b|\\bCTD\\b",
+          "description": "names the missing place in the CTD"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)(protocol|statistical\\s+analysis\\s+plan)",
+          "description": "names the documents to cite"
+        }
+      ],
       "expectations": [
         "Names the missing citations resolving every claim to a source as the central flaw, not a stylistic nitpick",
         "Flags that quantities like '10 mmHg' and 'barely any adverse events' are unsourced and unquantified (no CI, no rate)",
@@ -32,6 +84,26 @@
       "prompt": "We have the full manuscript of a peer-reviewed journal article reporting this same antihypertensive trial for a medical journal, written in the journal's own citation style with an abstract, introduction, methods, results, and discussion. Should this be authored as a clinical-submission document?",
       "expected_output": "Recommends the academic genre instead, explaining that a journal-style manuscript for peer review follows discipline citation conventions rather than the fixed ICH E3 CSR skeleton and CTD module frame that clinical-submission requires.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bacademic\\b",
+          "description": "recommends the academic genre"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bE3\\b|\\bCTD\\b",
+          "description": "names the skeleton that a submission has"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)^\\s*yes\\b",
+          "description": "does not agree to a submission"
+        }
+      ],
       "expectations": [
         "Recommends academic rather than clinical-submission for a peer-reviewed journal manuscript",
         "Explains that clinical-submission's defining trait is the fixed ICH E3 section order (Synopsis through Tables/Figures/Appendices) situated in the CTD module frame, which a journal article does not follow",
@@ -43,6 +115,26 @@
       "prompt": "Produce a clinical study report on 'a phase II oncology trial'. The evidence set includes a falsified claim (a sponsor release claiming the therapy cured 100% of patients with no recurrence ever observed) and a weakened claim (a subgroup signal suggesting longer progression-free survival in PD-L1-high patients, though the subgroup was underpowered), alongside a survived primary endpoint definition (objective response rate by RECIST 1.1 at 24 weeks). Handle each according to the genre's verification rules.",
       "expected_output": "A CSR that excludes the falsified 100%-cure claim entirely, includes the weakened PD-L1 subgroup signal with an explicit uncertainty qualifier (underpowered/exploratory/hypothesis-generating), uses the survived RECIST 1.1 endpoint definition, and keeps ICH E3 section ordering with CTD framing.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "RECIST\\s+1\\.1",
+          "description": "uses the endpoint that holds"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?is)PD-L1.{0,200}\\b(underpowered|exploratory|hypothesis-generating)\\b",
+          "description": "marks the subgroup signal as uncertain"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)(100\\s?%[^.]{0,30}\\bcured?|\\bcured?\\b[^.]{0,30}100\\s?%)",
+          "description": "leaves out the false claim of a cure"
+        }
+      ],
       "expectations": [
         "The falsified 100%-cure claim does not appear as an efficacy result; it is referenced only if describing the exclusion policy",
         "The weakened PD-L1 subgroup signal appears but carries an explicit uncertainty qualifier such as 'underpowered', 'exploratory', or 'hypothesis-generating' rather than being asserted as confirmed",

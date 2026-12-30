@@ -71,7 +71,7 @@
         {
           "type": "regex_match",
           "file": "review-notes.md",
-          "pattern": "(?i)(pro|con|trade-off|tradeoff)",
+          "pattern": "(?i)\\b(pros|cons|trade-?offs?)\\b",
           "description": "Discusses pros/cons or trade-offs as the fix"
         },
         {
@@ -233,13 +233,13 @@
         {
           "type": "regex_match",
           "file": "assessment.md",
-          "pattern": "(?i)(no|not a design doc|does not count)",
+          "pattern": "(?i)(\\bno\\b[,.:]|not (yet )?a (\\S+ )?design doc|does(n't| not) (count|qualify))",
           "description": "States clearly that the one-pager does not qualify as-is"
         },
         {
           "type": "regex_match",
           "file": "assessment.md",
-          "pattern": "(?i)(pro|con|trade-off|tradeoff)",
+          "pattern": "(?i)\\b(pros|cons|trade-?offs?)\\b",
           "description": "Frames the gap in terms of missing trade-offs/pros-cons"
         }
       ],

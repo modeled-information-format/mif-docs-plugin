@@ -1,0 +1,143 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 6e0c7a52-5b0e-4a39-8c5e-0f4f7ad10a31
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # Clinical study report (CTD Module 5)
+
+      ## Synopsis
+
+      A phase III trial against placebo.
+
+      ## Ethics
+
+      Approved by the ethics committee.
+
+      ## Investigators and Structure
+
+      40 sites.
+
+      ## Objectives
+
+      Superiority in mean systolic pressure at 12 weeks.
+
+      ## Investigational Plan
+
+      Randomized, double-blind, 1,200 participants.
+
+      ## Methods
+
+      Office blood pressure.
+
+      ## Results
+
+      Reduction 9.4 mmHg greater than placebo (95% CI 7.1 to 11.7) [1]. Dizziness was mild;
+      serious adverse events were not more frequent [1].
+
+      ## Discussion and Conclusions
+
+      The primary objective was met.
+
+      ## Tables, Figures and Appendices
+
+      [1] Statistical analysis report, table 14.
+  faults:
+    - check: follows the order of ICH E3
+      replace:
+        - text: '## Ethics'
+          by: '## Notes'
+        - text: ethics
+          by: a
+    - check: places the report in the CTD
+      replace:
+        - text: Module 5
+          by: file
+    - check: gives the result with its interval
+      replace:
+        - text: (95% CI 7.1 to 11.7)
+          by: ''
+    - check: reports the safety result
+      replace:
+        - text: Dizziness
+          by: Nothing
+    - check: has MIF frontmatter with type semantic
+      replace:
+        - text: 'type: semantic'
+          by: ''
+'2':
+  files:
+    transcript.md: |
+      The core defect: no claim on efficacy or safety leads to a source. Cite the protocol
+      and the statistical analysis plan for "10 mmHg" and for the adverse events.
+
+      The report also lacks its place in the CTD, Module 5. "Worked great" is no finding:
+      give the estimate with its interval.
+  faults:
+    - check: names the missing sources
+      replace:
+        - text: source
+          by: end
+        - text: Cite
+          by: Read
+    - check: names the missing place in the CTD
+      replace:
+        - text: the CTD, Module 5
+          by: the file
+    - check: names the documents to cite
+      replace:
+        - text: |-
+            protocol
+            and the statistical analysis plan
+          by: papers
+'3':
+  files:
+    transcript.md: |
+      No, use `academic`. A manuscript for a journal follows the citation style of its
+      field. A clinical submission follows the fixed ICH E3 skeleton for a regulator.
+  faults:
+    - check: recommends the academic genre
+      replace:
+        - text: academic
+          by: other
+    - check: names the skeleton that a submission has
+      replace:
+        - text: ICH E3
+          by: usual
+    - check: does not agree to a submission
+      replace:
+        - text: No, use
+          by: Yes, use
+'4':
+  files:
+    transcript.md: |
+      ## Objectives
+
+      Objective response rate by RECIST 1.1 at 24 weeks.
+
+      ## Results
+
+      Patients with high PD-L1 may live longer without progression. This is exploratory: the
+      subgroup was underpowered.
+  faults:
+    - check: uses the endpoint that holds
+      replace:
+        - text: RECIST 1.1
+          by: scans
+    - check: marks the subgroup signal as uncertain
+      replace:
+        - text: |-
+            This is exploratory: the
+            subgroup was underpowered.
+          by: This is proven.
+    - check: leaves out the false claim of a cure
+      replace:
+        - text: |
+            ## Results
+          by: |
+            ## Results
+
+            The therapy cured 100% of patients.

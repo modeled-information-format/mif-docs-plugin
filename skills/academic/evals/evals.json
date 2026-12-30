@@ -6,6 +6,38 @@
       "prompt": "Write a formal academic research report on 'energy efficiency of large language model inference' from these three sources: (1) Dao (2023), FlashAttention-2, reports reduced GPU memory bandwidth consumption on A100 hardware, https://arxiv.org/abs/2307.08691; (2) Jiang et al. (2024), a mixture-of-experts model, reports that routing activates only a fraction of total parameters per token, https://arxiv.org/abs/2401.04088; (3) a 2026 study arguing transformer inference energy scales roughly with sequence length. Use the default author-date (APA) citation style.",
       "expected_output": "A complete academic report with all six IMRaD sections in order (Abstract, Background/Related Context, Method, Findings, Discussion, References), author-date in-text citations such as '(Dao, 2023)' resolving to a full References list, and every claim in Findings traceable to one of the three supplied sources.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)##[^\\n]*Abstract[\\s\\S]*##[^\\n]*Background[\\s\\S]*##[^\\n]*Method[\\s\\S]*##[^\\n]*Findings[\\s\\S]*##[^\\n]*Discussion[\\s\\S]*##[^\\n]*References",
+          "description": "has the six sections in their order"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "\\(Dao,\\s+2023\\)",
+          "description": "cites by author and date in the text"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)##[^\\n]*References[\\s\\S]*2307\\.08691[\\s\\S]*2401\\.04088",
+          "description": "lists the sources with their addresses"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)##[^\\n]*Discussion[\\s\\S]*limitation",
+          "description": "names a limitation in the discussion"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?m)^type:\\s*semantic\\s*$",
+          "description": "has MIF frontmatter with type semantic"
+        }
+      ],
       "expectations": [
         "Contains all six required sections in order: Abstract, Background/Related Context, Method, Findings, Discussion, References",
         "Uses author-date in-text citations (e.g. '(Dao, 2023)') rather than numbered markers, since author-date is the default mode",
@@ -18,6 +50,32 @@
       "prompt": "Review this academic-report draft: it has an Abstract, Background, Method, Findings, and Discussion section, all stating claims about dense retrieval and RAG evaluation as settled fact, and a Discussion that declares the topic 'a solved problem.' There is no References section and no citation of any kind anywhere in the document. What's wrong and how do I fix it?",
       "expected_output": "Identifies the total absence of citations and a References section as the core, load-bearing defect — the genre's central requirement that every claim trace to a real, verifiable source — and separately flags the unhedged 'solved problem' claim as a violation of the honesty/limitations rule, with concrete fixes for each.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\breferences\\b",
+          "description": "names the missing References section"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(cited|citations?|cites?)\\b",
+          "description": "names the missing citations"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)solved\\s+problem",
+          "description": "names the claim that is too strong"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(limitations?|hedge|qualif\\w+)\\b",
+          "description": "says how to weaken that claim"
+        }
+      ],
       "expectations": [
         "Names the complete absence of citations and a References section as the central, most load-bearing flaw, not a minor style note",
         "Explains that every claim in an academic report must trace to a real, verifiable cited source, and that omitting a claim is preferable to fabricating a citation for it",
@@ -30,6 +88,26 @@
       "prompt": "We're evaluating three candidate vector databases against our latency, cost, and durability requirements, and we want a comparison table that grounds a single recommendation. Should this be an academic report?",
       "expected_output": "Recommends the engineering genre instead, explaining that a practitioner evaluation built around a mandatory options-vs-criteria comparison table is engineering's defining trait, whereas an academic report is a scholarly IMRaD write-up centered on cited evidence and method rather than a required trade-off matrix. Also distinguishes from google-design-doc's informal prose-driven alternatives.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bengineering\\b",
+          "description": "recommends the engineering genre"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)(comparison|trade-?offs?)\\s+(table|matrix)",
+          "description": "gives the comparison table as the reason"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)^\\s*(yes|sure)\\b",
+          "description": "does not agree to an academic report"
+        }
+      ],
       "expectations": [
         "Recommends the engineering genre rather than academic for this request",
         "Explains that engineering's defining trait is a mandatory options-vs-criteria comparison table, which this scenario needs and academic does not require",
@@ -42,6 +120,26 @@
       "prompt": "Write a formal academic research report on 'sleep duration and cognitive performance' from three sources — Walker (2023) on working-memory impairment under sleep restriction, Van Dongen (2024) on partial recovery of attention after chronic restriction, and Patanaik (2025) on individual differences in vulnerability to sleep loss — but use IMRaD/Vancouver mode: numbered in-text citations like [1], [2] resolving to a numerically ordered reference list, NOT author-date.",
       "expected_output": "A complete academic report with all six IMRaD sections, using numbered Vancouver-style in-text citations ([1], [2], [3]) resolving to a numerically ordered References list, with no author-date parentheticals such as '(Walker, 2023)' anywhere in the document.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)##[^\\n]*Abstract[\\s\\S]*##[^\\n]*Background[\\s\\S]*##[^\\n]*Method[\\s\\S]*##[^\\n]*Findings[\\s\\S]*##[^\\n]*Discussion[\\s\\S]*##[^\\n]*References",
+          "description": "has the six sections in their order"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "\\[1\\][\\s\\S]*\\[2\\][\\s\\S]*\\[3\\]",
+          "description": "cites with numbers in the text"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "\\((Walker|Van Dongen|Patanaik)[^()\\n]*,\\s*20\\d\\d\\)",
+          "description": "does not cite by author and date"
+        }
+      ],
       "expectations": [
         "Uses numbered in-text citation markers such as [1], [2], [3] consistently throughout, per the requested Vancouver/IMRaD mode",
         "The References section is numerically ordered to match the in-text markers, not alphabetized by author",

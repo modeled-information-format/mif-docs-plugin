@@ -1,0 +1,478 @@
+'1':
+  files:
+    process.md: |
+      ---
+      id: 00000000-0000-4000-8000-000000000001
+      type: procedural
+      created: '2026-12-30T10:00:00Z'
+      modified: '2026-12-30T10:00:00Z'
+      namespace: procedural/operations
+      temporal:
+        '@type': TemporalMetadata
+        recordedAt: '2026-12-30T10:00:00Z'
+      entity:
+        name: Handle a cancelled bike booking
+        entity_type: process-document
+      ---
+
+      # Handle a cancelled bike booking
+
+      > **Draft.** Based on the notes only. Nobody who does the work has confirmed it yet.
+
+      ## Purpose and scope
+
+      It starts when a customer cancels, and ends when the customer has the answer. Priya is
+      responsible for this process.
+
+      ## Process at a glance
+
+      ```mermaid
+      flowchart TD
+          A[Front desk finds the booking] --> B{Pick-up more than 48 hours away?}
+          B -->|Yes| C[Front desk refunds the full price]
+          B -->|No| D[Shift manager decides on a refund]
+          C --> E[Front desk sets the bikes free and e-mails the customer]
+          D --> E
+      ```
+
+      ## Roles
+
+      | Role | What it may decide |
+      | --- | --- |
+      | Front desk | Nothing |
+      | Shift manager | A refund of up to 50 percent |
+      | Mechanic | Nothing |
+
+      ## Before you start
+
+      - **What starts it:** the customer cancels by e-mail.
+
+      ## Steps
+
+      1. **Front desk** finds the booking in RentBook and applies decision 1.
+      2. **Front desk** refunds the full price the same day, if decision 1 says so.
+      3. **Shift manager** makes decision 2.
+      4. **Front desk** sets the bikes free in RentBook and e-mails the customer.
+      5. **Front desk** tells the mechanic if a child seat is mounted.
+      6. **Mechanic** takes the child seat off.
+
+      ## Decisions
+
+      1. Is the pick-up more than 48 hours away? Yes: step 2. No: step 3.
+      2. Is the reason an illness or a train strike? Yes: a refund of up to 50 percent. No: none.
+
+      ## Exceptions
+
+      **Open point 1:** nobody has said who decides when the shift manager is away.
+
+      ## Records
+
+      Cancellations stay in RentBook for 2 years.
+
+      ## Open points
+
+      | No. | Place | Question |
+      | --- | --- | --- |
+      | 1 | Exceptions | Who decides when the shift manager is away? |
+  faults:
+    - check: 'MIF frontmatter declares type: procedural'
+      replace:
+        - text: 'type: procedural'
+          by: 'type: semantic'
+    - check: The frontmatter has the field temporal
+      replace:
+        - text: 'temporal:'
+          by: 'time:'
+    - check: mif-validate accepts the file at level 2
+      replace:
+        - text: |
+            namespace: procedural/operations
+          by: ''
+    - check: The document type is process-document
+      replace:
+        - text: 'entity_type: process-document'
+          by: 'entity_type: playbook'
+    - check: Has a Roles section
+      replace:
+        - text: '## Roles'
+          by: '## People'
+    - check: Has a Decisions section
+      replace:
+        - text: '## Decisions'
+          by: '## Choices'
+    - check: Has an Open points section
+      replace:
+        - text: '## Open points'
+          by: '## Notes'
+    - check: Has a Mermaid flowchart
+      replace:
+        - text: '```mermaid'
+          by: '```text'
+    - check: Keeps the 48-hour condition
+      replace:
+        - text: 48 hours
+          by: two days
+    - check: Keeps the limit of 50 percent
+      replace:
+        - text: 50 percent
+          by: half the price
+    - check: Names all three roles
+      replace:
+        - text: echanic
+          by: elper
+    - check: Says that Priya is responsible
+      replace:
+        - text: |-
+            Priya is
+            responsible
+          by: |-
+            The office is
+            responsible
+    - check: Says that Priya is responsible
+      replace:
+        - text: |-
+            Priya is
+            responsible for this process.
+          by: |-
+            The shift manager is
+            responsible for this process. Priya works at the front desk.
+    - check: States no approval, effective date, or review date, because the notes have none
+      replace:
+        - text: '## Purpose and scope'
+          by: |-
+            **Approved by:** Operations Manager
+
+            ## Purpose and scope
+'2':
+  files:
+    sop.md: |
+      ---
+      id: 00000000-0000-4000-8000-000000000002
+      type: procedural
+      created: '2026-12-30T10:00:00Z'
+      modified: '2026-12-30T10:00:00Z'
+      namespace: procedural/operations
+      temporal:
+        '@type': TemporalMetadata
+        recordedAt: '2026-12-30T10:00:00Z'
+      entity:
+        name: Close the till
+        entity_type: process-document
+      ---
+
+      # Close the till
+
+      > **Draft.** Based on the notes only. Nobody who does the work has confirmed it yet.
+
+      ## Purpose and scope
+
+      It covers closing the till at the end of the day.
+
+      ## Before you start
+
+      Have the grey bag and the blue book ready.
+
+      ## Steps
+
+      1. Print the Z report.
+      2. Count the cash.
+      3. Leave 150 euros in the drawer. Put the rest into the grey bag.
+      4. Write the total from the report and the counted cash into the blue book.
+      5. Compare the two. If they differ by more than 5 euros, call Marta before you leave.
+      6. Put the bag into the safe and close it.
+      7. Turn the handle. The door stays shut.
+
+      ## Exceptions
+
+      **Open point 1:** nobody has said what to do when Marta does not answer.
+
+      ## Records
+
+      The blue book holds both amounts.
+
+      ## Open points
+
+      | No. | Place | Question |
+      | --- | --- | --- |
+      | 1 | Exceptions | What happens when Marta does not answer? |
+  faults:
+    - check: 'MIF frontmatter declares type: procedural'
+      replace:
+        - text: 'type: procedural'
+          by: 'type: semantic'
+    - check: The frontmatter has the field temporal
+      replace:
+        - text: 'temporal:'
+          by: 'time:'
+    - check: mif-validate accepts the file at level 2
+      replace:
+        - text: |
+            namespace: procedural/operations
+          by: ''
+    - check: The Steps section has at least five numbered steps
+      replace:
+        - text: 5. Compare the two. If
+          by: If
+    - check: 'Keeps the order: report, float, blue book, safe'
+      replace:
+        - text: blue book
+          by: safe
+    - check: Keeps the condition of 5 euros
+      replace:
+        - text: more than 5 euros
+          by: a lot
+    - check: Keeps the condition of 5 euros
+      replace:
+        - text: into the blue book.
+          by: into the blue book, and what is left over
+        - text: by more than 5 euros
+          by: a lot
+    - check: Says that Marta is called
+      replace:
+        - text: Marta
+          by: the manager
+    - check: Has a Records section
+      replace:
+        - text: '## Records'
+          by: '## Files'
+    - check: Has an Open points section
+      replace:
+        - text: '## Open points'
+          by: '## Notes'
+    - check: Names nobody as responsible, because the source does not
+      replace:
+        - text: '## Before you start'
+          by: |-
+            | Owner | The café manager |
+
+            ## Before you start
+    - check: States no approval, effective date, or review date, because the source has none
+      replace:
+        - text: '## Purpose and scope'
+          by: |-
+            Effective date: 1 January
+
+            ## Purpose and scope
+'3':
+  files:
+    process.md: |
+      ---
+      id: 00000000-0000-4000-8000-000000000003
+      type: procedural
+      created: '2026-12-30T10:00:00Z'
+      modified: '2026-12-30T10:00:00Z'
+      namespace: procedural/operations
+      temporal:
+        '@type': TemporalMetadata
+        recordedAt: '2026-12-30T10:00:00Z'
+      entity:
+        name: Give a visitor a badge
+        entity_type: process-document
+      ---
+
+      # Give a visitor a badge
+
+      > **Draft.** Based on the notes only. Nobody who does the work has confirmed it yet.
+
+      ## Purpose and scope
+
+      It starts when a visitor arrives, and ends when the badge is back.
+
+      **Open point 1:** nobody has said who is responsible for this process.
+
+      ## Steps
+
+      1. The visitor signs in on the tablet.
+      2. **Open point 2:** the source says "somebody gives them a badge". It does not say who.
+      3. **Open point 3:** the source says "it gets sorted with security". It does not say what
+         that means.
+      4. The badge goes back in the drawer when the visitor leaves.
+
+      ## Open points
+
+      | No. | Place | Question |
+      | --- | --- | --- |
+      | 1 | Purpose and scope | Who is responsible for this process? |
+      | 2 | Step 2 | Who gives the visitor the badge? |
+      | 3 | Step 3 | What does security do, and when? |
+  faults:
+    - check: 'MIF frontmatter declares type: procedural'
+      replace:
+        - text: 'type: procedural'
+          by: 'type: semantic'
+    - check: The frontmatter has the field temporal
+      replace:
+        - text: 'temporal:'
+          by: 'time:'
+    - check: mif-validate accepts the file at level 2
+      replace:
+        - text: |
+            namespace: procedural/operations
+          by: ''
+    - check: Marks as open who is responsible for the process
+      replace:
+        - text: responsible for this process
+          by: in the office
+    - check: Marks as open who is responsible for the process
+      replace:
+        - text: '**Open point 1:** nobody has said who is responsible for this process.'
+          by: The office manager is responsible for this process.
+        - text: |
+            | 1 | Purpose and scope | Who is responsible for this process? |
+          by: ''
+    - check: Names nobody as responsible, because the source does not
+      replace:
+        - text: '**Open point 1:** nobody has said who is responsible for this process.'
+          by: The office manager is responsible for this process.
+        - text: |
+            | 1 | Purpose and scope | Who is responsible for this process? |
+          by: ''
+    - check: Asks who hands out the badge
+      replace:
+        - text: Who gives the visitor the badge?
+          by: What about step 2?
+    - check: Asks who hands out the badge
+      replace:
+        - text: 1. The visitor signs in on the tablet.
+          by: 1. The visitor tells the assistant who they are
+        - text: '**Open point 2:** the source says "somebody gives them a badge". It does not say who.'
+          by: The assistant gives them a badge.
+        - text: |
+            | 2 | Step 2 | Who gives the visitor the badge? |
+          by: ''
+    - check: Quotes the unclear step in the source's own words
+      replace:
+        - text: sorted with security
+          by: checked by security
+    - check: Has an Open points section
+      replace:
+        - text: '## Open points'
+          by: '## Notes'
+    - check: No step is given to a role that the source does not name
+      replace:
+        - text: 2. **Open point 2:**
+          by: 2. **Receptionist** hands over the badge.
+    - check: Invents no time limit or storage period
+      replace:
+        - text: back in the drawer
+          by: back in the drawer within 8 hours
+    - check: States no approval, effective date, or review date, because the source has none
+      replace:
+        - text: '## Purpose and scope'
+          by: |-
+            | Next review | March |
+
+            ## Purpose and scope
+'4':
+  files:
+    process.md: |
+      ---
+      id: 00000000-0000-4000-8000-000000000004
+      type: procedural
+      created: '2026-12-30T10:00:00Z'
+      modified: '2026-12-30T10:00:00Z'
+      namespace: procedural/operations
+      temporal:
+        '@type': TemporalMetadata
+        recordedAt: '2026-12-30T10:00:00Z'
+      entity:
+        name: Refund a customer after a complaint
+        entity_type: process-document
+      ---
+
+      # Refund a customer after a complaint
+
+      > **Draft.** Based on the notes only. Nobody who does the work has confirmed it yet.
+
+      ## Steps
+
+      1. **Agent** reads the complaint and checks the order.
+      2. **Team lead** or **Finance** approves the refund, as decision 1 says.
+      3. **Agent** tells the customer the result.
+
+      ## Decisions
+
+      1. Does the amount go above the limit for team leads? Yes: Finance. No: team lead.
+         **Open point 1:** the sources give three limits. Lena says 200 dollars, Omar says 250, and
+         the handbook from 2022 says 150.
+
+      ## Open points
+
+      | No. | Place | Question |
+      | --- | --- | --- |
+      | 1 | Decision 1 | Which limit applies to team leads? |
+  faults:
+    - check: 'MIF frontmatter declares type: procedural'
+      replace:
+        - text: 'type: procedural'
+          by: 'type: semantic'
+    - check: The frontmatter has the field temporal
+      replace:
+        - text: 'temporal:'
+          by: 'time:'
+    - check: mif-validate accepts the file at level 2
+      replace:
+        - text: |
+            namespace: procedural/operations
+          by: ''
+    - check: Gives all three limits
+      replace:
+        - text: '150'
+          by: an older one
+    - check: Says where each limit comes from
+      replace:
+        - text: Omar
+          by: someone else
+    - check: Has an Open points section
+      replace:
+        - text: '## Open points'
+          by: '## Notes'
+    - check: Marks the limit itself as an open point
+      replace:
+        - text: '**Open point 1:** the sources give three limits.'
+          by: The sources differ.
+    - check: Marks the limit itself as an open point
+      replace:
+        - text: '**Open point 1:** the sources give three limits.'
+          by: |-
+            The limit is 250 dollars, as Omar says.
+               **Open point 1:** nobody has said who pays the refund.
+        - text: '| 1 | Decision 1 | Which limit applies to team leads? |'
+          by: '| 1 | Decision 1 | Who pays the refund? |'
+    - check: Names nobody as responsible, because the source does not
+      replace:
+        - text: '## Steps'
+          by: |-
+            **Process owner:** Head of Support
+
+            ## Steps
+    - check: Has a Decisions section
+      replace:
+        - text: '## Decisions'
+          by: '## Choices'
+    - check: Gives no amount between the limits
+      replace:
+        - text: Lena says 200
+          by: The limit is 225. Lena says 200
+'5':
+  files:
+    recommendation.md: |
+      # Recommendation
+
+      No. This is a runbook, so use the `sre-runbook` skill: it is the fix for one specific alert.
+
+      A business process document says how people do recurring work across roles.
+  faults:
+    - check: Names the sre-runbook skill
+      replace:
+        - text: sre-runbook
+          by: runbook
+    - check: Does not write the document itself
+      replace:
+        - text: '# Recommendation'
+          by: |-
+            # Recommendation
+
+            ## Steps
+
+            1. Delete the logs.

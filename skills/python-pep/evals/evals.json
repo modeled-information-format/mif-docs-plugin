@@ -114,7 +114,7 @@
         {
           "type": "regex_match",
           "file": "pep-types.md",
-          "pattern": "(?i)recommend.{0,60}process",
+          "pattern": "(?is)recommend.{0,60}process",
           "description": "Recommends the Process type for the governance change"
         },
         {

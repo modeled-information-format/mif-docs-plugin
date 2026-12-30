@@ -1,0 +1,205 @@
+'1':
+  files:
+    playbook.md: |
+      ---
+      id: 5d0c7a52-5b0e-4a39-8c5e-0f4f7ad10b51
+      type: procedural
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # Sev1 outage
+
+      ## Scenario & Scope
+
+      The checkout API is down for all customers.
+
+      ## Roles & Responsibilities
+
+      The incident commander decides, also about a rollback.
+
+      ## Decision Framework
+
+      After 15 minutes without a cause, call the VP of Engineering.
+
+      ## Phases
+
+      Stabilize: ends when customers can pay again.
+
+      ## Communications Plan
+
+      An update every 15 minutes in the incident channel.
+
+      ## Post-Incident Review
+
+      Within five working days.
+  faults:
+    - check: Has a Roles & Responsibilities section
+      replace:
+        - text: '## Roles & Responsibilities'
+          by: '## People'
+    - check: Has a Decision Framework section
+      replace:
+        - text: '## Decision Framework'
+          by: '## Choices'
+    - check: Has a Communications Plan section
+      replace:
+        - text: '## Communications Plan'
+          by: '## Updates'
+    - check: Has a Post-Incident Review section
+      replace:
+        - text: '## Post-Incident Review'
+          by: '## Later'
+    - check: 'MIF frontmatter declares type: procedural'
+      replace:
+        - text: 'type: procedural'
+          by: 'type: playbook'
+'2':
+  files:
+    classification.md: |
+      No, this is a runbook: tactical commands for one known fault. A playbook says who
+      decides and when to escalate. Use the `sre-runbook` skill for these steps.
+  faults:
+    - check: Recommends the runbook genre for this content
+      replace:
+        - text: runbook
+          by: list
+    - check: Uses 'tactical' framing to describe the command list
+      replace:
+        - text: tactical
+          by: short
+    - check: Names the sre-runbook skill by name
+      replace:
+        - text: sre-runbook
+          by: runbook
+    - check: Does not restructure the answer into a full playbook with a roles section
+      replace:
+        - text: Use the
+          by: |-
+            ## Roles & Responsibilities
+
+            Use the
+'3':
+  files:
+    playbook.md: |
+      ---
+      type: procedural
+      ---
+
+      ## Roles & Responsibilities
+
+      | Role | May decide |
+      |---|---|
+      | Incident commander | Rollback, escalation |
+
+      ## Communications Plan
+
+      Engineering hears from us every 15 minutes, customers every 30 minutes.
+  faults:
+    - check: Has a Roles & Responsibilities section
+      replace:
+        - text: '## Roles & Responsibilities'
+          by: '## Team'
+    - check: Has a Communications Plan section
+      replace:
+        - text: '## Communications Plan'
+          by: '## Talk'
+    - check: States a concrete communications cadence, not just 'regular updates'
+      replace:
+        - text: every 15 minutes, customers every 30 minutes
+          by: regularly
+    - check: 'MIF frontmatter declares type: procedural'
+      replace:
+        - text: 'type: procedural'
+          by: 'type: semantic'
+'4':
+  files:
+    playbook.md: |
+      # Wave of angry replies on social media
+
+      ## Roles & Responsibilities
+
+      The community lead answers. The head of communications approves statements.
+
+      ## Decision Framework
+
+      More than 200 angry replies in an hour: stop all planned posts.
+
+      ## Phases
+
+      Listen, answer, follow up.
+  faults:
+    - check: Has a Roles & Responsibilities section
+      replace:
+        - text: '## Roles & Responsibilities'
+          by: '## Team'
+    - check: Has a Decision Framework section
+      replace:
+        - text: '## Decision Framework'
+          by: '## Choices'
+    - check: Has a Phases section
+      replace:
+        - text: '## Phases'
+          by: '## Steps'
+    - check: Content is grounded in the social-media incident domain from the prompt
+      replace:
+        - text: on social media
+          by: in the checkout API
+'5':
+  files:
+    gate-notes.md: |
+      `type: procedural`, checked with `mif-validate playbook.md --level 1`. Level 2 adds
+      `namespace`, `modified` and `temporal`.
+  faults:
+    - check: States the MIF type is procedural
+      replace:
+        - text: 'type: procedural'
+          by: 'type: playbook'
+    - check: Names mif-validate as the gate
+      replace:
+        - text: mif-validate
+          by: a linter
+    - check: Names the specific gate invocation --level 1
+      replace:
+        - text: --level 1
+          by: --all
+    - check: Names namespace as an L2 field to climb to
+      replace:
+        - text: namespace
+          by: title
+'6':
+  files:
+    playbook.md: |
+      ## Scenario & Scope
+
+      TBD: which kind of incident is this for?
+
+      ## Roles & Responsibilities
+
+      TBD
+
+      ## Decision Framework
+
+      TBD
+
+      ## Communications Plan
+
+      TBD
+  faults:
+    - check: Has a Roles & Responsibilities section even with no scenario given
+      replace:
+        - text: '## Roles & Responsibilities'
+          by: '## Team'
+    - check: Has a Decision Framework section even with no scenario given
+      replace:
+        - text: '## Decision Framework'
+          by: '## Choices'
+    - check: Has a Communications Plan section even with no scenario given
+      replace:
+        - text: '## Communications Plan'
+          by: '## Talk'
+    - check: Marks unspecified scenario details as placeholders rather than inventing a fake scenario
+      replace:
+        - text: 'TBD: which kind of incident is this for?'
+          by: The payment service is down.
+        - text: TBD
+          by: The lead decides.

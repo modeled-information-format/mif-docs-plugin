@@ -1,0 +1,191 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 3f0c7f0e-0a57-4a55-9f0e-6b7a4f1f2a10
+      type: adr
+      title: Adopt PostgreSQL as the primary datastore
+      status: accepted
+      created: 2026-06-29
+      ---
+
+      # ADR-0007: Adopt PostgreSQL as the primary datastore
+
+      ## Context and Problem Statement
+
+      The service needs one primary datastore with transactions across tables.
+
+      ## Decision Drivers
+
+      - WHEN two orders touch the same stock row, the datastore SHALL keep the count correct.
+
+      ## Considered Options
+
+      ### Option 1: PostgreSQL
+
+      Relational, with transactions and JSON columns.
+
+      ### Option 2: MongoDB
+
+      Flexible documents, but joins move into the application.
+
+      ### Option 3: DynamoDB
+
+      Little to operate, but the access patterns are fixed early.
+
+      ## Decision Outcome
+
+      We adopt PostgreSQL, because it alone meets the transaction driver.
+
+      ## Consequences
+
+      - Good: one query language for reports and the service.
+      - Bad: we operate failover ourselves.
+      - Neutral: the team keeps its present schema tool.
+  faults:
+    - check: H1 title carries an ADR-NNNN identifier
+      replace:
+        - text: '# ADR-0007:'
+          by: '# Decision:'
+    - check: Considered Options section is present
+      replace:
+        - text: '## Considered Options'
+          by: '## Our choice'
+    - check: At least two options are considered (Option 2 present)
+      replace:
+        - text: '### Option 2: MongoDB'
+          by: '### Also seen: MongoDB'
+        - text: '### Option 3'
+          by: '### Later'
+    - check: Consequences section is present
+      replace:
+        - text: '## Consequences'
+          by: '## Next steps'
+    - check: Status frontmatter value is one of the lifecycle enum values
+      replace:
+        - text: 'status: accepted'
+          by: 'status: done'
+'2':
+  files:
+    transcript.md: |
+      This draft records a preference, not a decision.
+
+      - **There are no Considered Options.** "The lead likes it" is no comparison.
+        Name at least two databases and say why the others lost.
+      - **There are no Consequences.** Say what gets better, what gets worse, and
+        what stays the same.
+      - **'Done' is not a valid status.** Use proposed, accepted, deprecated, or
+        superseded.
+
+      Corrected skeleton:
+
+      ```markdown
+      ## Considered Options
+      ## Decision Outcome
+      ## Consequences
+      ```
+  faults:
+    - check: Response names the missing Considered Options section
+      replace:
+        - text: Considered Options
+          by: Alternatives
+    - check: Response names the missing Consequences section
+      replace:
+        - text: Consequences
+          by: Results
+    - check: Response flags 'Done' as not a valid status
+      replace:
+        - text: is not a valid status
+          by: tells the reader that work has ended
+    - check: Response names the full lifecycle enum in order
+      replace:
+        - text: proposed, accepted, deprecated, or
+          by: accepted or
+'3':
+  files:
+    transcript.md: |
+      An accepted ADR is immutable, so do not rewrite last year's text.
+
+      1. Write a new ADR with its own context, options and outcome.
+      2. Set the status of the old one to `superseded`.
+      3. Link the two: the old ADR gets a `superseded-by` relationship to the new
+         one, and the new one gets `supersedes`.
+
+      A reader who finds the old record then sees at once that it no longer applies.
+  faults:
+    - check: Response states an accepted ADR is immutable
+      replace:
+        - text: is immutable, so do not rewrite last year's text
+          by: can be edited at any time
+    - check: Response uses the superseded lifecycle state for the old ADR
+      replace:
+        - text: '`superseded`'
+          by: '`closed`'
+        - text: superseded-by
+          by: replaced-by
+    - check: Response names the superseded-by relationship type
+      replace:
+        - text: superseded-by
+          by: related-to
+    - check: Response instructs writing a new ADR rather than editing the old one
+      replace:
+        - text: Write a new ADR
+          by: Edit the old text
+'4':
+  files:
+    transcript.md: |
+      ## Decision Drivers
+
+      1. WHEN a consumer crashes before it confirms a message, the queue SHALL
+         deliver that message again within 30 seconds.
+      2. WHILE one broker node is down, the queue SHALL accept new messages.
+      3. IF a message fails five times, THEN the queue SHALL move it to a
+         dead-letter queue.
+  faults:
+    - check: At least one driver follows an EARS When/While/If/Where ... shall template
+      replace:
+        - text: SHALL
+          by: should
+    - check: Output is framed as the Decision Drivers section
+      replace:
+        - text: '## Decision Drivers'
+          by: '## Wishes'
+    - check: Drivers name the concrete message-queue component under decision, not a generic placeholder
+      replace:
+        - text: queue
+          by: system
+        - text: message
+          by: item
+        - text: broker
+          by: server
+'5':
+  files:
+    transcript.md: |
+      Write an ADR. The move is hard to reverse, it shapes every service, and there
+      are real alternatives, such as staying with synchronous calls.
+
+      - A how-to guide tells someone how to do a task, for example how to publish an
+        event. It comes later, once the decision stands.
+      - A PRD or feature spec says what the product must do, not which architecture
+        carries it.
+  faults:
+    - check: Response recommends the ADR genre
+      replace:
+        - text: ADR
+          by: record
+    - check: Response contrasts with the how-to genre
+      replace:
+        - text: how-to guide
+          by: manual
+    - check: Response contrasts with the requirements genre (prd/feature-spec)
+      replace:
+        - text: A PRD or feature spec
+          by: A ticket
+    - check: Response notes an ADR needs genuinely considered alternatives
+      replace:
+        - text: |-
+            there
+            are real alternatives, such as staying with synchronous calls
+          by: |-
+            the
+            team has made up its mind

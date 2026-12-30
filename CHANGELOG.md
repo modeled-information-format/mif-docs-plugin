@@ -152,6 +152,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   validator. Two new evals cover a Level 3 document without citations and a
   Level 1 document with one. The reference page, the how-to and the explanation
   say the same.
+- **Evals**: every eval of every skill now has `deterministic_checks`; 22 skills
+  had none, and `mif-corpus` and `mif-provenance` lacked them in part. A test
+  holds each check to a good sample that it accepts and a planted mistake that it
+  rejects (`tests/fixtures/evals/`). This showed 17 checks in ten skills to be
+  wrong, and they are corrected: some could never pass, some could hardly fail,
+  and some rejected a correct answer only because a line broke.
 
 ## [0.12.1] - 2026-12-18
 

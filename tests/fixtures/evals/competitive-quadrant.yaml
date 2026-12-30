@@ -1,0 +1,142 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 6e0c7a52-5b0e-4a39-8c5e-0f4f7ad10a41
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # Enterprise vector database platforms
+
+      This is not a Gartner Magic Quadrant.
+
+      ## Market Definition / Inclusion Criteria
+
+      Platforms with paid support.
+
+      ## Quadrant
+
+      ```mermaid
+      quadrantChart
+        x-axis Low Ability to Execute --> High Ability to Execute
+        y-axis Low Completeness of Vision --> High Completeness of Vision
+        Pinecone: [0.8, 0.7]
+        Weaviate: [0.5, 0.7]
+        Milvus: [0.4, 0.6]
+      ```
+
+      ## Vendor Profiles
+
+      ### Pinecone
+
+      **Strengths:** fast at scale. **Cautions:** no self-hosting.
+
+      ### Weaviate
+
+      **Strengths:** hybrid search. **Cautions:** you scale it yourself.
+
+      ### Milvus
+
+      **Strengths:** many index types. **Cautions:** young cloud offer.
+
+      ## Context & Market Overview
+
+      Demand follows retrieval.
+
+      ## Methodology
+
+      Three public sources.
+  faults:
+    - check: draws the quadrant with Mermaid
+      replace:
+        - text: quadrantChart
+          by: pie
+    - check: says that it is no Gartner quadrant
+      replace:
+        - text: not a Gartner
+          by: like a Gartner
+    - check: places all three vendors
+      replace:
+        - text: |
+            Milvus: [0.4, 0.6]
+          by: ''
+    - check: gives strengths and cautions for each vendor
+      replace:
+        - text: '**Cautions:** young cloud offer.'
+          by: ''
+    - check: has MIF frontmatter with type semantic
+      replace:
+        - text: 'type: semantic'
+          by: ''
+'2':
+  files:
+    transcript.md: |
+      The central defect is the missing figure. This genre requires a Mermaid
+      `quadrantChart` in a code block. Neither the sentence nor the ASCII art replaces it.
+  faults:
+    - check: names the required figure
+      replace:
+        - text: quadrantChart
+          by: table
+    - check: rejects the ASCII drawing
+      replace:
+        - text: ASCII art
+          by: rest
+    - check: names Mermaid
+      replace:
+        - text: Mermaid
+          by: nice
+'3':
+  files:
+    transcript.md: |
+      No, use `market-research-report`. A quadrant places every vendor on two fixed axes,
+      and you want size, growth and segments instead.
+  faults:
+    - check: recommends the market study
+      replace:
+        - text: market-research-report
+          by: blog
+    - check: gives the forced placement as the reason
+      replace:
+        - text: A quadrant places every vendor on two fixed axes
+          by: It is long
+    - check: does not agree to a quadrant
+      replace:
+        - text: No, use
+          by: Yes, use
+'4':
+  files:
+    transcript.md: |
+      This is not a Gartner Magic Quadrant.
+
+      ```mermaid
+      quadrantChart
+        GKE: [0.8, 0.8]
+        EKS: [0.7, 0.6]
+      ```
+
+      GKE Autopilot may raise the cost of a pod by about 20%; this figure is contested.
+
+      ## Methodology
+
+      One claim about uptime was excluded because it could not be confirmed.
+  faults:
+    - check: draws the quadrant with Mermaid
+      replace:
+        - text: quadrantChart
+          by: pie
+    - check: marks the cost finding as uncertain
+      replace:
+        - text: may raise
+          by: raises
+        - text: ; this figure is contested
+          by: ''
+    - check: does not state the false uptime as a fact
+      replace:
+        - text: GKE Autopilot
+          by: Every platform has 99.99% uptime. GKE Autopilot
+    - check: says that it is no Gartner quadrant
+      replace:
+        - text: not a Gartner
+          by: a Gartner

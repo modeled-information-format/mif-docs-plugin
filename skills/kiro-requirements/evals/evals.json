@@ -22,13 +22,13 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\bWHEN\\b.{0,200}\\bSHALL\\b",
+          "pattern": "(?is)\\bWHEN\\b.{0,200}\\bSHALL\\b",
           "description": "At least one WHEN...SHALL EARS criterion"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\bIF\\b.{0,200}\\bTHEN\\b.{0,100}\\bSHALL\\b",
+          "pattern": "(?is)\\bIF\\b.{0,200}\\bTHEN\\b.{0,100}\\bSHALL\\b",
           "description": "At least one IF...THEN...SHALL unhappy-path criterion"
         },
         {
@@ -119,13 +119,13 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\bIF\\b.{0,150}\\bTHEN\\b.{0,100}\\bSHALL\\b",
+          "pattern": "(?is)\\bIF\\b.{0,150}\\bTHEN\\b.{0,100}\\bSHALL\\b",
           "description": "At least one IF...THEN...SHALL criterion is added"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)(wrong|invalid|incorrect) password",
+          "pattern": "(?i)(wrong|invalid|incorrect)\\s+password",
           "description": "Wrong-password condition is named"
         },
         {
@@ -173,7 +173,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)(invalid|expired).{0,40}promo",
+          "pattern": "(?is)(invalid|expired).{0,40}promo",
           "description": "Promo code requirement covers an invalid or expired code"
         }
       ],

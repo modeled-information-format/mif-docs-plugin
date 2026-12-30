@@ -1,0 +1,223 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 4f8db275-3b61-4a6e-8e6d-9d4a5bafb004
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # deploy
+
+      ```text
+      deploy <service> [--env <name>] [--dry-run]
+      ```
+
+      | Argument | Type | Default | Description |
+      | --- | --- | --- | --- |
+      | `<service>` | string | none, required | Name of the service |
+
+      | Flag | Type | Default | Description |
+      | --- | --- | --- | --- |
+      | `--env` | string | `staging` | Target environment |
+      | `--dry-run` | boolean | `false` | Prints the plan only |
+
+      | Exit code | Meaning |
+      | --- | --- |
+      | 0 | Deployed |
+      | 1 | The deployment failed |
+  faults:
+    - check: Includes a synopsis/usage line naming the deploy command (fenced, inline-coded, or plain)
+      replace:
+        - text: deploy <service>
+          by: run <service>
+    - check: Options are tabulated with name/type/default columns
+      replace:
+        - text: '| Flag | Type | Default |'
+          by: '| Flag | Notes | More |'
+    - check: An exit-code table or section is present
+      replace:
+        - text: Exit code
+          by: Result
+    - check: 'Frontmatter declares type: semantic'
+      replace:
+        - text: 'type: semantic'
+          by: 'type: reference'
+    - check: Contains no numbered tutorial-style learning steps
+      replace:
+        - text: '# deploy'
+          by: |-
+            # deploy
+
+            Step 1
+    - check: Contains no 'we recommend' rationale/opinion language
+      replace:
+        - text: Prints the plan only
+          by: We recommend it
+    - check: Contains no 'best practice' rationale/opinion language
+      replace:
+        - text: Prints the plan only
+          by: Best practice
+'2':
+  files:
+    transcript.md: |
+      Two things turn it into a tutorial: numbered steps, and opinions about which
+      value to choose. A reference is information-oriented. It lists every key in the
+      same way and leaves the rationale to an explanation.
+
+      # config.yaml
+
+      | Name | Type | Default | Description |
+      | --- | --- | --- | --- |
+      | `port` | integer | `8080` | Port the server listens on |
+      | `log` | string | `info` | One of `debug`, `info`, `error` |
+  faults:
+    - check: Names the tutorial-mode violation explicitly
+      replace:
+        - text: 'a tutorial: numbered steps'
+          by: 'a story: chapters'
+    - check: Names the rationale/opinion violation explicitly
+      replace:
+        - text: |-
+            opinions about which
+            value to choose
+          by: jokes
+        - text: rationale
+          by: rest
+    - check: States that reference is information-oriented
+      replace:
+        - text: information-oriented
+          by: short
+    - check: Corrected version does not contain a first/then narrative sequence
+      replace:
+        - text: '# config.yaml'
+          by: First, open the file, then, change the port.
+'3':
+  files:
+    transcript.md: |
+      ---
+      id: 5a9ec386-4c72-4b7f-9f7e-ae5b6cb0c105
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # GET /orders
+
+      | Parameter | In | Type | Default |
+      | --- | --- | --- | --- |
+      | `limit` | query | integer | `20` |
+
+      | Field | Type | Description |
+      | --- | --- | --- |
+      | `id` | string | Identifier of the order |
+
+      | Status | Meaning |
+      | --- | --- |
+      | 200 | A list of orders |
+      | 401 | No valid token |
+  faults:
+    - check: Subject line or synopsis names the concrete GET /orders endpoint
+      replace:
+        - text: GET /orders
+          by: Orders
+    - check: Parameters/fields are tabulated with name and type columns
+      replace:
+        - text: '| Type |'
+          by: '| Kind |'
+    - check: A status-code table is present
+      replace:
+        - text: '| Status | Meaning |'
+          by: '| Result | Meaning |'
+    - check: 'Frontmatter declares type: semantic'
+      replace:
+        - text: 'type: semantic'
+          by: 'type: api'
+'4':
+  files:
+    transcript.md: |
+      A reference. People arrive with a field name and leave with its meaning.
+
+      A tutorial teaches a beginner by doing, and a how-to leads to one goal. Neither
+      helps someone who only needs a fact.
+  faults:
+    - check: Response names reference as the recommended genre
+      replace:
+        - text: reference
+          by: list
+    - check: Response contrasts with tutorial
+      replace:
+        - text: tutorial
+          by: lesson
+    - check: Response contrasts with how-to
+      replace:
+        - text: how-to
+          by: recipe
+'5':
+  files:
+    transcript.md: |
+      | Variable | Type | Default | Description |
+      | --- | --- | --- | --- |
+      | `WORKER_COUNT` | integer | `4` | Number of parallel jobs |
+      | `QUEUE_URL` | string | none | Address of the queue |
+      | `RETRY_LIMIT` | integer | — | Attempts for each job |
+
+      The default of `RETRY_LIMIT` is unconfirmed. Please look it up in the code and
+      replace the dash.
+  faults:
+    - check: Uses an explicit placeholder for missing/unknown defaults rather than leaving them silent
+      replace:
+        - text: '| none |'
+          by: '| |'
+        - text: '| — |'
+          by: '| |'
+    - check: Variables are tabulated with a default column
+      replace:
+        - text: '| Default |'
+          by: '| Value |'
+    - check: Flags to the user that some defaults are unconfirmed rather than silently guessing
+      replace:
+        - text: is unconfirmed
+          by: is 3
+'6':
+  files:
+    transcript.md: |
+      What is wrong:
+
+      - "Getting Started" is a tutorial title.
+      - "Step 1" turns facts into a lesson.
+      - "Why we built it this way" is rationale, and belongs in an explanation.
+      - "A bunch of useful flags" is vague. A reference lists every one.
+
+      Rewritten:
+
+      # mifx export
+
+      | Flag | Type | Default | Description |
+      | --- | --- | --- | --- |
+      | `--format` | string | `json-ld` | Format of the output |
+      | `--out` | path | standard output | File to write |
+  faults:
+    - check: Flags the tutorial-style title as a violation
+      replace:
+        - text: '"Getting Started" is a tutorial title.'
+          by: The opening is odd.
+    - check: Flags the numbered 'Step 1' learning step as a violation
+      replace:
+        - text: '"Step 1"'
+          by: The start
+    - check: Flags the embedded rationale/opinion as a violation
+      replace:
+        - text: '"Why we built it this way" is rationale, and'
+          by: The middle
+    - check: Flags the vague, non-exhaustive options list as a violation
+      replace:
+        - text: '"A bunch of useful flags" is vague.'
+          by: The end is short.
+    - check: Rewritten version does not retain the conversational tutorial tone
+      replace:
+        - text: 'Rewritten:'
+          by: 'Rewritten: let''s walk through it together'
+    - check: The rewrite's heading is a neutral subject line naming the command, not a greeting
+      replace:
+        - text: '# mifx export'
+          by: '# Welcome to mifx export'

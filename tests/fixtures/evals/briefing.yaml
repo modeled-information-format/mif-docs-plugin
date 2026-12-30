@@ -1,0 +1,129 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 6e0c7a52-5b0e-4a39-8c5e-0f4f7ad10a11
+      type: episodic
+      created: 2026-06-30T10:00:00Z
+      ---
+
+      # Payments migration, 2026-06-23 to 2026-06-30
+
+      ## Headline
+
+      On track for July 14, with one job still failing.
+
+      ## What's New
+
+      - Staging passed a load test at 2x the projected peak.
+      - The Stripe webhooks of EU merchants are migrated.
+      - The nightly reconciliation job still fails now and then.
+
+      ## Why It Matters
+
+      - The load is no longer a reason to wait.
+      - EU payments no longer need the old system.
+      - A failing reconciliation would block the cutover.
+
+      ## What's Next / Asks
+
+      - Priya repairs the reconciliation job by July 7.
+      - The steering group decides on the cutover on July 10.
+  faults:
+    - check: states the period
+      replace:
+        - text: 2026-06-23 to 2026-06-30
+          by: last week
+    - check: has the four parts in their order
+      replace:
+        - text: '## Why It Matters'
+          by: '## Notes'
+    - check: reports the failing job as failing
+      replace:
+        - text: still fails now and then
+          by: is done
+    - check: gives a date for the next step
+      replace:
+        - text: by July 7
+          by: soon
+        - text: on July 10
+          by: later
+    - check: has MIF frontmatter with type episodic
+      replace:
+        - text: 'type: episodic'
+          by: ''
+'2':
+  files:
+    transcript.md: |
+      The main defect: no item under What's New has a "Why It Matters" line. A reader
+      cannot tell what the load test means for them. Pair each item with its effect, and
+      drop the label change, which has none.
+
+      "Keep an eye on things" is no action. Name what happens next, who does it, and by
+      which date.
+  faults:
+    - check: names the missing part
+      replace:
+        - text: Why It Matters
+          by: closing
+    - check: names the vague close
+      replace:
+        - text: '"Keep an eye on things"'
+          by: The rest
+    - check: asks for an owner and a date
+      replace:
+        - text: |-
+            who does it, and by
+            which date
+          by: in short
+'3':
+  files:
+    transcript.md: |
+      No, write an `exec-summary`. A briefing tells people who already know the project
+      what has changed since the last one. Your new hire has no such background.
+  faults:
+    - check: recommends exec-summary
+      replace:
+        - text: exec-summary
+          by: email
+    - check: says what a briefing assumes
+      replace:
+        - text: already know
+          by: like
+        - text: changed since
+          by: happened after
+    - check: does not agree to a briefing
+      replace:
+        - text: No, write
+          by: Yes, write
+'4':
+  files:
+    transcript.md: |
+      # Vector database evaluation, 2026-06-23 to 2026-06-30
+
+      ## What's New
+
+      - A benchmark confirmed that the new index is 3x faster.
+      - The vendor's price is reportedly lower than expected; we wait for it in writing.
+
+      ## Why It Matters
+
+      - Search can move to the new index.
+      - The budget may shrink.
+  faults:
+    - check: reports the confirmed result
+      replace:
+        - text: 3x
+          by: much
+    - check: marks the price as not confirmed
+      replace:
+        - text: reportedly
+          by: now
+        - text: ; we wait for it in writing
+          by: ''
+    - check: leaves out the finding that is no longer valid
+      replace:
+        - text: '- Search'
+          by: |-
+            - The migration-path finding was wrong.
+            - Search

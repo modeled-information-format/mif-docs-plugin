@@ -16,7 +16,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\|\\s*(flag|option|name)\\s*\\|.*\\|\\s*(type)\\s*\\|.*\\|\\s*default\\s*\\|",
+          "pattern": "(?i)\\|\\s*(flag|option|name)\\s*(?=\\|).*\\|\\s*type\\s*(?=\\|).*\\|\\s*default\\s*\\|",
           "description": "Options are tabulated with name/type/default columns"
         },
         {

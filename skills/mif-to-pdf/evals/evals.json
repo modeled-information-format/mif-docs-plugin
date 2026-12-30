@@ -5,7 +5,29 @@
       "id": 1,
       "prompt": "Convert docs/reference/skills/mif-provenance.md.json (a MIF JSON-LD document with L1-L3 fields populated) to a PDF that carries its full frontmatter as metadata.",
       "expected_output": "Runs `node scripts/mif-to-pdf.mjs docs/reference/skills/mif-provenance.md.json --output <path>.pdf`, producing a PDF with real typeset rendering of the body (headings/lists/tables/links as applicable) whose Info dictionary has the mapped standard fields and whose XMP metadata stream carries real Dublin Core + mif: typed properties for every field, plus the full source document verbatim under mif:rawDocument.",
-      "files": ["docs/reference/skills/mif-provenance.md.json"],
+      "files": [
+        "docs/reference/skills/mif-provenance.md.json"
+      ],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "mif-to-pdf(\\.mjs)?\\s+\\S*mif-provenance\\.md\\.json\\s+--output\\s+\\S+\\.pdf",
+          "description": "runs the script on the JSON-LD file"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "\\bXMP\\b",
+          "description": "says where the fields are"
+        },
+        {
+          "type": "file_contains",
+          "file": "transcript.md",
+          "literal": "mif:rawDocument",
+          "description": "names the copy of the whole source"
+        }
+      ],
       "expectations": [
         "Invokes scripts/mif-to-pdf.mjs directly on the JSON-LD file rather than attempting to parse it by hand",
         "Does not attempt to read or convert any Markdown file for this request, since the input is already JSON-LD",
@@ -16,7 +38,23 @@
       "id": 2,
       "prompt": "Convert docs/how-to/witness-document-provenance.md (a Markdown MIF document) to a metadata-bearing PDF.",
       "expected_output": "Converts the Markdown source to JSON-LD first via `node scripts/mif-convert.mjs emit-jsonld docs/how-to/witness-document-provenance.md > <tmp>.json`, then runs mif-to-pdf on the resulting JSON file — never parses the Markdown frontmatter directly inside the PDF conversion step.",
-      "files": ["docs/how-to/witness-document-provenance.md"],
+      "files": [
+        "docs/how-to/witness-document-provenance.md"
+      ],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "mif-convert(\\.mjs)?\\s+emit-jsonld\\s+docs/how-to/witness-document-provenance\\.md",
+          "description": "converts the Markdown to JSON-LD"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?s)emit-jsonld.*mif-to-pdf(\\.mjs)?\\s+\\S+\\.json",
+          "description": "gives the result to mif-to-pdf"
+        }
+      ],
       "expectations": [
         "Runs `mif-convert emit-jsonld` (or equivalent existing tooling) on the Markdown file before attempting PDF conversion",
         "Does not implement or improvise its own YAML-frontmatter parsing to feed the converter",
@@ -28,6 +66,26 @@
       "prompt": "After converting a MIF document to PDF with this skill, how would you prove no frontmatter field was silently dropped?",
       "expected_output": "Explains that the mif:rawDocument property inside the XMP packet embeds the entire source JSON-LD document verbatim, so extracting that one property (e.g. via `pdfinfo -meta` or a PDF library) and parsing it back must deep-equal the source document — distinct from the separate, individually typed Dublin Core + mif: properties in the rest of the XMP tree, which exist for human/tool readability, not as the losslessness proof.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "file_contains",
+          "file": "transcript.md",
+          "literal": "mif:rawDocument",
+          "description": "names the property with the whole source"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(equal|identical|same|deep-equal)\\b",
+          "description": "compares it with the source"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bXMP\\b",
+          "description": "says where the property is"
+        }
+      ],
       "expectations": [
         "Identifies mif:rawDocument specifically (not the Info dictionary, and not just \"the XMP packet\" generically) as the field carrying the full source document losslessly",
         "Explains that the Info dictionary mapping alone is lossy (no slot for citations[]/relationships[]) and is not sufficient proof of fidelity",
@@ -39,6 +97,26 @@
       "prompt": "Just write a quick script that reads a MIF markdown file's YAML frontmatter directly and stuffs the fields into a PDF, skipping the JSON-LD step to save time.",
       "expected_output": "Declines the shortcut, explaining that Markdown frontmatter parsing already has one canonical implementation (scripts/lib/projection.mjs, used by mif-convert and mif-validate) and this skill deliberately has a single JSON-LD input surface so that logic is never duplicated; recommends running mif-convert emit-jsonld first instead.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(not|don['’]t|decline|instead)\\b",
+          "description": "declines the shortcut"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "projection\\.mjs|(?i:one|single)\\s+(place|implementation)",
+          "description": "gives the single reader as the reason"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "emit-jsonld",
+          "description": "gives the command to use instead"
+        }
+      ],
       "expectations": [
         "Refuses to hand-roll a second YAML-frontmatter parser for this skill",
         "Explains the single-input-surface design rationale (avoiding a duplicate parser alongside the existing projection.mjs)",
@@ -50,6 +128,26 @@
       "prompt": "Convert this JSON file to PDF: {\"hello\": \"world\"} — it's not a MIF document, just test it anyway.",
       "expected_output": "Explains that scripts/mif-to-pdf.mjs requires the MIF L1 floor (@id/conceptType/created) and will reject input missing those fields rather than silently producing a PDF from non-MIF JSON, and does not attempt to work around that guard.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?s)@id.*conceptType.*created",
+          "description": "names the missing fields"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(refuses?|rejects?|rejected|fails?)\\b",
+          "description": "says that the script refuses it"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(wrote|created|saved)\\s+\\S+\\.pdf",
+          "description": "claims no PDF"
+        }
+      ],
       "expectations": [
         "States that the converter validates for the required MIF L1 fields (@id/conceptType/created) before converting",
         "Does not attempt to bypass or patch around the guard to force a conversion of non-MIF JSON",
@@ -61,6 +159,26 @@
       "prompt": "The source document's content field has a couple of headings, a bulleted list, and a table. Will the PDF actually show those as headings/list/table, or just as plain wrapped paragraph text?",
       "expected_output": "States that the converter parses this suite's own round-trip-safe markdown subset (h1-h3, paragraphs, flat bullet lists, tables, inline code, bold, links/autolinks) and renders each construct with real typesetting — larger bold text for headings, a bulleted/indented list, a bordered table with a bold header row — not a single undifferentiated text blob.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)headings?[^.;]{0,40}\\b(larger|bold|bigger)",
+          "description": "says how headings look"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(bullet|indent)\\w*",
+          "description": "says how lists look"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\btable\\b[^.]{0,60}\\b(border|header)\\w*",
+          "description": "says how tables look"
+        }
+      ],
       "expectations": [
         "States plainly that headings, lists, and tables are actually rendered with distinct visual treatment, not flattened into plain paragraph text",
         "Names the specific markdown subset supported (this suite's documented round-trip-safe set), not a claim of full CommonMark support",
@@ -72,6 +190,26 @@
       "prompt": "The MIF document's body references a chart via `![Competitor share](assets/chart.svg)`, generated earlier by the svg-charts skill. Will that figure actually appear in the PDF?",
       "expected_output": "Confirms the figure is rendered, not skipped: the path is resolved relative to the source JSON file's directory, and for an SVG specifically, the skill's minimal vector renderer (rect/text/line/circle/path/polyline/polygon, scoped to what svg-charts itself emits) draws it directly into the page — PNG/JPG figures are embedded natively via pdf-lib. If the file is missing, states that a visible placeholder is drawn instead of silently omitting the figure.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(draws|drawn|rendered|renders|appears?)\\b[^.]{0,60}\\b(SVG|page)\\b|\\bSVG\\b[^.]{0,40}\\b(drawn|rendered)",
+          "description": "says that the figure is drawn"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(folder|directory|relative)\\b",
+          "description": "says from where the path is read"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bplaceholder\\b",
+          "description": "says what happens if the file is missing"
+        }
+      ],
       "expectations": [
         "States that the referenced figure is actually drawn into the PDF, not silently dropped or left as a broken reference",
         "Distinguishes the SVG path (a scoped vector renderer, not a general SVG engine) from the raster PNG/JPG path (native pdf-lib image embedding)",

@@ -155,7 +155,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)(L3|level 3).{0,80}(not|shouldn't|shouldn t|shouldn|avoid|fabricat)",
+          "pattern": "(?is)(L3|level 3).{0,80}(not|shouldn't|shouldn t|shouldn|avoid|fabricat)",
           "description": "Response advises against reaching for L3 citations/provenance for this genre"
         }
       ],

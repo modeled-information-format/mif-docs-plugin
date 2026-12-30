@@ -1,0 +1,128 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 6e0c7a52-5b0e-4a39-8c5e-0f4f7ad10a81
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # AI budget for Q1
+
+      ## BLUF
+
+      Approve $5M in Q1. The pilots cut analyst hours by 40%.
+
+      ## Key Findings
+
+      - 72% of Fortune 500 firms use AI, up from 41% in 2022 (Gartner).
+      - A deployment costs $2.3M and pays back in 14 months (McKinsey).
+
+      ## Recommendation
+
+      Approve the budget in two steps.
+
+      ## Risks & Caveats
+
+      Gaps in data governance blocked 31% of rollouts (Forrester).
+  faults:
+    - check: has the four parts, with the conclusion first
+      replace:
+        - text: '## BLUF'
+          by: '## Background'
+    - check: asks for the decision on the budget
+      replace:
+        - text: $5M
+          by: money
+    - check: carries a figure over from the findings
+      replace:
+        - text: 72%
+          by: Most
+    - check: names the risk with its figure
+      replace:
+        - text: 31%
+          by: some
+    - check: has MIF frontmatter with type semantic
+      replace:
+        - text: 'type: semantic'
+          by: ''
+'2':
+  files:
+    transcript.md: |
+      The core defect: there is no BLUF. The reader meets background and method first, and the
+      conclusion last. Begin with the result and what you want decided.
+
+      The findings have no numbers; give at least one. "Keep evaluating" is no recommendation:
+      name one action.
+  faults:
+    - check: names the missing conclusion at the start
+      replace:
+        - text: BLUF
+          by: title
+    - check: names the findings without numbers
+      replace:
+        - text: numbers
+          by: style
+    - check: names the weak recommendation
+      replace:
+        - text: recommendation
+          by: end
+'3':
+  files:
+    transcript.md: |
+      No. Write the study as a `market-research-report`: sampling, fieldwork and the appendix
+      belong there. `exec-summary` gives you only the one or two pages in front of it.
+  faults:
+    - check: recommends the market study for the whole
+      replace:
+        - text: market-research-report
+          by: file
+    - check: says which parts belong there
+      replace:
+        - text: sampling, fieldwork
+          by: tables
+    - check: says how short the summary is
+      replace:
+        - text: one or two pages
+          by: part
+'4':
+  files:
+    transcript.md: |
+      ## BLUF
+
+      Close the public admin panel this week.
+
+      ## Key Findings
+
+      An admin panel is open to everyone. Weak passwords allow credential stuffing.
+
+      ## Posture
+
+      Segmentation limits an attacker in the DMZ.
+
+      ## Risk Profile
+
+      High outside, medium inside.
+
+      ## Roadmap
+
+      1. Close the panel. 2. Require MFA.
+  faults:
+    - check: starts with the conclusion and the findings
+      replace:
+        - text: '## BLUF'
+          by: '## Intro'
+    - check: adds the three parts of PTES
+      replace:
+        - text: '## Risk Profile'
+          by: '## Notes'
+    - check: names the open admin panel
+      replace:
+        - text: admin panel
+          by: page
+        - text: An page
+          by: A page
+    - check: shows no internal number of a finding
+      replace:
+        - text: An admin panel
+          by: (F-01) An admin panel

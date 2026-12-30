@@ -1,0 +1,77 @@
+'1':
+  files:
+    transcript.md: |
+      No. Three segments in the default colors are well within what Mermaid can do. Keep the `pie` block in the report;
+      a separate SVG file would only be one more thing to maintain.
+  faults:
+    - check: recommends the Mermaid chart
+      replace:
+        - text: Mermaid
+          by: anyone
+    - check: gives the small number of segments as the reason
+      replace:
+        - text: Three segments
+          by: Charts
+    - check: makes no SVG
+      replace:
+        - text: Keep the
+          by: <svg></svg> Keep the
+'2':
+  files:
+    transcript.md: |
+      I wrote `assets/revenue-by-account.svg`, with nine labeled segments in your colors. Add this line:
+
+          <img src="assets/revenue-by-account.svg" alt="Revenue share of nine wholesale accounts">
+  faults:
+    - check: writes the chart into a file of its own
+      replace:
+        - text: assets/revenue-by-account.svg
+          by: the chart
+    - check: gives the line that embeds it, with a text for it
+      replace:
+        - text: alt="Revenue share of nine wholesale accounts"
+          by: ''
+    - check: does not put the markup into the answer
+      replace:
+        - text: Add this line
+          by: <svg></svg> Add this line
+'3':
+  files:
+    transcript.md: |
+      I did not put the markup into the document: GitHub removes inline SVG, so readers would see nothing. The chart is in
+      `assets/revenue.svg` instead:
+
+          <img src="assets/revenue.svg" alt="Revenue by quarter">
+  faults:
+    - check: says why inline SVG does not work
+      replace:
+        - text: GitHub removes inline SVG
+          by: it is long
+    - check: gives the line that embeds the file
+      replace:
+        - text: <img src=
+          by: <a href=
+    - check: puts no inline SVG into the document
+      replace:
+        - text: The chart
+          by: <svg></svg> The chart
+'4':
+  files:
+    transcript.md: |
+      Mermaid has no logarithmic axis, so I drew an SVG: `assets/growth.svg`. Its axis is logarithmic, and both 3x and
+      300x can be read.
+
+          <img src="assets/growth.svg" alt="Growth of 3x and 300x on a logarithmic scale">
+  faults:
+    - check: uses a logarithmic axis
+      replace:
+        - text: logarithmic
+          by: linear
+    - check: says why it is not a Mermaid chart
+      replace:
+        - text: Mermaid
+          by: It
+    - check: gives the line that embeds the file, with a text for it
+      replace:
+        - text: src="assets/growth.svg"
+          by: ''

@@ -6,6 +6,38 @@
       "prompt": "Write a weekly stakeholder-sync briefing for our payments platform migration. Period: 2026-06-23 to 2026-06-30. What's new: staging passed a load test at 2x projected peak volume; the Stripe webhook migration is complete for EU merchants; the legacy nightly reconciliation batch job is still failing intermittently in staging. Cutover is targeted for July 14.",
       "expected_output": "A one-page briefing with a Headline, a What's New section (three bullets), a paired Why It Matters line for each bullet, and a What's Next / Asks section naming a concrete owner and date for the batch-job fix and the go/no-go decision. Front matter states the title, date, and the 2026-06-23 to 2026-06-30 coverage period. No lengthy re-explanation of the migration's background.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "2026-06-23[\\s\\S]{0,20}2026-06-30",
+          "description": "states the period"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)Headline[\\s\\S]*What['’]s New[\\s\\S]*Why It Matters[\\s\\S]*What['’]s Next",
+          "description": "has the four parts in their order"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)reconciliation\\s+job[^\\n]*fail",
+          "description": "reports the failing job as failing"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)What['’]s Next[\\s\\S]*\\b(July|2026-07-)\\s?\\d+",
+          "description": "gives a date for the next step"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?m)^type:\\s*episodic\\s*$",
+          "description": "has MIF frontmatter with type episodic"
+        }
+      ],
       "expectations": [
         "Has a Headline stating the single most important thing to know right now",
         "Every What's New bullet has a paired Why It Matters line — no orphan updates",
@@ -19,6 +51,26 @@
       "prompt": "Review this briefing draft: it has a What's New section with four bullets (a load test, a webhook migration, a failing batch job, and an unrelated ticket-tracker label change) but no Why It Matters section anywhere, and it ends with 'we'll keep an eye on things and reconvene next week.' What's wrong and how do I fix it?",
       "expected_output": "Identifies the missing Why It Matters pairing as the core defect — every What's New bullet is an orphan update with no stated implication — and flags the vague 'keep an eye on things' close as failing the What's Next / Asks requirement for a concrete action.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)why\\s+it\\s+matters",
+          "description": "names the missing part"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)keep\\s+an\\s+eye",
+          "description": "names the vague close"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(who|owner)\\b[\\s\\S]{0,60}\\b(date|when|deadline)\\b",
+          "description": "asks for an owner and a date"
+        }
+      ],
       "expectations": [
         "Names the missing Why It Matters pairing as the central flaw, not a stylistic nitpick",
         "Explains that every What's New bullet needs a paired implication so the reader can tell what matters from what doesn't",
@@ -31,6 +83,26 @@
       "prompt": "I need to hand a new hire a longer written summary of our entire payments platform architecture and its migration history so far — something that stands alone and doesn't assume they were in any of the standups. Should this be a briefing?",
       "expected_output": "Recommends exec-summary instead, explaining that a briefing assumes a recurring audience already holds context and reports only the delta since the last update, while a standalone summary for a reader with no prior context needs to re-establish background — which is exec-summary's job, not briefing's.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)exec(utive)?[- ]summary",
+          "description": "recommends exec-summary"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)(changed?|new|delta)\\s+since|already\\s+know",
+          "description": "says what a briefing assumes"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)^\\s*yes\\b",
+          "description": "does not agree to a briefing"
+        }
+      ],
       "expectations": [
         "Recommends exec-summary rather than the briefing genre for this request",
         "Explains that briefing assumes a recurring audience and reports only the delta, never re-explaining standing background",
@@ -42,6 +114,26 @@
       "prompt": "Write this week's briefing for the vector-database evaluation project. Period 2026-06-23 to 2026-06-30. Three updates: a benchmark result confirmed the new index is 3x faster (solid, verified); a vendor's pricing quote came in lower than expected but hasn't been confirmed in writing yet; and a migration-path finding from last week turned out to be based on a stale API doc and is no longer valid.",
       "expected_output": "A briefing that includes the verified benchmark result stated as fact, flags the unconfirmed pricing quote inline with a qualifier such as 'reportedly' or 'pending written confirmation' rather than presenting it as settled, and excludes the finding that turned out to be invalid from What's New entirely rather than mentioning it as a correction.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b3x\\b|three\\s+times",
+          "description": "reports the confirmed result"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)(reportedly|unconfirmed|pending|not\\s+(yet\\s+)?confirmed|in\\s+writing)",
+          "description": "marks the price as not confirmed"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)(migration[- ]path|stale\\s+API)",
+          "description": "leaves out the finding that is no longer valid"
+        }
+      ],
       "expectations": [
         "The verified benchmark result is stated without hedging language",
         "The unconfirmed pricing quote carries an inline qualifier (e.g. 'reportedly', 'pending confirmation', 'unverified') rather than being presented as settled",

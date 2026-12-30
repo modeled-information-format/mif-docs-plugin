@@ -1,19 +1,23 @@
-// The script that decides `deterministic_checks`, and the checks of the skill
-// `business-process`: each one passes on a good sample of its eval and fails on
-// one with a realistic mistake.
+// The script that decides `deterministic_checks`, and the checks of every skill:
+// each one passes on a good sample of its eval and fails on one with a mistake.
+// The samples are written by hand, in tests/fixtures/evals/<skill>.yaml; no model
+// runs here.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { load } from "js-yaml";
 import { holds, readEvals, toRegExp } from "../scripts/lib/eval-checks.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SAMPLES = join(ROOT, "tests", "fixtures", "business-process-evals");
-const FAULTS = JSON.parse(readFileSync(join(SAMPLES, "faults.json"), "utf8"));
+const SAMPLES = join(ROOT, "tests", "fixtures", "evals");
+const SKILLS = readdirSync(join(ROOT, "skills"));
 const TEMPLATES = join(ROOT, "skills", "business-process", "templates");
+
+const samplesOf = (skill) => load(readFileSync(join(SAMPLES, `${skill}.yaml`), "utf8"));
 
 function folder(t) {
   const path = mkdtempSync(join(tmpdir(), "check-evals-"));
@@ -21,31 +25,60 @@ function folder(t) {
   return path;
 }
 
-for (const one of readEvals(ROOT, "business-process")) {
-  const sample = join(SAMPLES, String(one.id));
-  test(`business-process, eval ${one.id}: every check passes on the good sample`, () => {
-    for (const check of one.deterministic_checks) assert.ok(holds(check, sample), check.description);
+// Puts files, given as { name: text }, into a new folder.
+function put(t, files) {
+  const path = folder(t);
+  for (const [name, text] of Object.entries(files)) {
+    mkdirSync(dirname(join(path, name)), { recursive: true });
+    writeFileSync(join(path, name), text);
+  }
+  return path;
+}
+
+// The files of a sample with one mistake: a text replaced, or a file deleted or created.
+function withFault(files, fault, file) {
+  const changed = { ...files, ...fault.create };
+  if (fault.delete) {
+    assert.ok(fault.delete in files, `the sample has no file ${fault.delete}`);
+    delete changed[fault.delete];
+  }
+  for (const { text, by } of fault.replace ?? []) {
+    assert.ok(changed[file]?.includes(text), `${file} of the sample does not contain "${text}"`);
+    changed[file] = changed[file].replaceAll(text, () => by);
+  }
+  assert.notDeepEqual(changed, files, "the fault changes nothing");
+  return changed;
+}
+
+test("every skill has a file with samples, and no file is left over", () => {
+  assert.deepEqual(readdirSync(SAMPLES).sort(), SKILLS.map((skill) => `${skill}.yaml`).sort());
+});
+
+for (const skill of SKILLS) {
+  const samples = samplesOf(skill);
+  const evals = readEvals(ROOT, skill);
+
+  test(`${skill}: each eval has checks with names of their own, and a sample`, () => {
+    assert.deepEqual(Object.keys(samples).sort(), evals.map((e) => String(e.id)).sort());
+    for (const one of evals) {
+      const names = (one.deterministic_checks ?? []).map((c) => c.description);
+      assert.ok(names.length > 0 && names.every(Boolean), `eval ${one.id} has no checks, or one without a description`);
+      assert.equal(new Set(names).size, names.length, `eval ${one.id} has two checks with one description`);
+      const planted = new Set(samples[one.id].faults.map((f) => f.check));
+      assert.deepEqual([...planted].sort(), names.sort(), `eval ${one.id}: a check without a fault, or a fault without a check`);
+    }
   });
 
-  test(`business-process, eval ${one.id}: every check has a planted fault`, () => {
-    const names = one.deterministic_checks.map((c) => c.description);
-    assert.deepEqual([...new Set(FAULTS[one.id].map(([name]) => name))].sort(), names.sort());
-  });
-
-  // A fault is the name of a check, and then pairs of a text and what replaces it.
-  for (const [n, [description, ...edits]] of FAULTS[one.id].entries()) {
-    test(`business-process, eval ${one.id}: planted fault ${n + 1} fails "${description}"`, (t) => {
-      const check = one.deterministic_checks.find((c) => c.description === description);
-      const run = folder(t);
-      cpSync(sample, run, { recursive: true });
-      const path = join(run, check.file);
-      let text = readFileSync(path, "utf8");
-      for (let i = 0; i < edits.length; i += 2) {
-        assert.ok(text.includes(edits[i]), `the sample does not contain "${edits[i]}"`);
-        text = text.replaceAll(edits[i], edits[i + 1]);
+  for (const one of evals) {
+    const { files, faults } = samples[one.id] ?? { files: {}, faults: [] };
+    test(`${skill}, eval ${one.id}: the good sample passes, and each planted fault fails its check`, (t) => {
+      const good = put(t, files);
+      for (const check of one.deterministic_checks) assert.ok(holds(check, good), `rejects the good sample: ${check.description}`);
+      for (const fault of faults) {
+        const check = one.deterministic_checks.find((c) => c.description === fault.check);
+        const run = put(t, withFault(files, fault, check.file));
+        assert.equal(holds(check, run), false, `misses the fault: ${check.description}`);
       }
-      writeFileSync(path, text);
-      assert.equal(holds(check, run), false);
     });
   }
 }
@@ -159,15 +192,6 @@ test("a check that is itself wrong is an error, not a failed check", (t) => {
   }
 });
 
-test("the script can read every deterministic check of every skill", (t) => {
-  const run = folder(t);
-  for (const skill of readdirSync(join(ROOT, "skills"))) {
-    for (const one of readEvals(ROOT, skill)) {
-      for (const check of one.deterministic_checks ?? []) assert.doesNotThrow(() => holds(check, run), `${skill} ${one.id}`);
-    }
-  }
-});
-
 test("flags in front of a pattern count for the whole pattern", () => {
   assert.equal(toRegExp("(?is)a.b").flags, "is");
   assert.equal(toRegExp("a(?:b)").flags, "");
@@ -175,7 +199,7 @@ test("flags in front of a pattern count for the whole pattern", () => {
 
 test("the command says what failed, and tells a failed check from a wrong call", (t) => {
   const run = (...args) => spawnSync("node", [join(ROOT, "scripts", "check-evals.mjs"), ...args], { encoding: "utf8" });
-  const good = run("business-process", "5", join(SAMPLES, "5"));
+  const good = run("business-process", "5", put(t, samplesOf("business-process")[5].files));
   assert.equal(good.status, 0, good.stderr);
   assert.match(good.stdout, /2 of 2 checks hold/);
   const empty = folder(t);

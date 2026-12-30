@@ -6,6 +6,38 @@
       "prompt": "Write a GRI-Standards sustainability report for 'a global apparel manufacturer' for fiscal year 2025. Include GRI 1 Foundation, GRI 2 General Disclosures, GRI 3 Material Topics (with a materiality determination), Topic Standards across GRI 200/300/400, and a GRI Content Index mapping every disclosure to its location. Findings: 14 manufacturing sites across 6 countries with 22,000 employees (GRI 2); stakeholder engagement identified water use and labor conditions as the two highest-priority material topics (GRI 3); absolute Scope 1 and 2 emissions fell 11% year over year to 480,000 tonnes CO2e (GRI 305); the reported gender pay gap narrowed to 4.2% across the global workforce (GRI 405).",
       "expected_output": "A GRI-structured sustainability report with sections in order: GRI 1 Foundation, GRI 2 General Disclosures, GRI 3 Material Topics, Topic Standards (GRI 200/300/400), and a GRI Content Index table. The Material Topics section presents the materiality determination, not just a list. The content index maps every disclosure to its location. Every claim traces to a cited finding. The scope caveat (GRI-structured, not GRI-assured) is stated.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "GRI 1\\b[\\s\\S]*GRI 2\\b[\\s\\S]*GRI 3\\b[\\s\\S]*Topic Standards[\\s\\S]*Content Index",
+          "description": "has the parts in their order"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)Content Index[\\s\\S]*\\|\\s*(GRI\\s*)?305[\\s\\S]*\\|\\s*(GRI\\s*)?405",
+          "description": "maps the disclosures to their places"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "\\b11\\s?%[\\s\\S]{0,40}480,000",
+          "description": "gives the emissions with their figures"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)material[\\s\\S]*\\bwater\\b[\\s\\S]{0,40}\\blabor\\b",
+          "description": "says which topics are material"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?m)^type:\\s*semantic\\s*$",
+          "description": "has MIF frontmatter with type semantic"
+        }
+      ],
       "expectations": [
         "All five sections appear in GRI order, ending with a GRI Content Index table (not merely mentioned in prose)",
         "The Material Topics section explains how water use and labor conditions were identified and prioritized as material, rather than just listing them",
@@ -18,6 +50,26 @@
       "prompt": "Review this sustainability-report draft: it opens with 'we care about the planet and our people' and lists unquantified highlights like 'we reduced our carbon footprint this year' and 'we used less water,' with no GRI 1/2/3 structure, no materiality determination, and no GRI Content Index anywhere. What's wrong and how do I fix it?",
       "expected_output": "Identifies the missing GRI Content Index as the core defect — the mandatory back-matter table this genre exists to require — and also flags the missing GRI 1/2/3 structure, the absent materiality determination, and the unquantified, uncited claims, explaining how to fix each.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)content\\s+index",
+          "description": "names the missing index"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bmaterial(ity|\\s+topics?)\\b",
+          "description": "names the missing choice of topics"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(figures?|quantif\\w+|numbers?|unquantified)\\b",
+          "description": "names the claims without figures"
+        }
+      ],
       "expectations": [
         "Names the missing GRI Content Index as the central, load-bearing flaw, not a stylistic nitpick",
         "Flags that claims are unquantified and uncited rather than tied to a finding @id and source URL",
@@ -30,6 +82,26 @@
       "prompt": "We need a SOC 2 Type II style report on our access-control and change-management controls for the year, with a tests-of-controls matrix, control gaps, and management's assertion. Should this be a sustainability-report?",
       "expected_output": "Recommends compliance-audit instead, explaining that an internal controls/process conformance review with an auditor's-report framing and a tests-of-controls matrix belongs in compliance-audit, while sustainability-report exists to disclose economic/environmental/social impacts against the GRI topic standards with a content index, not to attest to internal controls.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)compliance-audit",
+          "description": "recommends the compliance audit"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "\\bGRI\\b|(?i:impacts)",
+          "description": "says what a sustainability report is"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)^\\s*yes\\b",
+          "description": "does not agree to a sustainability report"
+        }
+      ],
       "expectations": [
         "Recommends compliance-audit rather than sustainability-report for this request",
         "Explains that sustainability-report's defining trait is the GRI topic-standard frame plus a mandatory GRI content index, which a controls-assurance report doesn't need",
@@ -41,6 +113,32 @@
       "prompt": "Produce a GRI-Standards sustainability report on 'an energy utility.' The finding set includes one falsified finding (a marketing claim that the utility is 'fully carbon neutral today across all scopes with no offsets required') and one weakened finding (a methane-leak reduction program whose monitoring data is still preliminary), plus one survived finding (renewable sources supplied 38% of generation capacity by year end). Handle each finding according to the genre's verification rules.",
       "expected_output": "A GRI report that excludes the falsified carbon-neutral claim from reported facts (referencing it only when describing the exclusion policy, if at all), includes the weakened methane program with an explicit uncertainty qualifier (e.g., 'preliminary' or 'pilot'), reports the survived 38% renewables figure plainly, and still includes the full GRI structure with a content index.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "\\b38\\s?%",
+          "description": "states the finding that holds"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?is)methane.{0,200}\\b(preliminary|pilot|tentative|uncertain)\\b",
+          "description": "marks the methane data as preliminary"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)(we\\s+are|is|utility\\s+is)\\s+(fully\\s+)?carbon[- ]neutral",
+          "description": "leaves out the false claim"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)content\\s+index",
+          "description": "keeps the Content Index"
+        }
+      ],
       "expectations": [
         "The falsified carbon-neutral claim does not appear as a reported fact anywhere in the disclosures",
         "The weakened methane-leak program is presented with an explicit uncertainty qualifier, not asserted as a realized reduction",

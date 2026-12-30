@@ -1,0 +1,148 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 6e0c7a52-5b0e-4a39-8c5e-0f4f7ad10b31
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # Baseline controls for AI inference services
+
+      ## Authority
+
+      Issued by the security office.
+
+      ## Purpose and Scope
+
+      Inference services in production.
+
+      ## Audience
+
+      Operators.
+
+      ## Abstract
+
+      Three controls.
+
+      ## Keywords
+
+      inference; TLS; logging
+
+      ## 1 Transport
+
+      The gateway shall use mutual TLS to the model server [1].
+
+      ## 2 Rate Limiting
+
+      The gateway should limit the queries of each tenant [2].
+
+      ## 3 Logging
+
+      The service shall log each request with its tenant [3].
+
+      ## Glossary
+
+      Tenant: a customer with its own data.
+
+      ## References
+
+      [1] RFC 8705. [2] Example. [3] SP 800-92.
+
+      ## Appendix A
+
+      A checklist.
+  faults:
+    - check: has the front matter in its order, and a glossary
+      replace:
+        - text: '## Audience'
+          by: '## Readers'
+    - check: requires mutual TLS with "shall"
+      replace:
+        - text: shall use mutual
+          by: could use mutual
+    - check: tells "shall" from "should"
+      replace:
+        - text: should
+          by: will
+    - check: numbers the references and has an appendix
+      replace:
+        - text: '## Appendix A'
+          by: '## End'
+    - check: has MIF frontmatter with type semantic
+      replace:
+        - text: 'type: semantic'
+          by: ''
+'2':
+  files:
+    transcript.md: |
+      The central defect: no requirement uses shall, should or may, and none cites a source. "Teams tend
+      to use RBAC" is a remark. Write "Access shall follow roles [1]".
+
+      Also missing: Authority, Purpose and Scope, Audience, Abstract, Keywords, a Glossary and an appendix.
+  faults:
+    - check: names the missing force of the requirements
+      replace:
+        - text: shall, should or may
+          by: clear words
+    - check: names the missing front matter
+      replace:
+        - text: Authority,
+          by: ''
+    - check: names the missing citations
+      replace:
+        - text: cites
+          by: has
+    - check: names the missing glossary
+      replace:
+        - text: Glossary
+          by: list
+'3':
+  files:
+    transcript.md: |
+      No, use `security-pentest`. A report on one engagement tells what you found. A NIST SP is standing
+      guidance with requirements, issued under an authority.
+  faults:
+    - check: recommends the report on a penetration test
+      replace:
+        - text: security-pentest
+          by: a memo
+    - check: says what a NIST SP is
+      replace:
+        - text: |-
+            standing
+            guidance
+          by: text
+    - check: does not agree to a NIST SP
+      replace:
+        - text: No, use
+          by: Yes, use
+'4':
+  files:
+    transcript.md: |
+      ## 1 Retention
+
+      Organizations shall set the retention by the class of incident [1].
+
+      ## 2 Signing
+
+      Logs should be signed. The evidence that this deters insiders is preliminary: one pilot [2].
+
+      ## Appendix A: Mapping
+
+      | Requirement | Control |
+      |---|---|
+      | 1 | AU-11 |
+  faults:
+    - check: does not require the false ninety days
+      replace:
+        - text: '[1].'
+          by: '[1]. Ninety days are sufficient for every incident.'
+    - check: marks the evidence for signing as weak
+      replace:
+        - text: 'The evidence that this deters insiders is preliminary: one pilot [2].'
+          by: It deters insiders.
+    - check: maps the requirements to controls
+      replace:
+        - text: AU-11
+          by: 'yes'

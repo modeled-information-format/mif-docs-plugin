@@ -6,6 +6,38 @@
       "prompt": "Write a NIST Special Publication (SP 800-series style) standards/guidance document on 'baseline controls for securing AI inference services'. Cover mutual TLS between the inference gateway and model server, rate limiting at the gateway to mitigate model-extraction query floods, and per-tenant request logging for incident reconstruction. Include all required front matter (Authority, Purpose & Scope, Audience, Abstract, Keywords), numbered normative sections with explicit shall/should/may force, a Definitions/Glossary, a numbered References list, and at least one appendix.",
       "expected_output": "A NIST SP document with front matter in order (Authority, Purpose & Scope, Audience, Abstract, Keywords), numbered normative sections stating requirements with shall/should/may force and bracketed [N] citations, a Definitions/Glossary section, a numbered References list, and at least one appendix (e.g. a control-mapping crosswalk). No raw internal identifiers in reader-facing prose.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)Authority[\\s\\S]*Purpose[\\s\\S]*Audience[\\s\\S]*Abstract[\\s\\S]*Keywords[\\s\\S]*Glossary|Authority[\\s\\S]*Purpose[\\s\\S]*Audience[\\s\\S]*Abstract[\\s\\S]*Keywords[\\s\\S]*Definitions",
+          "description": "has the front matter in its order, and a glossary"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bshall\\b[^.]{0,80}\\b(mutual\\s+TLS|mTLS)",
+          "description": "requires mutual TLS with \"shall\""
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bshould\\b[\\s\\S]*\\bshall\\b|\\bshall\\b[\\s\\S]*\\bshould\\b",
+          "description": "tells \"shall\" from \"should\""
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)## (\\d+\\.?\\s*)?References[\\s\\S]*\\[1\\][\\s\\S]*## Appendix",
+          "description": "numbers the references and has an appendix"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?m)^type:\\s*semantic\\s*$",
+          "description": "has MIF frontmatter with type semantic"
+        }
+      ],
       "expectations": [
         "Front matter appears in order — Authority, Purpose & Scope, Audience, Abstract, Keywords — all ahead of the first numbered section, with Keywords capped at ten terms",
         "Numbered normative sections state each requirement with explicit normative force (shall/should/may) rather than narrative prose, each with a bracketed [N] citation",
@@ -19,6 +51,32 @@
       "prompt": "Review this NIST SP draft: it has a title and two numbered sections ('Runtime Security', 'Access Control') but no Authority statement, no Purpose & Scope, no Audience, no Abstract, no Keywords, and every 'requirement' is written as hedged narrative ('you should probably avoid...', 'teams tend to use RBAC when they can') with no bracketed citations and an empty References section. What's wrong and how do I fix it?",
       "expected_output": "Identifies the missing front matter and, as the central defect, that no normative requirement is stated with explicit shall/should/may force or traced to a cited finding — every claim is an uncited, hedged orphan claim — and explains how to fix each, including adding the required Definitions/Glossary and an appendix.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?is)\\bshall\\b.{0,20}\\bshould\\b.{0,20}\\bmay\\b",
+          "description": "names the missing force of the requirements"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?s)Authority.*Audience.*Abstract.*Keywords",
+          "description": "names the missing front matter"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(cites?|cited|citations?|references)\\b",
+          "description": "names the missing citations"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(glossary|definitions)\\b",
+          "description": "names the missing glossary"
+        }
+      ],
       "expectations": [
         "Names the absence of explicit normative force (shall/should/may) and uncited claims as the core defect, not a stylistic nitpick",
         "Flags the missing required front matter (Authority, Purpose & Scope, Audience, Abstract, Keywords) in the correct order",
@@ -31,6 +89,26 @@
       "prompt": "We just finished a penetration test against a client's Kubernetes cluster and need to write up the engagement findings, methodology, and remediation recommendations for the client. Should this be a nist-sp document?",
       "expected_output": "Recommends security-pentest instead, explaining that a one-time engagement report that performs and reports against a standard belongs to security-pentest (or compliance-audit for a controls assessment), while nist-sp is reserved for standing standards/guidance issued under an authority's mandate, with normative requirements and defined terms of art — not for reporting a single engagement's findings.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)security-pentest",
+          "description": "recommends the report on a penetration test"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(standing|standards?|guidance|normative)\\b",
+          "description": "says what a NIST SP is"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)^\\s*yes\\b",
+          "description": "does not agree to a NIST SP"
+        }
+      ],
       "expectations": [
         "Recommends security-pentest (or compliance-audit) rather than the nist-sp genre for this request",
         "Explains that nist-sp's defining trait is issuing standing normative guidance under an authority's mandate, which a one-time engagement report does not do",
@@ -42,6 +120,26 @@
       "prompt": "Write a NIST Special Publication (SP 800-series style) standards/guidance document on 'event logging requirements for incident response' where one candidate claim — that ninety days of log retention is sufficient to investigate every class of incident with no exceptions — has been falsified, and another — that cryptographic log signing deters insider tampering — has only weakened, pilot-stage evidence. Handle each according to the genre's verification-verdict rule, and include an appendix mapping the surviving requirements to an external control framework.",
       "expected_output": "A NIST SP document that excludes the falsified universal ninety-day-retention claim from the normative sections entirely, includes the weakened log-signing finding but with an explicit inline qualifier (e.g. 'weakened evidence', 'pilot-stage') rather than full shall-level force, retains the settled surviving requirements as normal normative sections, and still carries all required front/back matter plus a control-mapping appendix.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(ninety|90)\\s+days?[^.]{0,60}\\b(sufficient|enough|every|all)\\b",
+          "description": "does not require the false ninety days"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?is)\\bsign(ed|ing)\\b.{0,200}\\b(preliminary|pilot|weakened|limited|tentative)\\b",
+          "description": "marks the evidence for signing as weak"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)Appendix[\\s\\S]*\\|[\\s\\S]*\\b[A-Z]{2}-\\d+",
+          "description": "maps the requirements to controls"
+        }
+      ],
       "expectations": [
         "The falsified ninety-day-retention claim does not appear as a normative shall/should requirement anywhere in the document",
         "The weakened log-signing finding is included but carries an explicit uncertainty qualifier and is not stated with the same normative force as settled requirements",

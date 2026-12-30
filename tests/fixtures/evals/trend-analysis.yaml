@@ -1,0 +1,152 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 6e0c7a52-5b0e-4a39-8c5e-0f4f7ad10b81
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # Open-source AI in enterprises, 18 months to 2026-Q1
+
+      ## Trajectory
+
+      Use grows [1].
+
+      ```mermaid
+      xychart-beta
+        x-axis ["2024-Q4", "2025-Q2", "2025-Q4", "2026-Q1"]
+        line [20, 28, 37, 41]
+      ```
+
+      ## Signals
+
+      More job offers [2].
+
+      ## Drivers & Inhibitors
+
+      Cost drives it, licenses slow it.
+
+      ## Scenarios
+
+      If licenses stay open, half of the firms may use it by 2028.
+
+      ## Implications & Watch-list
+
+      Watch the licenses.
+
+      [1] https://example.com/a [2] https://example.com/b
+  faults:
+    - check: has the five sections in their order
+      replace:
+        - text: '## Signals'
+          by: '## Notes'
+    - check: has a Mermaid diagram
+      replace:
+        - text: '```mermaid'
+          by: '```text'
+    - check: states the period
+      replace:
+        - text: 2026-Q1
+          by: now
+    - check: cites its sources in the text
+      replace:
+        - text: '[1]'
+          by: ''
+        - text: '[2]'
+          by: ''
+    - check: has MIF frontmatter with type semantic
+      replace:
+        - text: 'type: semantic'
+          by: ''
+'2':
+  files:
+    transcript.md: |
+      The core defect: there is no diagram, and this genre requires one of the trajectory or the scenarios. "By 2030, EVs
+      will make up half" is a forecast stated as a fact. Write it as a scenario with its conditions.
+  faults:
+    - check: names the missing diagram
+      replace:
+        - text: diagram
+          by: title
+    - check: names the forecast
+      replace:
+        - text: |-
+            "By 2030, EVs
+            will make up half"
+          by: One line
+    - check: says how to hedge it
+      replace:
+        - text: as a scenario with its conditions
+          by: again
+'3':
+  files:
+    transcript.md: |
+      No, use `market-research-report`: a sample frame and dates of the fieldwork describe a market at one point in time. A
+      trend analysis follows a trajectory over time.
+  faults:
+    - check: recommends the market study
+      replace:
+        - text: market-research-report
+          by: a memo
+    - check: gives the sample and the fieldwork as the reason
+      replace:
+        - text: a sample frame and dates of the fieldwork
+          by: they
+    - check: does not agree to a trend analysis
+      replace:
+        - text: No, use
+          by: Yes, use
+'4':
+  files:
+    transcript.md: |
+      This structure is a convention, not a standard. Horizon: 5 years.
+
+      ## Trajectory
+
+      ```mermaid
+      timeline
+        2026 : Pilot
+        2031 : Common
+      ```
+
+      ## Signals
+
+      New lanes.
+
+      ## Drivers & Inhibitors
+
+      Cities drive it.
+
+      ## Scenarios
+
+      It may stall.
+
+      ## Implications & Watch-list
+
+      Watch the rules.
+
+      ## STEEP Scan
+
+      Social, technological, economic, environmental, political.
+
+      ## Methodology Appendix
+
+      Signals came from city data.
+  faults:
+    - check: has the five sections in their order
+      replace:
+        - text: '## Scenarios'
+          by: '## Notes'
+    - check: adds the scan of the surroundings
+      replace:
+        - text: STEEP
+          by: Extra
+    - check: documents how the signals were found
+      replace:
+        - text: '## Methodology Appendix'
+          by: '## End'
+    - check: keeps the diagram
+      replace:
+        - text: '```mermaid'
+          by: '```text'

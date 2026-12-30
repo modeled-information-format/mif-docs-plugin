@@ -1,0 +1,179 @@
+'1':
+  files:
+    transcript.md: |
+      ```markdown
+      ---
+      id: 7a4f0f0f-3f5b-4b86-9a4e-0b6f5a7d1c04
+      type: episodic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # Changelog
+
+      ## [Unreleased]
+
+      ### Added
+
+      - An `export` command that writes the data as CSV.
+
+      ### Fixed
+
+      - The program no longer stops on empty input.
+      ```
+
+      Check it before you commit: `mif-validate CHANGELOG.md --level 1`.
+  faults:
+    - check: Top-level Unreleased section is present
+      replace:
+        - text: '## [Unreleased]'
+          by: '## Next'
+    - check: Added subsection is present
+      replace:
+        - text: '### Added'
+          by: '### New'
+    - check: Fixed subsection is present
+      replace:
+        - text: '### Fixed'
+          by: '### Bugs'
+    - check: 'Frontmatter declares type: episodic'
+      replace:
+        - text: 'type: episodic'
+          by: 'type: changelog'
+    - check: Response gates the output with mif-validate --level 1
+      replace:
+        - text: mif-validate CHANGELOG.md --level 1
+          by: git diff
+'2':
+  files:
+    transcript.md: |
+      ## [Unreleased]
+
+      ## [2.1.0] - 2026-06-29
+
+      ### Added
+
+      - An `export` command that writes the data as CSV.
+
+      ## [2.0.0] - 2026-03-02
+  faults:
+    - check: 'Creates a ## [2.1.0] - YYYY-MM-DD section header'
+      replace:
+        - text: '## [2.1.0] - 2026-06-29'
+          by: '## [2.1.0]'
+    - check: A fresh Unreleased section remains at the top
+      replace:
+        - text: |+
+            ## [Unreleased]
+
+          by: ''
+'3':
+  files:
+    transcript.md: |
+      No, do not paste the git log. It is written for the people who change the code,
+      and a changelog is for those who use it.
+
+      Keep the changes that a user notices, one line each, under Added, Changed,
+      Deprecated, Removed, Fixed and Security. Give each release a date and a version
+      number after semantic versioning.
+  faults:
+    - check: Response tells the user not to paste the raw git log
+      replace:
+        - text: No, do not paste the git log.
+          by: Yes, paste the git log.
+    - check: Response names the six canonical categories in order
+      replace:
+        - text: Deprecated, Removed, Fixed and Security
+          by: and Fixed
+    - check: Response mentions SemVer
+      replace:
+        - text: semantic versioning
+          by: the day
+'4':
+  files:
+    transcript.md: |
+      The present file is a commit list. It has no dates and no version numbers, and
+      "wip" tells a user nothing. Here is a start. Please check the version and date.
+
+      ```markdown
+      ## [1.0.1] - 2026-06-29
+
+      ### Changed
+
+      - Updated the dependencies.
+
+      ### Fixed
+
+      - A fault that the commit calls only "fix stuff". Say here what users noticed.
+      ```
+  faults:
+    - check: Response flags the missing dates or version headers
+      replace:
+        - text: It has no dates and no version numbers
+          by: It is short
+    - check: Rewritten output does not carry over raw commit hashes verbatim
+      replace:
+        - text: '- Updated the dependencies.'
+          by: |-
+            - 4c5d6e7 update deps
+            - a1b2c3d fix stuff
+    - check: Rewrite introduces a bracketed version section header
+      replace:
+        - text: '## [1.0.1]'
+          by: '## Changes'
+    - check: Rewritten output does not carry over the second raw commit hash either
+      replace:
+        - text: '- Updated the dependencies.'
+          by: '- 9f8e7d6 wip'
+'5':
+  files:
+    transcript.md: |
+      Level 2 adds `namespace`, `modified` and `temporal`. A `relates-to` relationship
+      to the project's README is useful too, though no level requires it.
+
+      Stop there. Level 3 needs provenance, and for a list of releases you would
+      fabricate it: a changelog has no single source to name.
+  faults:
+    - check: Response names the temporal field added at L2
+      replace:
+        - text: temporal
+          by: tags
+    - check: Response names the relates-to relationship added at L2
+      replace:
+        - text: relates-to
+          by: link
+    - check: Response advises against reaching for L3 citations/provenance for this genre
+      replace:
+        - text: |-
+            Level 3 needs provenance, and for a list of releases you would
+            fabricate it: a changelog has no single source to name.
+          by: Then add citations and go on to level 3.
+'6':
+  files:
+    transcript.md: |
+      A major one. Whoever calls `--legacy-import` in a script gets an error after the
+      update, and semantic versioning calls that a breaking change.
+
+      ```markdown
+      ## [3.0.0] - 2026-06-29
+
+      ### Added
+
+      - A `--batch` flag that handles many files in one run.
+
+      ### Removed
+
+      - The `--legacy-import` flag. Use `import` instead.
+      ```
+  faults:
+    - check: Response identifies a MAJOR version bump
+      replace:
+        - text: A major one.
+          by: A minor one.
+    - check: Removal entry is placed under the Removed category
+      replace:
+        - text: '### Removed'
+          by: '### Changed'
+    - check: New flag entry is placed under the Added category
+      replace:
+        - text: '### Added'
+          by: '### Changed'

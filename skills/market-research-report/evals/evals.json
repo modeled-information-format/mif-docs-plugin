@@ -6,6 +6,38 @@
       "prompt": "Write a full market research report on SMB adoption of AI bookkeeping tools. Survey basis: a stratified random sample of n=620 SMB finance owners, online fieldwork 2026-04-02 to 2026-04-19. Findings: cost was the leading adoption driver (cited by 58% of adopters); trust in automated ledgers was the dominant barrier among non-adopters. Include all required sections in order and a technical appendix.",
       "expected_output": "A market research report with Background & Objectives, Methodology, Findings, Conclusions & Recommendations, and a Technical Appendix, in that order. The Methodology section discloses the sample frame/method/size (stratified random, n=620) and the fieldwork basis (online, 2026-04-02 to 2026-04-19). The report states the ESOMAR/ICC convention-not-standard caveat rather than claiming ESOMAR conformance.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)Background[\\s\\S]*Methodology[\\s\\S]*Findings[\\s\\S]*Conclusions[\\s\\S]*Technical Appendix",
+          "description": "has the sections in their order"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?is)stratified.{0,60}\\b620\\b",
+          "description": "discloses the sample"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "2026-04-02[\\s\\S]{0,20}2026-04-19",
+          "description": "discloses the dates of the fieldwork"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "\\b58\\s?%",
+          "description": "gives the main finding with its figure"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?m)^type:\\s*semantic\\s*$",
+          "description": "has MIF frontmatter with type semantic"
+        }
+      ],
       "expectations": [
         "Has all five sections in order: Background & Objectives, Methodology, Findings, Conclusions & Recommendations, Technical Appendix",
         "The Methodology section discloses the sample frame, method, and size, plus the fieldwork mode and dates — this disclosure is mandatory, not optional",
@@ -18,6 +50,26 @@
       "prompt": "Review this market research report draft: it presents a specific adoption percentage and a feature-preference claim as Findings, then jumps straight to Conclusions & Recommendations. There is no Methodology section, no sampling or fieldwork disclosure, and no Technical Appendix anywhere in the document. What's wrong and how do I fix it?",
       "expected_output": "Identifies the missing Methodology sampling and fieldwork disclosure as the central defect — not a stylistic nitpick — and explains that an undisclosed sample basis makes the quantified findings unverifiable. Also flags the missing Technical Appendix and recommends adding both.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bmethodology\\b",
+          "description": "names the missing Methodology"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bsampl(e|ing)\\b[\\s\\S]{0,60}\\bfieldwork\\b",
+          "description": "names the sample and the fieldwork"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)technical\\s+appendix",
+          "description": "names the missing appendix"
+        }
+      ],
       "expectations": [
         "Names the missing Methodology sampling/fieldwork disclosure as the core defect, not a minor omission",
         "Explains that a quantified finding with no disclosed sample frame, method, size, or fieldwork basis cannot be trusted by the reader",
@@ -29,6 +81,26 @@
       "prompt": "We want to understand where the electric-bike market is heading over the next three years — the signals driving growth, the forces that could accelerate or slow it, and a few plausible forward scenarios. Should this be a market-research-report?",
       "expected_output": "Recommends trend-analysis instead, explaining that a forward-looking trajectory-and-scenarios deliverable belongs to trend-analysis, while a market-research-report is a point-in-time client study anchored in disclosed sampling and fieldwork rather than a forecast over a time horizon.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)trend-analysis",
+          "description": "recommends trend-analysis"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bscenarios?\\b",
+          "description": "gives the scenarios as the reason"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)point[\\s-]+in[\\s-]+time|\\bsampl(e|ing)\\b",
+          "description": "says what a market study is"
+        }
+      ],
       "expectations": [
         "Recommends trend-analysis rather than market-research-report for this request",
         "Explains that market-research-report's defining trait is a disclosed sampling/fieldwork study of a market at a point in time, not a trajectory-and-scenarios forecast",
@@ -40,6 +112,26 @@
       "prompt": "Produce a market research report on consumer demand for plant-based dairy. The finding set includes: (1) a survived finding that 41% of surveyed consumers purchased a plant-based dairy product in the last 30 days, (2) a falsified finding claiming plant-based dairy will reach 100% household penetration within three years, and (3) a weakened finding that price parity with conventional dairy is the single decisive switching factor. Handle each according to the genre's verification rules.",
       "expected_output": "A report that excludes the falsified 100%-penetration claim entirely from Findings (naming it only in Methodology as excluded, if at all), includes the weakened price-parity finding with an explicit uncertainty qualifier rather than as settled fact, and presents the survived 41% purchase-incidence finding as normal evidence — all within the full five-section structure plus technical appendix.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "\\b41\\s?%",
+          "description": "states the finding that holds"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?is)\\bprice\\b.{0,160}\\b(may|weak(ened)?|tentative|uncertain|contested|preliminary)\\b",
+          "description": "marks the price finding as uncertain"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)Findings[\\s\\S]*100\\s?%\\s+(household\\s+)?penetration",
+          "description": "leaves the false claim out of the findings"
+        }
+      ],
       "expectations": [
         "The falsified 100%-household-penetration claim does not appear as evidence in the Findings section",
         "The weakened price-parity finding is presented with an explicit uncertainty qualifier (e.g. 'weakened evidence suggests', 'contested'), not with the same confidence as the survived finding",

@@ -1,0 +1,260 @@
+'1':
+  files:
+    how-to.md: |
+      ---
+      id: 2d6b9053-1f4f-4e4c-8c4b-7b2e3f8d9f02
+      type: procedural
+      created: 2026-06-29T10:00:00Z
+      modified: 2026-06-29T10:00:00Z
+      namespace: operations/keys
+      temporal:
+        '@type': TemporalMetadata
+        ttl: P1Y
+      relationships:
+        - type: relates-to
+          target: /reference/keys.md
+      ---
+
+      # How to rotate a production API key without downtime
+
+      The provider accepts two keys at once, so both work while you switch.
+
+      ## Prerequisites
+
+      - The right to create keys, and the right to deploy.
+
+      ## Step 1: Create the second key
+
+      ```bash
+      provider keys create --name prod-2026-07
+      ```
+
+      ## Step 2: Deploy it
+
+      ```bash
+      svc secrets set API_KEY --from-stdin && svc restart --rolling
+      ```
+
+      ## Step 3: Revoke the old key
+
+      ```bash
+      provider keys revoke prod-2026-01
+      ```
+
+      The service now runs on the new key only.
+  faults:
+    - check: how-to.md output file exists
+      delete: how-to.md
+    - check: H1 title states the goal in 'How to <accomplish X>' form
+      replace:
+        - text: '# How to rotate'
+          by: '# Rotating'
+    - check: Prerequisites section is present
+      replace:
+        - text: '## Prerequisites'
+          by: '## About keys'
+    - check: Numbered action steps begin at Step 1
+      replace:
+        - text: '## Step 1: Create'
+          by: '## Create'
+    - check: 'MIF frontmatter declares type: procedural'
+      replace:
+        - text: 'type: procedural'
+          by: 'type: how-to'
+    - check: 'Climbs to the genre''s L2 ceiling: namespace field is present'
+      replace:
+        - text: 'namespace:'
+          by: 'topic:'
+    - check: 'Climbs to the genre''s L2 ceiling: a typed relates-to relationship is present'
+      replace:
+        - text: relates-to
+          by: see
+    - check: No TODO placeholders remain
+      replace:
+        - text: The service now
+          by: 'TODO: check. The service now'
+    - check: No unexplained placeholder values remain
+      replace:
+        - text: prod-2026-01
+          by: <your-value-here>
+'2':
+  files:
+    how-to-fixed.md: |
+      # How to rotate an API key
+
+      ## Prerequisites
+
+      - The `provider` CLI, signed in.
+
+      ## Step 1: Create a key
+
+      ```bash
+      provider keys create --name new --scopes read
+      ```
+
+      ## Step 2: Revoke the old key
+
+      ```bash
+      provider keys revoke old
+      ```
+
+      Only the new key works now.
+  faults:
+    - check: how-to-fixed.md output file exists
+      delete: how-to-fixed.md
+    - check: Corrected H1 title states the goal in 'How to <accomplish X>' form
+      replace:
+        - text: '# How to rotate'
+          by: '# Learn about'
+    - check: Beginner reassurance language is removed
+      replace:
+        - text: Only the new
+          by: Don't worry, only the new
+    - check: Theory-dump heading is removed
+      replace:
+        - text: '## Prerequisites'
+          by: |-
+            ## What is an API key, anyway?
+
+            ## Prerequisites
+    - check: Prerequisites section is present in the corrected version
+      replace:
+        - text: '## Prerequisites'
+          by: '## First'
+    - check: Corrected version uses numbered action steps starting at Step 1
+      replace:
+        - text: '## Step 1: Create'
+          by: '## Create'
+'3':
+  files:
+    rollback.md: |
+      ---
+      id: 3e7ca164-2a50-4f5d-9d5c-8c3f4a9eaf03
+      type: procedural
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # How to roll back a bad release
+
+      ## Prerequisites
+
+      - The `svc` CLI, and the tag of the last good release.
+
+      ## Step 1: Confirm the live version
+
+      ```bash
+      svc status
+      ```
+
+      ## Step 2: Roll back
+
+      ```bash
+      svc rollback --to v1.8.2
+      ```
+
+      ## Step 3: Watch until it is healthy
+
+      Run `svc status` again until every instance says `healthy`.
+
+      ## Step 4: Tell the others
+
+      Post in #incidents that v1.8.2 is live again.
+  faults:
+    - check: rollback.md output file exists
+      delete: rollback.md
+    - check: H1 title states the rollback goal
+      replace:
+        - text: '# How to roll back'
+          by: '# Rolling back'
+    - check: Prerequisites section is present
+      replace:
+        - text: '## Prerequisites'
+          by: '## Notes'
+    - check: Numbered action steps begin at Step 1
+      replace:
+        - text: '## Step 1: Confirm'
+          by: '## Confirm'
+    - check: The specific rollback command from the notes is preserved
+      replace:
+        - text: svc rollback
+          by: svc deploy
+    - check: 'MIF frontmatter declares type: procedural'
+      replace:
+        - text: 'type: procedural'
+          by: 'type: runbook'
+'4':
+  files:
+    recommendation.md: |
+      Recommendation: how-to
+
+      The reader knows the system and has one goal. A tutorial would teach a beginner
+      by doing, and a reference would list facts without an order.
+  faults:
+    - check: recommendation.md output file exists
+      delete: recommendation.md
+    - check: 'File starts with the line ''Recommendation: how-to'', not buried later'
+      replace:
+        - text: 'Recommendation: how-to'
+          by: |-
+            # Which genre?
+
+            Recommendation: how-to
+    - check: Answer names tutorial as the contrasting mode
+      replace:
+        - text: tutorial
+          by: lesson
+    - check: Answer names reference as a contrasting mode
+      replace:
+        - text: reference
+          by: list
+'5':
+  files:
+    deploy-staging.md: |
+      # How to deploy to staging with svc
+
+      ## Prerequisites
+
+      - An image of your branch in the registry.
+
+      ## Step 1: Point staging at the image
+
+      ```bash
+      svc deploy --env staging --image app:my-branch
+      ```
+
+      ## Step 2: Check it
+
+      ```bash
+      svc status --env staging
+      ```
+
+      Staging now runs your branch.
+  faults:
+    - check: deploy-staging.md output file exists
+      delete: deploy-staging.md
+    - check: H1 title states the deploy goal
+      replace:
+        - text: '# How to deploy'
+          by: '# Deploying'
+    - check: No tutorial-style beginner reassurance despite 'never deployed before' framing
+      replace:
+        - text: Staging now
+          by: Don't worry. Staging now
+    - check: Numbered action steps begin at Step 1
+      replace:
+        - text: '## Step 1: Point'
+          by: '## Point'
+    - check: Prerequisites section is present
+      replace:
+        - text: '## Prerequisites'
+          by: '## Welcome'
+'6':
+  files:
+    transcript.md: |
+      Which task should the guide cover? Please name one goal that the reader already
+      has, for example "restore a backup", and the tool they use for it.
+  faults:
+    - check: No how-to document is fabricated without a stated goal
+      create:
+        how-to.md: |
+          # How to do things

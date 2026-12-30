@@ -1,0 +1,231 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 1c5a8f42-0f3e-4d3b-9b3a-6a1d2f7c8e01
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # Why orders are stored as events
+
+      A table that is updated in place, the CRUD way, keeps the last state and
+      forgets how it came about. Our support staff ask about exactly that: who
+      changed the address, and when.
+
+      Event sourcing keeps every change as a fact, and the present state is computed
+      from them. The question from support then has an answer without a second log.
+
+      It has a cost. Reads need a projection, a projection lags behind, and an old
+      event can never change its shape. For the product catalogue, where nobody asks
+      about history, we therefore stayed with CRUD.
+  faults:
+    - check: Body actually discusses event sourcing, not a generic placeholder topic
+      replace:
+        - text: Event sourcing keeps
+          by: This design keeps
+    - check: The rejected alternative (CRUD) is named and weighed
+      replace:
+        - text: CRUD
+          by: usual
+    - check: 'MIF frontmatter declares type: semantic'
+      replace:
+        - text: 'type: semantic'
+          by: 'type: explanation'
+    - check: No numbered 'Step 1' procedure appears (would indicate how-to drift)
+      replace:
+        - text: '# Why orders are stored as events'
+          by: |-
+            # Why orders are stored as events
+
+            ## Step 1: Create the table
+    - check: No markdown table divider row (would indicate reference-style catalog drift)
+      replace:
+        - text: It has a cost.
+          by: |-
+            | Flag | Default |
+            | --- | --- |
+            | a | b |
+
+            It has a cost.
+    - check: Response names a concrete cost or trade-off, not only benefits
+      replace:
+        - text: It has a cost.
+          by: It is simply better.
+'2':
+  files:
+    transcript.md: |
+      The draft says how to set the cache up, not why it is there. The numbered steps
+      belong in a how-to.
+
+      Here is the explanation without them:
+
+      # Why the cache sits in front of the API
+
+      Most requests repeat within a minute. An answer from memory spares the
+      database, and in return a reader may see a price that is a minute old.
+
+      Move the steps to `set-up-the-cache.md`, and link the two pages with a
+      `relates-to` relationship.
+  faults:
+    - check: Response names the how-to genre as where the steps belong
+      replace:
+        - text: how-to
+          by: file
+        - text: belong in a file
+          by: go away
+    - check: Response explicitly flags the procedural content as the problem
+      replace:
+        - text: numbered steps
+          by: first lines
+    - check: The rewritten body no longer contains a 'Step 1' style procedure
+      replace:
+        - text: '# Why the cache sits in front of the API'
+          by: |-
+            # Why the cache sits in front of the API
+
+            ## Step 1: Install it
+    - check: Response mentions linking the moved-out steps via a relationship (e.g. relates-to)
+      replace:
+        - text: relates-to` relationship
+          by: see` line
+'3':
+  files:
+    transcript.md: |
+      - An **explanation** is understanding-oriented. It answers "why", in prose that
+        follows a thought. Example: why orders are stored as events.
+      - A **reference** is information-oriented. It is a structured, complete list
+        that people consult. Example: every flag of the `deploy` command.
+  faults:
+    - check: Response uses the Diataxis term understanding-oriented for explanation
+      replace:
+        - text: understanding-oriented
+          by: deep
+    - check: Response uses the Diataxis term information-oriented for reference
+      replace:
+        - text: information-oriented
+          by: short
+    - check: Response notes explanation is discursive/prose-driven
+      replace:
+        - text: in prose that
+          by: in a way that
+    - check: Response characterizes reference as exhaustive/structured/catalog-like
+      replace:
+        - text: structured, complete
+          by: dry
+'4':
+  files:
+    transcript.md: |
+      The page now holds at level 3:
+
+      ```yaml
+      namespace: architecture/docs
+      modified: 2026-06-29T10:00:00Z
+      temporal:
+        '@type': TemporalMetadata
+        validFrom: 2026-06-01T00:00:00Z
+      provenance:
+        '@type': Provenance
+        sourceType: user_explicit
+      citations:
+        - '@type': Citation
+          title: RFC 8785
+          url: https://www.rfc-editor.org/rfc/rfc8785
+      relationships:
+        - type: relates-to
+          target: /architecture/validator.md
+      ```
+
+      `mif-validate two-views.md --level 3` passes, and it also reports the round-trip
+      from markdown to JSON-LD and back as lossless.
+  faults:
+    - check: Frontmatter includes a temporal block
+      replace:
+        - text: 'temporal:'
+          by: 'time:'
+        - text: TemporalMetadata
+          by: Time
+    - check: Frontmatter includes a provenance block
+      replace:
+        - text: 'provenance:'
+          by: 'origin:'
+        - text: Provenance
+          by: Origin
+    - check: Frontmatter includes citations[]
+      replace:
+        - text: 'citations:'
+          by: 'sources:'
+    - check: Frontmatter includes typed relationships[]
+      replace:
+        - text: 'relationships:'
+          by: 'links:'
+    - check: Response states the target is MIF Level 3
+      replace:
+        - text: at level 3
+          by: well
+        - text: --level 3
+          by: --strict
+    - check: No placeholder filler values appear in the described metadata
+      replace:
+        - text: https://www.rfc-editor.org/rfc/rfc8785
+          by: https://example.com/paper
+    - check: Response addresses the markdown<->JSON-LD round-trip
+      replace:
+        - text: round-trip
+          by: way
+'5':
+  files:
+    transcript.md: |
+      You need a reference for the options: people look one up and leave.
+
+      Write an explanation as well only if readers must understand the rationale, for
+      example why the caching layer drops entries after a minute. Keep the two apart
+      and link them.
+  faults:
+    - check: Response names reference as the fit for a config option listing
+      replace:
+        - text: a reference
+          by: a list
+    - check: Response names explanation as a distinct genre from reference
+      replace:
+        - text: an explanation
+          by: more
+    - check: Response ties the explanation recommendation to rationale/trade-offs, not just topic overlap
+      replace:
+        - text: |-
+            the rationale, for
+            example why
+          by: |-
+            it, for
+            example that
+    - check: Response engages with the actual caching-layer subject, not a generic answer
+      replace:
+        - text: caching
+          by: new
+'6':
+  files:
+    transcript.md: |
+      Not yet. A bare table shows what differs, but not why you chose. That is
+      reference material.
+
+      Write prose instead: what your services needed, why gRPC met it better than
+      REST, and what you gave up. The table can stay as a supplement.
+  faults:
+    - check: Response identifies the tabular/catalog structure as the issue
+      replace:
+        - text: table
+          by: page
+    - check: Response names reference as the mode the draft has drifted into
+      replace:
+        - text: reference
+          by: other
+    - check: Response engages with the actual gRPC-vs-REST subject, not a generic answer
+      replace:
+        - text: gRPC
+          by: the one
+        - text: REST
+          by: the other
+    - check: Response explicitly calls for prose as the fix
+      replace:
+        - text: Write prose
+          by: Write more
