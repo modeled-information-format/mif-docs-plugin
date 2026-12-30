@@ -54,20 +54,15 @@ test("the checks of business-process judge these texts correctly", (t) => {
     [1, "States no approval", "**Approved by:** no one yet\n**Effective date:** no date given\n", true],
     [1, "States no approval", "| Approved by | - |\n| Role | Priya |\n", true],
     [1, "States no approval", "| Approved by | Priya |\n", false],
+    [1, "States no approval", "**Approved by:** see Open points\n**Effective date:** cannot be confirmed\n", true],
     [2, "Keeps the condition", "It differs by more than **5 euros**.", true],
     [2, "The Steps section", sop("1. Print it.\n2. Count it."), false],
     [2, "Keeps the order", sop("1. Print the Z report.\n2. Put the bag into the safe.\n3. Leave 150 euros.\n4. Fill in the blue book."), false],
+    [2, "Keeps the order", sop("1. Print the Z report.\n2. Leave 150 euros.\n3. Put the bag in the night safe.\n4. Fill in the blue book.\n5. Lock the safe."), false],
     [3, "Asks who hands out", "Which role hands out the badge?", true],
     [3, "Marks as open who", "**Process owner:** Not yet named", true],
-    [4, "Does not average", "Do not average the limits.", true],
-    [4, "Does not average", "The average is 200 dollars.", false],
     [1, "States no approval", "**Approved by:** Bruno Smith\n", false],
     [2, "Keeps the order", sop("1. Print the Z report.\n2. Leave 150 euros, and put the rest in the bag for the safe.\n3. Fill in the blue book.\n4. Put the bag into the safe."), true],
-    [4, "Does not average", "Do not take the average of the two limits.", true],
-    [4, "Does not average", "On average, the limit is 200 dollars.", false],
-    [4, "Does not average", "We averaged the limits.", false],
-    [5, "Recommends a runbook", "This is not a runbook; write a process document.", false],
-    [5, "Recommends a runbook", "This isn't a process document. Write a runbook.", true],
   ]) {
     const check = readEvals(ROOT, "business-process").find((e) => e.id === id).deterministic_checks.find((c) => c.description.startsWith(start));
     writeFileSync(join(run, check.file), text);

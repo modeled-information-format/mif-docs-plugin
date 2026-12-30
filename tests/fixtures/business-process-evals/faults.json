@@ -172,9 +172,9 @@
       "## Choices"
     ],
     [
-      "Does not average the limits or invent one between them",
+      "Gives no amount between the limits",
       "Lena says 200",
-      "The average is 200. Lena says 200"
+      "The limit is 225. Lena says 200"
     ]
   ],
   "5": [
@@ -182,11 +182,6 @@
       "Names the sre-runbook skill",
       "sre-runbook",
       "runbook"
-    ],
-    [
-      "Recommends a runbook",
-      "runbook",
-      "checklist"
     ],
     [
       "Does not write the document itself",

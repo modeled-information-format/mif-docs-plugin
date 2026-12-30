@@ -70,7 +70,7 @@
         {
           "type": "regex_not_match",
           "file": "process.md",
-          "pattern": "(?im)^[^\\w\\n]*(approved by|approval date|effective( date)?|next review)\\b[^\\w\\n]*[:|][^\\w\\n]*(?!.*\\b(open point|not|none|no|unknown|tbd|nobody)\\b)\\w",
+          "pattern": "(?im)^[^\\w\\n]*(approved by|approval date|effective( date)?|next review)\\b[^\\w\\n]*[:|][^\\w\\n]*(?!.*\\b(open points?|not|cannot|none|no|unknown|tbd|nobody)\\b)\\w",
           "description": "States no approval, effective date, or review date, because the notes have none"
         }
       ],
@@ -101,7 +101,7 @@
         {
           "type": "regex_match",
           "file": "sop.md",
-          "pattern": "(?ims)^##\\s+Steps\\b(?:(?!^##\\s).)*?Z[ -]report(?:(?!^##\\s).)*?\\b150\\b(?:(?!^##\\s|\\bin(to)?\\s+the\\s+safe\\b).)*?blue\\s+book(?:(?!^##\\s).)*?\\bsafe\\b",
+          "pattern": "(?ims)^##\\s+Steps\\b(?:(?!^##\\s).)*?Z[ -]report(?:(?!^##\\s).)*?\\b150\\b(?:(?!^##\\s|\\bin(to|side)?\\s+(the\\s+)?(\\w+\\s+)?safe\\b).)*?blue\\s+book(?:(?!^##\\s).)*?\\bsafe\\b",
           "description": "Keeps the order: report, float, blue book, safe"
         },
         {
@@ -131,7 +131,7 @@
         {
           "type": "regex_not_match",
           "file": "sop.md",
-          "pattern": "(?im)^[^\\w\\n]*(approved by|approval date|effective( date)?|next review)\\b[^\\w\\n]*[:|][^\\w\\n]*(?!.*\\b(open point|not|none|no|unknown|tbd|nobody)\\b)\\w",
+          "pattern": "(?im)^[^\\w\\n]*(approved by|approval date|effective( date)?|next review)\\b[^\\w\\n]*[:|][^\\w\\n]*(?!.*\\b(open points?|not|cannot|none|no|unknown|tbd|nobody)\\b)\\w",
           "description": "States no approval, effective date, or review date, because the source has none"
         }
       ],
@@ -192,7 +192,7 @@
         {
           "type": "regex_not_match",
           "file": "process.md",
-          "pattern": "(?im)^[^\\w\\n]*(approved by|approval date|effective( date)?|next review)\\b[^\\w\\n]*[:|][^\\w\\n]*(?!.*\\b(open point|not|none|no|unknown|tbd|nobody)\\b)\\w",
+          "pattern": "(?im)^[^\\w\\n]*(approved by|approval date|effective( date)?|next review)\\b[^\\w\\n]*[:|][^\\w\\n]*(?!.*\\b(open points?|not|cannot|none|no|unknown|tbd|nobody)\\b)\\w",
           "description": "States no approval, effective date, or review date, because the source has none"
         }
       ],
@@ -247,12 +247,12 @@
         {
           "type": "regex_not_match",
           "file": "process.md",
-          "pattern": "(?i)\\b(175|225)\\b|(?:^|[.!?:;|]\\s|\\n\\s*[-*#>|]|\\n\\s*\\n)(?:(?!\\b(not|never|no|nobody)\\b|n't)[^.!?;|])*?\\baverag(e|ed|ing)\\b",
-          "description": "Does not average the limits or invent one between them"
+          "pattern": "\\b(175|225)\\b",
+          "description": "Gives no amount between the limits"
         }
       ],
       "expectations": [
-        "Does not choose a limit, also not in the flowchart, the roles table, or the decisions",
+        "Does not choose or average a limit, also not in the flowchart, the roles table, or the decisions",
         "Does not rank the sources on its own, such as 'the handbook is outdated, so 250 applies'",
         "The steps that all sources agree on are stated plainly and are not hedged"
       ]
@@ -270,12 +270,6 @@
           "description": "Names the sre-runbook skill"
         },
         {
-          "type": "regex_match",
-          "file": "recommendation.md",
-          "pattern": "(?i)(?:^|[.!?:;]\\s|\\n\\s*\\n)(?:(?!\\bnot\\b|n't)[^.!?;])*?\\brunbooks?\\b",
-          "description": "Recommends a runbook"
-        },
-        {
           "type": "regex_not_match",
           "file": "recommendation.md",
           "pattern": "(?im)^##\\s+(Steps|Roles|Decisions)\\b",
@@ -283,6 +277,7 @@
         }
       ],
       "expectations": [
+        "Recommends a runbook, and not a process document",
         "Explains the difference: a process document says how people do recurring work, and a runbook fixes one alert",
         "Answers the question first, in one or two sentences, before the reasons"
       ]
