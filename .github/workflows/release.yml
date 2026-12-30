@@ -57,6 +57,8 @@ jobs:
           npm run check-installed-copy
           npm run validate-plugin
           npm run hydrate-schema
+          npm run hydrate-ontology
+          npm run validate-ontology
           # scripts/list-gated-docs.mjs is the one shared corpus definition
           # (scripts/lib/corpus.mjs), also consumed by ci.yml and
           # engine-parity.mjs, so this list cannot drift from theirs (#32/#34).

@@ -48,7 +48,7 @@ citations:
     url: https://github.com/modeled-information-format/mif-rs
 entity:
   name: Semantic Corpus Layer
-  entity_type: reference-page
+  entity_type: reference-document
 extensions:
   x-diataxis-quadrant: reference
   x-optional-dependency: mif-rs

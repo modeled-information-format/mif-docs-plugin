@@ -5,7 +5,7 @@ dist/
 .remember/
 # mif-validate hydrates the canonical schema into this cache; never the authority.
 schema/.cache/
-# mif-docs ontology hydrated from ../ontologies repo; pulled into the build at release.
+# mif-docs ontology hydrated from the commit that ontologies/pin.json names; never the authority.
 ontologies/.cache/
 # local semantic vector store (mif-corpus skill); derived, never committed.
 .mif/

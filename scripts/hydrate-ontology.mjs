@@ -1,55 +1,53 @@
 #!/usr/bin/env node
-// hydrate-ontology.mjs — pull the mif-docs ontology into a refreshable cache.
+// hydrate-ontology.mjs — get the pinned mif-docs ontology into a cache.
 //
-// The ontology DEFINITION is not vendored in this repo: its source of truth is the
-// `modeled-information-format/ontologies` repo, and the release build pulls it into
-// the artifact. This mirrors how the MIF schema is hydrated (schema/.cache). Order:
-//   1. the published canonical URI (mif-spec.dev/ontologies/mif-docs)
-//   2. dev fallback: the sibling ../ontologies checkout in this workspace
-// The result lands in ontologies/.cache/ (gitignored) and a lock records the source.
+// The ontology is not kept in this repository: its source of truth is the
+// `modeled-information-format/ontologies` repo (ADR-002). Like the MIF schema,
+// it is pinned and never floating, so a change there cannot change what CI
+// validates against until the pin moves. The file is read from the pinned commit;
+// without a network, a sibling ../ontologies checkout serves, if it holds the same
+// bytes. Bytes that do not match the digest are refused, never cached.
+// The result lands in ontologies/.cache/ (gitignored), and a lock beside it
+// records the source.
+//
+// To move the pin, edit ontologies/pin.json: set `commit` to a commit on `main` of
+// that repo, and `sha256` to
+//   curl -fsSL <the address in fetchPinned> | shasum -a 256
+// validate-ontology.mjs holds the cached copy to the same digest.
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readPin } from "./lib/ontology.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CACHE = join(ROOT, "ontologies", ".cache");
-const OUT = join(CACHE, "mif-docs.ontology.yaml");
-const LOCK = join(CACHE, "VENDOR.lock");
-// Resolution order: published canonical URI -> the ontologies repo on GitHub
-// (works in CI once that repo is pushed) -> the local sibling checkout (dev).
-// The `ontologies` repo vendors ontology definitions FLAT
-// (ontologies/ontologies/<name>.ontology.yaml) -- there is no per-ontology
-// subdirectory. Verified against the live repo and mif-spec.dev (issue #212).
-const SOURCES = [
-  "https://mif-spec.dev/ontologies/mif-docs.ontology.yaml",
-  "https://raw.githubusercontent.com/modeled-information-format/ontologies/main/ontologies/mif-docs.ontology.yaml",
-];
 const SIBLING = join(ROOT, "..", "ontologies", "ontologies", "mif-docs.ontology.yaml");
 
-async function fromUri(uri) {
-  const res = await fetch(uri, { redirect: "follow" });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return { text: await res.text(), source: uri };
+async function fetchPinned(commit) {
+  const source = `https://raw.githubusercontent.com/modeled-information-format/ontologies/${commit}/ontologies/mif-docs.ontology.yaml`;
+  const res = await fetch(source, { redirect: "follow" });
+  if (!res.ok) throw new Error(`HTTP ${res.status} for ${source}`);
+  return { text: await res.text(), source };
 }
-function fromSibling() {
-  if (!existsSync(SIBLING)) throw new Error(`sibling ontologies repo not found at ${SIBLING}`);
+
+function readSibling(reason) {
+  if (!existsSync(SIBLING)) throw new Error(`${reason}, and there is no sibling checkout at ${SIBLING}`);
+  console.warn(`  ${reason}; using the sibling checkout`);
   return { text: readFileSync(SIBLING, "utf8"), source: SIBLING };
 }
 
 async function main() {
-  let got;
-  for (const uri of SOURCES) {
-    try { got = await fromUri(uri); break; }
-    catch (e) { console.warn(`  ${uri} unavailable (${e.message})`); }
-  }
-  if (!got) {
-    console.warn("  remote ontology unavailable; using sibling ../ontologies (dev)");
-    got = fromSibling();
+  const pin = readPin(ROOT);
+  const { text, source } = await fetchPinned(pin.commit).catch((e) => readSibling(e.message));
+  const sha256 = createHash("sha256").update(text).digest("hex");
+  if (sha256 !== pin.sha256) {
+    throw new Error(`the bytes from ${source} do not match the pinned sha256 (${sha256} instead of ${pin.sha256}). Nothing was cached.`);
   }
   mkdirSync(CACHE, { recursive: true });
-  writeFileSync(OUT, got.text);
-  writeFileSync(LOCK, JSON.stringify({ source: got.source, hydratedAt: new Date().toISOString() }, null, 2) + "\n");
-  console.log(`hydrated mif-docs ontology from ${got.source.startsWith("http") ? "published URI" : "sibling repo (dev)"} -> ontologies/.cache/`);
+  writeFileSync(join(CACHE, "mif-docs.ontology.yaml"), text);
+  writeFileSync(join(CACHE, "VENDOR.lock"), JSON.stringify({ source, sha256, hydratedAt: new Date().toISOString() }, null, 2) + "\n");
+  console.log(`hydrated the mif-docs ontology from ${source}`);
 }
 
 main().catch((e) => { console.error(`hydrate-ontology failed: ${e.message}`); process.exit(1); });

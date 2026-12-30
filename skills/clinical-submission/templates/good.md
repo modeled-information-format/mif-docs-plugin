@@ -41,7 +41,7 @@ relationships:
 ontology:
   '@type': OntologyReference
   id: mif-docs
-  version: 1.0.0
+  version: 1.2.0
   uri: https://mif-spec.dev/ontologies/mif-docs
 entity:
   name: 'Clinical Study Report: CARDIA-3 — A Phase III Trial of Cortivex in Essential Hypertension'
