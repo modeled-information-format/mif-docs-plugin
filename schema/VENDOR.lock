@@ -1,7 +1,7 @@
 {
   "source": "https://mif-spec.dev/schema",
-  "channel": "1.5.0",
-  "resolvedVersion": "1.5.0",
+  "channel": "1.7.0",
+  "resolvedVersion": "1.7.0",
   "files": [
     "mif.schema.json",
     "citation.schema.json",
@@ -10,11 +10,11 @@
     "ontology/ontology.schema.json"
   ],
   "sha256": {
-    "mif.schema.json": "095e9ddab88ed538d45b57db50c733cd6aef8648c7e92a56fe3ba4627e7b23fc",
-    "citation.schema.json": "eb4cf77f64b249d0ef9a4c8c5c5286119c0204a9815598ac95ff715cc7d21968",
-    "context.jsonld": "53f7a6b78a9f34f4dea0a7a865dabffedb032c4109eba5c195410b005b25da4b",
+    "mif.schema.json": "f5ca3581d94bcb1e6901e6fbcb14632bb69656ae26f5329945a1ee020c6b29c2",
+    "citation.schema.json": "2430452ff0b635648caeb5a75c3be3ac17b74fa20c442aa237f0493a72f36ea7",
+    "context.jsonld": "a2b45488ebdc3221646ac41c6ad661b36da3ebff64a7c9f2127f3d2dade5c3aa",
     "definitions/entity-reference.schema.json": "59906a7fde4268153d4ad45a2f0bf311e66a246f3eb19053b03fdd07b854400f",
-    "ontology/ontology.schema.json": "75bda329b2e673806b8ccbfb48349b06b64b69521954b4f5de175c1525dad59c"
+    "ontology/ontology.schema.json": "16c4b3e0028040c33b9e04518b20c28bf4a6668070e01ab3d8f8c30b70171cb5"
   },
-  "hydratedAt": "2026-12-13T01:05:17.054Z"
+  "hydratedAt": "2026-12-30T18:14:44.230Z"
 }
