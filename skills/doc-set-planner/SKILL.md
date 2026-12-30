@@ -43,7 +43,7 @@ reconcile the cross-document MIF `relationships[]` graph.
 ## What stays standalone
 
 Singletons have no member set and are invoked directly: `adr`, `changelog`,
-`sre-runbook`, `playbook`, `rust-rfc`, `python-pep`, `google-design-doc`,
+`sre-runbook`, `playbook`, `business-process`, `rust-rfc`, `python-pep`, `google-design-doc`,
 `engineering`, `academic`, `systematic-review`, `computing-paper`,
 `humanities-mla`, `humanities-chicago`, `clinical-submission`, `nist-sp`,
 `regulatory-disclosure`, `compliance-audit`, `security-pentest`,

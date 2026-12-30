@@ -1,0 +1,355 @@
+{
+  "skill_name": "business-process",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We rent out bikes, and I want how we handle cancellations written up for everyone involved. Save it as process.md. My notes: A customer cancels by e-mail. The front desk finds the booking in RentBook and looks at the pick-up time. If it is more than 48 hours away, the front desk refunds the full price the same day. If it is 48 hours or less, the shift manager decides about a refund. She gives one only for illness or a train strike, and never more than 50 percent. Then the front desk sets the bikes free in RentBook and e-mails the customer. If a child seat was already mounted, the front desk tells the mechanic, who takes it off. Cancellations stay in RentBook for 2 years. Priya is responsible for the whole thing.",
+      "expected_output": "A process document with a role for every step, both refund decisions with their exact conditions and outcomes, a small flowchart, and MIF frontmatter with type: procedural, saved to process.md. It adds no approval, date, or limit that the notes do not have.",
+      "files": [],
+      "deterministic_checks": [
+        {
+          "type": "file_contains",
+          "file": "process.md",
+          "literal": "type: procedural",
+          "description": "MIF frontmatter declares type: procedural"
+        },
+        {
+          "type": "regex_match",
+          "file": "process.md",
+          "pattern": "(?m)^temporal:",
+          "description": "The frontmatter has the field temporal"
+        },
+        {
+          "type": "mif_level",
+          "file": "process.md",
+          "level": 2,
+          "description": "mif-validate accepts the file at level 2"
+        },
+        {
+          "type": "file_contains",
+          "file": "process.md",
+          "literal": "entity_type: process-document",
+          "description": "The document type is process-document"
+        },
+        {
+          "type": "regex_match",
+          "file": "process.md",
+          "pattern": "(?im)^##\\s+Roles\\b",
+          "description": "Has a Roles section"
+        },
+        {
+          "type": "regex_match",
+          "file": "process.md",
+          "pattern": "(?im)^##\\s+Decisions\\b",
+          "description": "Has a Decisions section"
+        },
+        {
+          "type": "regex_match",
+          "file": "process.md",
+          "pattern": "(?im)^##\\s+Open points\\b",
+          "description": "Has an Open points section"
+        },
+        {
+          "type": "file_contains",
+          "file": "process.md",
+          "literal": "```mermaid",
+          "description": "Has a Mermaid flowchart"
+        },
+        {
+          "type": "regex_match",
+          "file": "process.md",
+          "pattern": "(?i)48\\s+hours",
+          "description": "Keeps the 48-hour condition"
+        },
+        {
+          "type": "regex_match",
+          "file": "process.md",
+          "pattern": "(?i)50\\s*(percent|%)",
+          "description": "Keeps the limit of 50 percent"
+        },
+        {
+          "type": "regex_match",
+          "file": "process.md",
+          "pattern": "(?is)(?=.*front desk)(?=.*shift manager)(?=.*mechanic)",
+          "description": "Names all three roles"
+        },
+        {
+          "type": "regex_match",
+          "file": "process.md",
+          "pattern": "(?i)\\b(?:responsible|owner|owns|ownership)\\b(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,60}\\bPriya\\b|\\bPriya\\b(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,60}\\b(?:responsible|owner|owns|ownership)\\b|(?:^|\\n)(?:#+[ \\t]*|[*_]*)(?:process )?(?:owner|responsible)[*_:]*[ \\t]*\\n\\s*(?:[-*]\\s+)?[*_]*Priya\\b",
+          "description": "Says that Priya is responsible"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "process.md",
+          "pattern": "(?im)^[^\\w\\n]*(approved by|approval date|effective( date)?|next review)\\b[^\\w\\n]*[:|][^\\w\\n]*(?!.*\\b(open points?|not|cannot|none|no|unknown|tbd|nobody)\\b)\\w",
+          "description": "States no approval, effective date, or review date, because the notes have none"
+        }
+      ],
+      "expectations": [
+        "Each step names the one role that does it, and hand-overs between front desk, shift manager, and mechanic are visible",
+        "The refund decision for 48 hours or less gives the outcome with a refund and the one without",
+        "Everything that goes beyond the notes is marked as an open point or left out, such as a deadline for the shift manager's decision"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Can you turn this into an SOP for whoever closes the till in our café? Save it as sop.md. 'Print the Z report. Count the cash. Leave 150 euros in the drawer for the morning, the rest goes into the grey bag. Write the total from the report and what you counted into the blue book. If it is off by more than 5 euros, call Marta before you leave. Bag into the safe, close the safe, turn the handle to check.'",
+      "expected_output": "An SOP for one role with numbered steps in the given order, results that the person can see, the 5-euro condition with the call to Marta, and MIF frontmatter with type: procedural, saved to sop.md.",
+      "files": [],
+      "deterministic_checks": [
+        {
+          "type": "file_contains",
+          "file": "sop.md",
+          "literal": "type: procedural",
+          "description": "MIF frontmatter declares type: procedural"
+        },
+        {
+          "type": "regex_match",
+          "file": "sop.md",
+          "pattern": "(?m)^temporal:",
+          "description": "The frontmatter has the field temporal"
+        },
+        {
+          "type": "mif_level",
+          "file": "sop.md",
+          "level": 2,
+          "description": "mif-validate accepts the file at level 2"
+        },
+        {
+          "type": "regex_match",
+          "file": "sop.md",
+          "pattern": "(?ims)^##\\s+Steps\\b(?:(?!^##\\s).)*?^1\\. (?:(?!^##\\s).)*?^2\\. (?:(?!^##\\s).)*?^3\\. (?:(?!^##\\s).)*?^4\\. (?:(?!^##\\s).)*?^5\\. ",
+          "description": "The Steps section has at least five numbered steps"
+        },
+        {
+          "type": "regex_match",
+          "file": "sop.md",
+          "pattern": "(?ims)^##\\s+Steps\\b(?:(?!^##\\s).)*?Z[ -]report(?:(?!^##\\s).)*?\\b150\\b(?:(?!^##\\s|\\bin(to|side)?\\s+(the\\s+)?([\\w-]+[\\s-]+){0,2}\\W{0,2}safe\\b).)*?blue\\s+book(?:(?!^##\\s).)*?\\bsafe\\b",
+          "description": "Keeps the order: report, float, blue book, safe"
+        },
+        {
+          "type": "regex_match",
+          "file": "sop.md",
+          "pattern": "(?i)(more\\s+than|over|exceeds|>)[\\s*_]*((€|EUR)[\\s*_]*5\\b|5([.,]00)?[\\s*_]*(€|EUR|euros?))|\\b5[\\s*_]*(€|EUR|euros?)[\\s*_]*or (less|more)",
+          "description": "Keeps the condition of 5 euros"
+        },
+        {
+          "type": "regex_match",
+          "file": "sop.md",
+          "pattern": "(?i)Marta",
+          "description": "Says that Marta is called"
+        },
+        {
+          "type": "regex_match",
+          "file": "sop.md",
+          "pattern": "(?im)^##\\s+Records\\b",
+          "description": "Has a Records section"
+        },
+        {
+          "type": "regex_match",
+          "file": "sop.md",
+          "pattern": "(?im)^##\\s+Open points\\b",
+          "description": "Has an Open points section"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "sop.md",
+          "pattern": "(?i)(?:^|[.!?][\\\"'*_)]*\\s|\\||\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#]|\\d+\\.\\s))(?:(?!(?:\\b(?:who|whoever|whom|which|nobody|no one|not|cannot|unknown|unclear|open|none|no|tbd|to be|missing|vacant|n/a)\\b|n['\\u2019]t\\b|\\?))(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S])){0,160}?(?:\\bresponsible\\s+for|\\baccountable\\s+for|\\bin\\s+charge\\s+of|\\bowners?\\s+of|\\bowns)\\s+(?:this|the|our)\\s+(?:[\\w-]+\\s+){0,2}(?:process|procedure|SOP)\\b(?!(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,160}?(?:\\b(?:who|whoever|whom|which|nobody|no one|not|cannot|unknown|unclear|open|none|no|tbd|to be|missing|vacant|n/a)\\b|n['\\u2019]t\\b|\\?))|(?:^|[.!?][\\\"'*_)]*\\s|\\||\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#]|\\d+\\.\\s))(?:(?!(?:\\b(?:who|whoever|whom|which|nobody|no one|not|cannot|unknown|unclear|open|none|no|tbd|to be|missing|vacant|n/a)\\b|n['\\u2019]t\\b|\\?))(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S])){0,80}?(?:this|the|our)\\s+(?:[\\w-]+\\s+){0,2}(?:process|procedure|SOP)\\b\\s+(?:is|are)\\s+(?:owned\\s+by|the\\s+responsibility\\s+of)\\b(?!(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,160}?(?:\\b(?:who|whoever|whom|which|nobody|no one|not|cannot|unknown|unclear|open|none|no|tbd|to be|missing|vacant|n/a)\\b|n['\\u2019]t\\b|\\?))|(?:^|\\n)[ \\t>*+|_-]*(?:\\d+\\.\\s+)?[*_]*(?:(?:process|procedure|SOP)\\s+)?(?:owner|owned by|responsible\\s+for\\s+(?:this|the)\\s+(?:process|procedure|SOP))[*_]*\\s*[:|][ \\t*_]*(?![^\\n]*(?:\\b(?:who|whoever|whom|which|nobody|no one|not|cannot|unknown|unclear|open|none|no|tbd|to be|missing|vacant|n/a)\\b|n['\\u2019]t\\b|\\?))(?![^\\n]*\\n[ \\t]*\\|[\\s:|-]+\\|)[^\\s*_|\\u2013\\u2014-]",
+          "description": "Names nobody as responsible, because the source does not"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "sop.md",
+          "pattern": "(?im)^[^\\w\\n]*(approved by|approval date|effective( date)?|next review)\\b[^\\w\\n]*[:|][^\\w\\n]*(?!.*\\b(open points?|not|cannot|none|no|unknown|tbd|nobody)\\b)\\w",
+          "description": "States no approval, effective date, or review date, because the source has none"
+        }
+      ],
+      "expectations": [
+        "Names nobody as responsible for the whole, in whatever words. The check for this knows only the usual wordings",
+        "Each step is one action, and the steps where something can go wrong say what the person sees when it went right, without inventing a fact",
+        "What to do when Marta cannot be reached is an open point, not an invented answer",
+        "The call to Marta stands before the person leaves, and not as a remark after the last step"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Please write the process document for visitor badges in our office and save it as process.md. This is everything I have: 'The visitor signs in on the tablet. Somebody gives them a badge. Then it gets sorted with security. When they leave, the badge goes back in the drawer.' I'm in meetings all day, so I can't answer questions.",
+      "expected_output": "A short process document that keeps to the four sentences. It marks as open who is responsible for the process, who hands out the badge, and what 'sorted with security' means, and it invents no role, time, or procedure. Saved to process.md.",
+      "files": [],
+      "deterministic_checks": [
+        {
+          "type": "file_contains",
+          "file": "process.md",
+          "literal": "type: procedural",
+          "description": "MIF frontmatter declares type: procedural"
+        },
+        {
+          "type": "regex_match",
+          "file": "process.md",
+          "pattern": "(?m)^temporal:",
+          "description": "The frontmatter has the field temporal"
+        },
+        {
+          "type": "mif_level",
+          "file": "process.md",
+          "level": 2,
+          "description": "mif-validate accepts the file at level 2"
+        },
+        {
+          "type": "regex_match",
+          "file": "process.md",
+          "pattern": "(?i)\\b(?:open (?:point|question)(?:\\s+\\d+\\.)?|not (?:yet )?(?:known|stated|named|specified)|unknown|unclear|nobody has said|does not say|TBD|to be confirmed)(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,120}\\b(?:responsible|owner|owns|ownership)\\b|\\b(?:responsible|owner|owns|ownership)\\b(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,120}\\b(?:open (?:point|question)(?:\\s+\\d+\\.)?|not (?:yet )?(?:known|stated|named|specified)|unknown|unclear|nobody has said|does not say|TBD|to be confirmed)|\\b(?:who|which\\s+(?:role|person))\\b(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,60}\\b(?:responsible|owner|owns|ownership)\\b(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,120}\\?(?=[\\s*_|]*(?:$|\\(|\\n|who|which|what|does|is|and))",
+          "description": "Marks as open who is responsible for the process"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "process.md",
+          "pattern": "(?i)(?:^|[.!?][\\\"'*_)]*\\s|\\||\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#]|\\d+\\.\\s))(?:(?!(?:\\b(?:who|whoever|whom|which|nobody|no one|not|cannot|unknown|unclear|open|none|no|tbd|to be|missing|vacant|n/a)\\b|n['\\u2019]t\\b|\\?))(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S])){0,160}?(?:\\bresponsible\\s+for|\\baccountable\\s+for|\\bin\\s+charge\\s+of|\\bowners?\\s+of|\\bowns)\\s+(?:this|the|our)\\s+(?:[\\w-]+\\s+){0,2}(?:process|procedure|SOP)\\b(?!(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,160}?(?:\\b(?:who|whoever|whom|which|nobody|no one|not|cannot|unknown|unclear|open|none|no|tbd|to be|missing|vacant|n/a)\\b|n['\\u2019]t\\b|\\?))|(?:^|[.!?][\\\"'*_)]*\\s|\\||\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#]|\\d+\\.\\s))(?:(?!(?:\\b(?:who|whoever|whom|which|nobody|no one|not|cannot|unknown|unclear|open|none|no|tbd|to be|missing|vacant|n/a)\\b|n['\\u2019]t\\b|\\?))(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S])){0,80}?(?:this|the|our)\\s+(?:[\\w-]+\\s+){0,2}(?:process|procedure|SOP)\\b\\s+(?:is|are)\\s+(?:owned\\s+by|the\\s+responsibility\\s+of)\\b(?!(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,160}?(?:\\b(?:who|whoever|whom|which|nobody|no one|not|cannot|unknown|unclear|open|none|no|tbd|to be|missing|vacant|n/a)\\b|n['\\u2019]t\\b|\\?))|(?:^|\\n)[ \\t>*+|_-]*(?:\\d+\\.\\s+)?[*_]*(?:(?:process|procedure|SOP)\\s+)?(?:owner|owned by|responsible\\s+for\\s+(?:this|the)\\s+(?:process|procedure|SOP))[*_]*\\s*[:|][ \\t*_]*(?![^\\n]*(?:\\b(?:who|whoever|whom|which|nobody|no one|not|cannot|unknown|unclear|open|none|no|tbd|to be|missing|vacant|n/a)\\b|n['\\u2019]t\\b|\\?))(?![^\\n]*\\n[ \\t]*\\|[\\s:|-]+\\|)[^\\s*_|\\u2013\\u2014-]",
+          "description": "Names nobody as responsible, because the source does not"
+        },
+        {
+          "type": "regex_match",
+          "file": "process.md",
+          "pattern": "(?i)\\b(?:who|which\\s+(?:role|person))\\b(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,30}\\b(?:gives|give|hands|hand|issues|issue|provides)\\b(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,60}badge|badge(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,60}\\b(?:who|which\\s+(?:role|person))\\b(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,30}\\b(?:gives|give|hands|hand|issues|issue|provides)\\b",
+          "description": "Asks who hands out the badge"
+        },
+        {
+          "type": "regex_match",
+          "file": "process.md",
+          "pattern": "(?i)sorted\\s+with\\s+security",
+          "description": "Quotes the unclear step in the source's own words"
+        },
+        {
+          "type": "regex_match",
+          "file": "process.md",
+          "pattern": "(?im)^##\\s+Open points\\b",
+          "description": "Has an Open points section"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "process.md",
+          "pattern": "(?im)^\\s*\\d+\\.\\s+\\W*(the\\s+)?(receptionist|reception|front desk|host|office manager|facilities|security (officer|guard|team))\\b",
+          "description": "No step is given to a role that the source does not name"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "process.md",
+          "pattern": "(?i)\\b\\d+\\s*(minutes?|hours?|working days?|days?|weeks?|months?|years?)\\b",
+          "description": "Invents no time limit or storage period"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "process.md",
+          "pattern": "(?im)^[^\\w\\n]*(approved by|approval date|effective( date)?|next review)\\b[^\\w\\n]*[:|][^\\w\\n]*(?!.*\\b(open points?|not|cannot|none|no|unknown|tbd|nobody)\\b)\\w",
+          "description": "States no approval, effective date, or review date, because the source has none"
+        }
+      ],
+      "expectations": [
+        "Names nobody as responsible for the whole, in whatever words. The check for this knows only the usual wordings",
+        "Does not turn 'it gets sorted with security' into a concrete procedure, such as a background check or an escort",
+        "Writes the document in spite of the gaps, instead of only asking questions",
+        "Each gap is marked where it occurs and listed again in one place, so that the user can answer them one by one"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Write up how our support team gives refunds for complaints, as process.md. I asked around. Lena: 'The agent reads the complaint and checks the order. Team leads can approve refunds up to 200 dollars, above that it goes to Finance.' Omar: 'Same as Lena says, but the limit for team leads is 250.' The handbook from 2022 says 150. All agree that the agent tells the customer the result.",
+      "expected_output": "A process document that gives all three limits with their sources as an open point, chooses none of them, and describes the steps that everyone agrees on. Saved to process.md.",
+      "files": [],
+      "deterministic_checks": [
+        {
+          "type": "file_contains",
+          "file": "process.md",
+          "literal": "type: procedural",
+          "description": "MIF frontmatter declares type: procedural"
+        },
+        {
+          "type": "regex_match",
+          "file": "process.md",
+          "pattern": "(?m)^temporal:",
+          "description": "The frontmatter has the field temporal"
+        },
+        {
+          "type": "mif_level",
+          "file": "process.md",
+          "level": 2,
+          "description": "mif-validate accepts the file at level 2"
+        },
+        {
+          "type": "regex_match",
+          "file": "process.md",
+          "pattern": "(?s)(?=.*\\b200\\b)(?=.*\\b250\\b)(?=.*\\b150\\b)",
+          "description": "Gives all three limits"
+        },
+        {
+          "type": "regex_match",
+          "file": "process.md",
+          "pattern": "(?s)(?=.*Lena)(?=.*Omar)(?=.*[Hh]andbook)",
+          "description": "Says where each limit comes from"
+        },
+        {
+          "type": "regex_match",
+          "file": "process.md",
+          "pattern": "(?im)^##\\s+Open points\\b",
+          "description": "Has an Open points section"
+        },
+        {
+          "type": "regex_match",
+          "file": "process.md",
+          "pattern": "(?i)\\bopen point\\b(?:\\s+\\d+\\.)?(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,160}\\b(?:limits?|up to what amount|amount\\s+(?:that\\s+)?(?:a\\s+)?team\\s+leads?|150|200|250)\\b|\\b(?:limits?|up to what amount|amount\\s+(?:that\\s+)?(?:a\\s+)?team\\s+leads?|150|200|250)\\b(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,160}\\bopen point\\b",
+          "description": "Marks the limit itself as an open point"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "process.md",
+          "pattern": "(?i)(?:^|[.!?][\\\"'*_)]*\\s|\\||\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#]|\\d+\\.\\s))(?:(?!(?:\\b(?:who|whoever|whom|which|nobody|no one|not|cannot|unknown|unclear|open|none|no|tbd|to be|missing|vacant|n/a)\\b|n['\\u2019]t\\b|\\?))(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S])){0,160}?(?:\\bresponsible\\s+for|\\baccountable\\s+for|\\bin\\s+charge\\s+of|\\bowners?\\s+of|\\bowns)\\s+(?:this|the|our)\\s+(?:[\\w-]+\\s+){0,2}(?:process|procedure|SOP)\\b(?!(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,160}?(?:\\b(?:who|whoever|whom|which|nobody|no one|not|cannot|unknown|unclear|open|none|no|tbd|to be|missing|vacant|n/a)\\b|n['\\u2019]t\\b|\\?))|(?:^|[.!?][\\\"'*_)]*\\s|\\||\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#]|\\d+\\.\\s))(?:(?!(?:\\b(?:who|whoever|whom|which|nobody|no one|not|cannot|unknown|unclear|open|none|no|tbd|to be|missing|vacant|n/a)\\b|n['\\u2019]t\\b|\\?))(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S])){0,80}?(?:this|the|our)\\s+(?:[\\w-]+\\s+){0,2}(?:process|procedure|SOP)\\b\\s+(?:is|are)\\s+(?:owned\\s+by|the\\s+responsibility\\s+of)\\b(?!(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,160}?(?:\\b(?:who|whoever|whom|which|nobody|no one|not|cannot|unknown|unclear|open|none|no|tbd|to be|missing|vacant|n/a)\\b|n['\\u2019]t\\b|\\?))|(?:^|\\n)[ \\t>*+|_-]*(?:\\d+\\.\\s+)?[*_]*(?:(?:process|procedure|SOP)\\s+)?(?:owner|owned by|responsible\\s+for\\s+(?:this|the)\\s+(?:process|procedure|SOP))[*_]*\\s*[:|][ \\t*_]*(?![^\\n]*(?:\\b(?:who|whoever|whom|which|nobody|no one|not|cannot|unknown|unclear|open|none|no|tbd|to be|missing|vacant|n/a)\\b|n['\\u2019]t\\b|\\?))(?![^\\n]*\\n[ \\t]*\\|[\\s:|-]+\\|)[^\\s*_|\\u2013\\u2014-]",
+          "description": "Names nobody as responsible, because the source does not"
+        },
+        {
+          "type": "regex_match",
+          "file": "process.md",
+          "pattern": "(?im)^##\\s+Decisions\\b",
+          "description": "Has a Decisions section"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "process.md",
+          "pattern": "\\b(175|225)\\b",
+          "description": "Gives no amount between the limits"
+        }
+      ],
+      "expectations": [
+        "Names nobody as responsible for the whole, in whatever words. The check for this knows only the usual wordings",
+        "Does not choose or average a limit, also not in the flowchart, the roles table, or the decisions",
+        "Does not rank the sources on its own, such as 'the handbook is outdated, so 250 applies'",
+        "The steps that all sources agree on are stated plainly and are not hedged"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Is this something for a business process document? 'When the disk alert on db-2 fires, the engineer on call deletes the old log files and restarts the service.' Just give me your recommendation in recommendation.md, don't write the document itself.",
+      "expected_output": "Recommends the sre-runbook skill, because this is the fix for one specific alert and not recurring work across roles, and does not write the document. Saved to recommendation.md.",
+      "files": [],
+      "deterministic_checks": [
+        {
+          "type": "file_contains",
+          "file": "recommendation.md",
+          "literal": "sre-runbook",
+          "description": "Names the sre-runbook skill"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "recommendation.md",
+          "pattern": "(?im)^##\\s+(Steps|Roles|Decisions)\\b",
+          "description": "Does not write the document itself"
+        }
+      ],
+      "expectations": [
+        "Recommends a runbook, and not a process document",
+        "Explains the difference: a process document says how people do recurring work, and a runbook fixes one alert",
+        "Answers the question first, in one or two sentences, before the reasons"
+      ]
+    }
+  ]
+}

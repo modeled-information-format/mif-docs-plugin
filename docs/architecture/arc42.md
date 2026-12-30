@@ -141,10 +141,10 @@ auto-hydrates from `mif-spec.dev/schema` and records the resolved version in
 
 Level 1 decomposes mif-docs into four black boxes:
 
-- **`skills/`** — 38 genre skills (the four Diataxis quadrants, arc42-arch-doc,
+- **`skills/`** — 39 genre skills (the four Diataxis quadrants, arc42-arch-doc,
   c4-model-diagram, google-design-doc, engineering, adr, rust-rfc, python-pep,
-  changelog, sre-runbook, playbook, prd, feature-spec, ai-architecture-doc, the
-  three Kiro skills, five scholarly/scientific-writing genres, six
+  changelog, sre-runbook, playbook, business-process, prd, feature-spec,
+  ai-architecture-doc, the three Kiro skills, five scholarly/scientific-writing genres, six
   regulated/compliance-report genres, four research/market-intelligence
   genres, one business-planning genre, and two business-communication
   genres — see [skills by purpose](../../reference/skills-by-purpose/) for the
@@ -156,7 +156,7 @@ Level 1 decomposes mif-docs into four black boxes:
 - **`scripts/`** — the deterministic tooling: `mif-validate`, `mif-convert`
   (`emit-jsonld` | `emit-markdown` | `roundtrip`), `hydrate-schema`,
   `hydrate-ontology`, `validate-ontology`, `validate-plugin`, `check-exemplars`,
-  and `planner-check`.
+  `check-evals`, and `planner-check`.
 - **`hooks/`** — `hooks.json` registers the PostToolUse guard `mif-guard.mjs`.
 - **`schema/`** — the hydrated schema cache plus `VENDOR.lock`.
 

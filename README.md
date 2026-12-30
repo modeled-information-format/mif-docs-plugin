@@ -30,7 +30,7 @@ The skills are delivered two ways.
 
 | Delivery path | Works in | What you get |
 | --- | --- | --- |
-| [The plugin](#as-a-plugin) | Claude Code, GitHub Copilot CLI and Codex | All 47 skills and the node scripts. The fail-closed guard and provenance capture are hooks, documented for Claude Code |
+| [The plugin](#as-a-plugin) | Claude Code, GitHub Copilot CLI and Codex | All 48 skills and the node scripts. The fail-closed guard and provenance capture are hooks, documented for Claude Code |
 | [The `mif-mcp` server](#through-the-mif-mcp-server) | Any Model Context Protocol (MCP) client that supports the MCP skills extension | 43 skills and the server's fourteen tools |
 
 The plugin path is being replaced by the `mif-mcp` path. The org marketplace
@@ -164,7 +164,7 @@ gh attestation verify mif-docs-plugin-v0.1.0.tar.gz \
 
 | Layer | Skills |
 | --- | --- |
-| **Genre skills** | `diataxis-tutorial`, `diataxis-how-to`, `diataxis-reference`, `diataxis-explanation`, `arc42-arch-doc`, `c4-model-diagram`, `google-design-doc`, `engineering`, `adr`, `rust-rfc`, `python-pep`, `changelog`, `sre-runbook`, `playbook`, `prd`, `feature-spec`, `ai-architecture-doc`, `kiro-requirements`, `kiro-design`, `kiro-tasks`, `academic`, `systematic-review`, `computing-paper`, `humanities-mla`, `humanities-chicago`, `clinical-submission`, `nist-sp`, `regulatory-disclosure`, `compliance-audit`, `security-pentest`, `legal-memo`, `market-research-report`, `business-plan`, `sustainability-report`, `trend-analysis`, `competitive-quadrant`, `briefing`, `exec-summary` |
+| **Genre skills** | `diataxis-tutorial`, `diataxis-how-to`, `diataxis-reference`, `diataxis-explanation`, `arc42-arch-doc`, `c4-model-diagram`, `google-design-doc`, `engineering`, `adr`, `rust-rfc`, `python-pep`, `changelog`, `sre-runbook`, `playbook`, `business-process`, `prd`, `feature-spec`, `ai-architecture-doc`, `kiro-requirements`, `kiro-design`, `kiro-tasks`, `academic`, `systematic-review`, `computing-paper`, `humanities-mla`, `humanities-chicago`, `clinical-submission`, `nist-sp`, `regulatory-disclosure`, `compliance-audit`, `security-pentest`, `legal-memo`, `market-research-report`, `business-plan`, `sustainability-report`, `trend-analysis`, `competitive-quadrant`, `briefing`, `exec-summary` |
 | **Shared substrate** | `mif-frontmatter` (L1–L3 authoring), `ears-acceptance-criteria`, `mif-validate` (deterministic canonical-schema gate), `mif-corpus` (semantic index over MIF docs via the mif-rs tools), `mif-provenance` (witnessed, hook-observed provenance stamping and verification), `svg-charts` (standalone SVG chart files for cases beyond Mermaid's range), `mif-to-pdf` (converts a MIF JSON-LD document to PDF, embedding every frontmatter field as PDF metadata), `audit-docs` (audits a set of MIF documents: script checks first, then bounded cross-document and per-file review) |
 | **Orchestration** | `doc-set-planner` (engine) + the `diataxis` / `ai-spec` / `kiro` / `architecture` recipes |
 
@@ -225,10 +225,11 @@ non-MIF one) by `npm run test:hook`, which CI runs on every push.
 `mif-mcp` serves two things over stdio: the mif-docs skills, and fourteen
 tools.
 
-- **Skills.** 43 of the suite's 47 skills, embedded from one mif-docs release
-  and served over the MCP skills extension. Four are not served, because they
+- **Skills.** 43 skills, embedded from one mif-docs release and served over the
+  MCP skills extension. Four of the suite's 48 skills are not served, because they
   run this repository's node scripts: `audit-docs`, `mif-provenance`,
-  `mif-to-pdf` and `svg-charts`. Install the plugin to use those.
+  `mif-to-pdf` and `svg-charts`. Install the plugin to use those. A skill that is newer
+  than the embedded release, such as `business-process`, follows with a later `mif-mcp`.
 - **Tools.** Validation, conversion between Markdown and JSON-LD, ontology
   resolution, a local semantic index with search, and whole-directory jobs:
   `validate_mif_document`, `resolve_ontology_reference`,
