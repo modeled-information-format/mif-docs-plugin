@@ -99,6 +99,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **`hydrate-schema`**: the MIF pin moves from 1.7.0 to **1.8.0**, and
+  `schema/VENDOR.lock` records the 1.8.0 digests. Only the ontology schema
+  changed: a relationship can have `phrases`. No document becomes valid or
+  invalid.
 - **`hydrate-schema`**: the MIF pin moves from 1.5.0 to **1.7.0**, and
   `schema/VENDOR.lock` records the 1.7.0 digests. The record schema only adds
   optional fields under `provenance`: `wasRevisionOf`, `invalidatedAtTime` and
