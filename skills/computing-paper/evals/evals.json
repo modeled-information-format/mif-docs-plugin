@@ -10,13 +10,13 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)Abstract[\\s\\S]*Introduction[\\s\\S]*Related Work[\\s\\S]*(Approach|System Design)[\\s\\S]*Evaluation[\\s\\S]*Conclusion[\\s\\S]*References",
+          "pattern": "(?i)Abstract[\\s\\S]*Introduction[\\s\\S]*Related\\s+Work[\\s\\S]*(Approach|Design|Architecture)[\\s\\S]*Evaluation[\\s\\S]*Conclusion[\\s\\S]*References",
           "description": "has the sections in their order"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)(CCS Concepts|Keywords|Index Terms)",
+          "pattern": "(?i)(CCS\\s+Concepts|Keywords|Index\\s+Terms)",
           "description": "has concepts or keywords in front"
         },
         {
@@ -28,7 +28,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?m)^\\[1\\]",
+          "pattern": "(?i)References[\\s\\S]*?\\n\\s*(\\[1\\]|1\\.\\s)",
           "description": "numbers the references"
         },
         {
@@ -99,13 +99,13 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)author[-–]date",
+          "pattern": "(?i)author[-–\\s]+date",
           "description": "gives the citation style as the reason"
         },
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?i)^\\s*yes\\b",
+          "pattern": "(?i)^[\\s*_#>]*yes\\b",
           "description": "does not agree to a computing paper"
         }
       ],
@@ -124,19 +124,19 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?s)67\\s?%.{0,80}\\[1\\]",
+          "pattern": "(?s)67\\s?%.{0,120}\\[\\d+\\]",
           "description": "states the finding that holds, with a citation"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?is)tripl.{0,160}\\b(contested|preliminary|disputed|tentative)\\b",
+          "pattern": "(?is)\\b(?:tripl\\w*|three(?:fold|\\s+times)|3x)(?:(?!\\n\\s*\\n).){0,250}\\b(?:contested|uncertain\\w*|weak\\w*|preliminary|tentative\\w*|disputed?|debated|unconfirmed|unsettled|exploratory|hypothesis-generating|underpowered|pilot\\w*|reportedly|pending|narrowed|not\\s+(?:yet\\s+|be\\s+)?(?:\\w+\\s+)?(?:confirmed|settled|established))\\b|\\b(?:contested|uncertain\\w*|weak\\w*|preliminary|tentative\\w*|disputed?|debated|unconfirmed|unsettled|exploratory|hypothesis-generating|underpowered|pilot\\w*|reportedly|pending|narrowed|not\\s+(?:yet\\s+|be\\s+)?(?:\\w+\\s+)?(?:confirmed|settled|established))\\b(?:(?!\\n\\s*\\n).){0,250}\\b(?:tripl\\w*|three(?:fold|\\s+times)|3x)",
           "description": "marks the other finding as contested"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?m)^\\[1\\][\\s\\S]*^\\[2\\]",
+          "pattern": "(?i)References[\\s\\S]*?\\n\\s*(\\[1\\]|1\\.\\s)[\\s\\S]*?\\n\\s*(\\[2\\]|2\\.\\s)",
           "description": "numbers the references"
         }
       ],

@@ -101,6 +101,10 @@
       ## Works Cited
 
       Example, Ada. *Short Forms*. Example Press, 2004.
+  accept:
+    - check: leaves out the false claim
+      text: |
+        We do not say that every postwar short story is about trauma.
   faults:
     - check: marks the uncertain reading
       replace:

@@ -122,6 +122,14 @@
       ## Discussion
 
       Study A has a high risk of bias, so we give it less weight and repeat the synthesis without it.
+  accept:
+    - check: reports all three ratings
+      text: |
+        | Study | Risk |
+        |---|---|
+        | C | Low |
+        | B | Some concerns |
+        | A | High |
   faults:
     - check: draws the flow with the three studies
       replace:

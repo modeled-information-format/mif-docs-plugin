@@ -10,25 +10,25 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)Executive Summary[\\s\\S]*Company Description[\\s\\S]*Market Analysis[\\s\\S]*Operations Plan[\\s\\S]*Financial Plan[\\s\\S]*Funding Request[\\s\\S]*Appendix",
+          "pattern": "(?i)Executive\\s+Summary[\\s\\S]*Company\\s+Description[\\s\\S]*Market\\s+Analysis[\\s\\S]*Operations\\s+Plan[\\s\\S]*Financial\\s+Plan[\\s\\S]*Funding\\s+Request[\\s\\S]*Appendix",
           "description": "has the sections in their order"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)Funding Request[\\s\\S]*\\$150,000",
+          "pattern": "(?i)Funding\\s+Request[\\s\\S]*\\$150(,000|\\s?K)",
           "description": "states the amount of the loan in the request"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "\\$310,000[\\s\\S]{0,80}58%",
+          "pattern": "(?is)(?=.*\\$310(,000|\\s?K))(?=.*\\b58\\s?%)",
           "description": "uses the trading history as given"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\bassumptions?\\b[^\\n]*\\d+%",
+          "pattern": "(?i)Financial\\s+Plan[\\s\\S]*(\\bassum\\w+[\\s\\S]{0,400}?\\d\\s?%|\\d\\s?%[^.]{0,100}\\bassum)",
           "description": "gives the assumptions behind the projection"
         },
         {
@@ -60,7 +60,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?is)\\bpric\\w+.*\\bvolume.*\\bgrowth.*\\bcost",
+          "pattern": "(?is)(?=.*\\bpric\\w+)(?=.*\\b(volumes?|units?)\\b)(?=.*\\bgrowth)(?=.*\\bcosts?\\b)",
           "description": "names the four things to add"
         },
         {
@@ -85,7 +85,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)trend-analysis",
+          "pattern": "(?i)trend[- ]analysis",
           "description": "recommends trend-analysis"
         },
         {
@@ -97,7 +97,7 @@
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?i)^\\s*yes\\b",
+          "pattern": "(?i)^[\\s*_#>]*yes\\b",
           "description": "does not agree to a business plan"
         }
       ],
@@ -116,19 +116,19 @@
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?im)^#+\\s*(\\d+\\.\\s*)?Funding Request",
+          "pattern": "(?im)^#+\\s*(\\d+\\.\\s*)?Funding\\s+Request",
           "description": "has no Funding Request section"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\bno\\s+(external|outside)\\s+(financing|funding)",
+          "pattern": "(?i)\\bno\\s+(external|outside)\\s+(financing|funding|capital)|(internally|self)[- ]funded|funded\\s+internally",
           "description": "says that no outside money is sought"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)Financial Plan[\\s\\S]*\\bassumptions?\\b",
+          "pattern": "(?i)Financial\\s+Plan[\\s\\S]*\\bassumptions?\\b",
           "description": "still discloses its assumptions"
         }
       ],
@@ -147,13 +147,13 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)(write|use|recommend|choose)[^.]{0,30}business-plan",
+          "pattern": "(?i)\\b(write|use|recommend|choose|go\\s+with)\\b[^.]{0,40}business[- ]plan|business[- ]plan\\W[^.]{0,40}\\bis\\s+the\\s+(right|primary|better)",
           "description": "recommends the business plan"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)market-research-report",
+          "pattern": "(?i)market[- ]research[- ]report",
           "description": "places the market study"
         },
         {

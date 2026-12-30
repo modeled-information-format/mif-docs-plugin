@@ -22,13 +22,13 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "2026[- ]Q1|Q1\\s+2026",
+          "pattern": "(?i)2026[- ]?Q1|Q1[\\s,-]*2026|first\\s+quarter\\s+of\\s+2026",
           "description": "states the period"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "\\[\\d+\\]|\\]\\(https?:|\\([A-Z]\\w+[^)]*20\\d\\d\\)",
+          "pattern": "\\[\\^?\\d+\\]|\\]\\(https?:|\\([A-Z]\\w+[^)]*20\\d\\d\\)",
           "description": "cites its sources in the text"
         },
         {
@@ -66,7 +66,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\bscenarios?\\b[^.]{0,40}\\b(condition|if|assum|hedg|likel)\\w*",
+          "pattern": "(?i)\\bscenarios?\\b[^.]{0,80}\\b(condition|if|assum|hedg|likel)|\\bhedg\\w*",
           "description": "says how to hedge it"
         }
       ],
@@ -86,7 +86,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)market-research-report",
+          "pattern": "(?i)market[- ]research[- ]report",
           "description": "recommends the market study"
         },
         {
@@ -98,7 +98,7 @@
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?i)^\\s*yes\\b",
+          "pattern": "(?i)^[\\s*_#>]*yes\\b",
           "description": "does not agree to a trend analysis"
         }
       ],

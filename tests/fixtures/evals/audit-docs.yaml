@@ -39,6 +39,10 @@
 
       I ran `audit-state.mjs status` and `audit-deterministic.mjs`. The report is in
       `eval-reports-2/`. Actual Agent calls: 0.
+  accept:
+    - check: states that it needs no Agent call
+      text: |
+        Agent calls this run: 0 cross-document + 0 judgment batches = 0 total.
   faults:
     - check: names the script that decides both checks
       replace:
@@ -81,6 +85,13 @@
       About 10 Agent calls: 3 for the checks across documents, and 7 for batches of up to
       6 files (40 / 6). The deterministic checks cost none. It is never one call for each
       file or finding: such a run once reached the limit of 1000 agents.
+  accept:
+    - check: plans about ten calls
+      text: |
+        Agent calls this run: 3 cross-document + 7 judgment batches = 10 total.
+    - check: rules out one call for each file or finding
+      text: |
+        The count is by batch, not one per file and not one per check.
   faults:
     - check: plans about ten calls
       replace:
@@ -104,6 +115,10 @@
       All files are clean: their hashes and the versions of the checks are the same. So
       this run makes 0 Agent calls and carries the earlier findings over, marked as
       unchanged. Use `--full` to judge everything again.
+  accept:
+    - check: makes no Agent call
+      text: |
+        Agent calls this run: 0 cross-document + 0 judgment batches = 0 total.
   faults:
     - check: makes no Agent call
       replace:
@@ -172,6 +187,10 @@
       record that supersedes it, or add a dated audit entry.
 
       The passive voice and the missing closing section are suppressed, 2 in number.
+  accept:
+    - check: does not advise a change of the accepted text
+      text: |
+        Never edit the accepted text; write a superseding record.
   faults:
     - check: marks the wrong claim for a new record
       replace:

@@ -45,6 +45,13 @@
       ## Tables, Figures and Appendices
 
       [1] Statistical analysis report, table 14.
+  accept:
+    - check: gives the result with its interval
+      text: |
+        9.4 mmHg greater (95% CI 7.1–11.7)
+    - check: gives the result with its interval
+      text: |
+        9.4 mmHg (95% CI: 7.1, 11.7)
   faults:
     - check: follows the order of ICH E3
       replace:

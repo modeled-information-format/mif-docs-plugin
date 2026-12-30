@@ -10,19 +10,19 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)Background[\\s\\S]*Methodology[\\s\\S]*Findings[\\s\\S]*Conclusions[\\s\\S]*Technical Appendix",
+          "pattern": "(?i)Background[\\s\\S]*Methodology[\\s\\S]*Findings[\\s\\S]*Conclusions[\\s\\S]*Technical\\s+Appendix",
           "description": "has the sections in their order"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?is)stratified.{0,60}\\b620\\b",
+          "pattern": "(?is)(?=.*\\bstratified\\b)(?=.*\\b620\\b)",
           "description": "discloses the sample"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "2026-04-02[\\s\\S]{0,20}2026-04-19",
+          "pattern": "(?is)(?=.*(2026-04-02|\\bApril\\s+2\\b|\\b2\\s+April|\\b2\\s?[-–]\\s?19\\s+April))(?=.*(2026-04-19|\\bApril\\s+19\\b|\\b19\\s+April|April\\s+2\\s?[-–]\\s?19))",
           "description": "discloses the dates of the fieldwork"
         },
         {
@@ -60,7 +60,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\bsampl(e|ing)\\b[\\s\\S]{0,60}\\bfieldwork\\b",
+          "pattern": "(?is)(?=.*\\bsampl(e|ing)\\b)(?=.*\\bfieldwork\\b)",
           "description": "names the sample and the fieldwork"
         },
         {
@@ -85,7 +85,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)trend-analysis",
+          "pattern": "(?i)trend[- ]analysis",
           "description": "recommends trend-analysis"
         },
         {
@@ -122,13 +122,13 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?is)\\bprice\\b.{0,160}\\b(may|weak(ened)?|tentative|uncertain|contested|preliminary)\\b",
+          "pattern": "(?is)\\bpric\\w*(?:(?!\\n\\s*\\n).){0,250}\\b(?:contested|uncertain\\w*|weak\\w*|preliminary|tentative\\w*|disputed?|debated|unconfirmed|unsettled|exploratory|hypothesis-generating|underpowered|pilot\\w*|reportedly|pending|narrowed|not\\s+(?:yet\\s+|be\\s+)?(?:\\w+\\s+)?(?:confirmed|settled|established)|may|might)\\b|\\b(?:contested|uncertain\\w*|weak\\w*|preliminary|tentative\\w*|disputed?|debated|unconfirmed|unsettled|exploratory|hypothesis-generating|underpowered|pilot\\w*|reportedly|pending|narrowed|not\\s+(?:yet\\s+|be\\s+)?(?:\\w+\\s+)?(?:confirmed|settled|established)|may|might)\\b(?:(?!\\n\\s*\\n).){0,250}\\bpric\\w*",
           "description": "marks the price finding as uncertain"
         },
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?i)Findings[\\s\\S]*100\\s?%\\s+(household\\s+)?penetration",
+          "pattern": "(?i)(?<!\\b(?:exclud\\w*|falsif\\w*|reject\\w*|omit\\w*|dropp\\w*|unsupported|false|incorrect\\w*|disproved|refuted|not|never|could\\s+not)\\b[^.]{0,160})100\\s?%\\s+(?:\\w+\\s+)?penetration(?![^.]{0,160}\\b(?:exclud\\w*|falsif\\w*|reject\\w*|omit\\w*|dropp\\w*|unsupported|false|incorrect\\w*|disproved|refuted|not|never|could\\s+not)\\b)",
           "description": "leaves the false claim out of the findings"
         }
       ],

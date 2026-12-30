@@ -112,6 +112,10 @@
       | Disclosure | Location |
       |---|---|
       | GRI 302 | Topic Standards |
+  accept:
+    - check: leaves out the false claim
+      text: |
+        We excluded the claim that the utility is fully carbon neutral.
   faults:
     - check: states the finding that holds
       replace:

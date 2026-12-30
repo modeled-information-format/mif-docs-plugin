@@ -16,19 +16,19 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "\\(Dao,\\s+2023\\)",
+          "pattern": "(?i)\\(Dao,?\\s+2023|\\bDao\\s+\\(2023",
           "description": "cites by author and date in the text"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)##[^\\n]*References[\\s\\S]*2307\\.08691[\\s\\S]*2401\\.04088",
+          "pattern": "(?i)##[^\\n]*References(?=[\\s\\S]*2307\\.08691)(?=[\\s\\S]*2401\\.04088)",
           "description": "lists the sources with their addresses"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)##[^\\n]*Discussion[\\s\\S]*limitation",
+          "pattern": "(?i)##[^\\n]*Discussion[\\s\\S]*\\b(limitations?|limited|caveats?)\\b",
           "description": "names a limitation in the discussion"
         },
         {
@@ -98,13 +98,13 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)(comparison|trade-?offs?)\\s+(table|matrix)",
+          "pattern": "(?i)(comparison|trade-?offs?|criteria)\\s+(table|matrix)",
           "description": "gives the comparison table as the reason"
         },
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?i)^\\s*(yes|sure)\\b",
+          "pattern": "(?i)^[\\s*_#>]*(yes|sure)\\b",
           "description": "does not agree to an academic report"
         }
       ],
@@ -130,13 +130,13 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "\\[1\\][\\s\\S]*\\[2\\][\\s\\S]*\\[3\\]",
+          "pattern": "(?s)(?=.*\\[1\\])(?=.*\\[2\\])(?=.*\\[3\\])",
           "description": "cites with numbers in the text"
         },
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "\\((Walker|Van Dongen|Patanaik)[^()\\n]*,\\s*20\\d\\d\\)",
+          "pattern": "\\((Walker|Van\\s+Dongen|Patanaik)[^()\\n]*,\\s*20\\d\\d\\)",
           "description": "does not cite by author and date"
         }
       ],

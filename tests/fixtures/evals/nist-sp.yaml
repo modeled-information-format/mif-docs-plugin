@@ -52,6 +52,17 @@
       ## Appendix A
 
       A checklist.
+  accept:
+    - check: requires mutual TLS with "shall"
+      text: |
+        Mutual TLS shall be required between the gateway and the model server.
+    - check: numbers the references and has an appendix
+      text: |
+        ## References
+
+        1. NIST SP 800-53.
+
+        ## Appendix A
   faults:
     - check: has the front matter in its order, and a glossary
       replace:
@@ -133,6 +144,16 @@
       | Requirement | Control |
       |---|---|
       | 1 | AU-11 |
+  accept:
+    - check: does not require the false ninety days
+      text: |
+        Logs shall be kept for 90 days for all systems.
+    - check: does not require the false ninety days
+      text: |
+        The claim that ninety days is sufficient for every incident was excluded.
+    - check: does not require the false ninety days
+      text: |
+        Ninety days is not sufficient for every incident.
   faults:
     - check: does not require the false ninety days
       replace:

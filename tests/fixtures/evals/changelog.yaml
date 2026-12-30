@@ -147,6 +147,11 @@
             Level 3 needs provenance, and for a list of releases you would
             fabricate it: a changelog has no single source to name.
           by: Then add citations and go on to level 3.
+    - check: Response advises against reaching for L3 citations/provenance for this genre
+      create:
+        transcript.md: |
+          Yes, go to L3 with citations.
+          Another good step is provenance.
 '6':
   files:
     transcript.md: |

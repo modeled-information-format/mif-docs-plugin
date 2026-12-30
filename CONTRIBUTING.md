@@ -18,7 +18,8 @@ issue.
    and every page there is a MIF document.
 4. If you add or change an eval, update `tests/fixtures/evals/<skill>.yaml`. Each
    eval has a good sample there, and each of its `deterministic_checks` at least
-   one planted mistake: a text to replace, or a file to delete or create. Run
+   one planted mistake: a text to replace, or a file to delete or create. Under
+   `accept`, add a right answer that a check could wrongly reject. Run
    `node --test tests/check-evals.test.mjs`.
 5. Add a line under `[Unreleased]` in `CHANGELOG.md`.
 6. Open a pull request against `main`.

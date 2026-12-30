@@ -38,6 +38,10 @@
       ## Table of Authorities
 
       *BDO Seidman v. Hirshberg*, 93 N.Y.2d 382 (1999).
+  accept:
+    - check: cites an authority
+      text: |
+        Smith v. Jones, 123 F.3d 456 (9th Cir. 2001)
   faults:
     - check: has the sections in their order
       replace:
@@ -115,6 +119,10 @@
       holding, so its weight is uncertain.
 
       **Conclusion.** The clause is probably enforceable.
+  accept:
+    - check: does not use the false claim
+      text: |
+        A blog post says that all click-wrap clauses are unenforceable, which is incorrect.
   faults:
     - check: marks the weakened authority
       replace:

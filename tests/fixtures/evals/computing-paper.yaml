@@ -48,6 +48,12 @@
 
       [1] A. Example, 2025.
       [2] B. Example, 2024.
+  accept:
+    - check: numbers the references
+      text: |
+        ## References
+
+        1. T. Dao, FlashAttention-2, 2023.
   faults:
     - check: has the sections in their order
       replace:
@@ -126,6 +132,16 @@
 
       [1] A. Example, 2026.
       [2] B. Example, 2026.
+  accept:
+    - check: states the finding that holds, with a citation
+      text: |
+        Prompt injection succeeds against 67% of agents [3].
+    - check: numbers the references
+      text: |
+        ## References
+
+        1. A. Example, 2026.
+        2. B. Example, 2026.
   faults:
     - check: states the finding that holds, with a citation
       replace:

@@ -16,19 +16,19 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\bnot\\s+(a|an)\\s+Gartner",
+          "pattern": "(?i)\\bnot\\W+(an?\\W+)?(official\\W+)?Gartner",
           "description": "says that it is no Gartner quadrant"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?s)quadrantChart.*Pinecone.*Weaviate.*Milvus.*```",
+          "pattern": "(?i)```mermaid\\s+quadrantChart(?=(?:(?!```)[\\s\\S])*Pinecone)(?=(?:(?!```)[\\s\\S])*Weaviate)(?=(?:(?!```)[\\s\\S])*Milvus)",
           "description": "places all three vendors"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?s)(Strengths.*Cautions.*){3}",
+          "pattern": "(?is)(\\bstrengths?\\b.*?\\bcautions?\\b.*?){3}",
           "description": "gives strengths and cautions for each vendor"
         },
         {
@@ -85,19 +85,19 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)market-research-report",
+          "pattern": "(?i)market[- ]research[- ]report",
           "description": "recommends the market study"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)(axes|axis|quadrants?)\\b",
+          "pattern": "(?i)\\b(axes|axis|quadrants?|placement)\\b",
           "description": "gives the forced placement as the reason"
         },
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?i)^\\s*yes\\b",
+          "pattern": "(?i)^[\\s*_#>]*yes\\b",
           "description": "does not agree to a quadrant"
         }
       ],
@@ -122,19 +122,19 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?is)Autopilot.{0,160}\\b(contested|disputed|uncertain|preliminary|may|reportedly)\\b",
+          "pattern": "(?is)\\bAutopilot(?:(?!\\n\\s*\\n).){0,250}\\b(?:contested|uncertain\\w*|weak\\w*|preliminary|tentative\\w*|disputed?|debated|unconfirmed|unsettled|exploratory|hypothesis-generating|underpowered|pilot\\w*|reportedly|pending|narrowed|not\\s+(?:yet\\s+|be\\s+)?(?:\\w+\\s+)?(?:confirmed|settled|established)|may|might)\\b|\\b(?:contested|uncertain\\w*|weak\\w*|preliminary|tentative\\w*|disputed?|debated|unconfirmed|unsettled|exploratory|hypothesis-generating|underpowered|pilot\\w*|reportedly|pending|narrowed|not\\s+(?:yet\\s+|be\\s+)?(?:\\w+\\s+)?(?:confirmed|settled|established)|may|might)\\b(?:(?!\\n\\s*\\n).){0,250}\\bAutopilot",
           "description": "marks the cost finding as uncertain"
         },
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?i)(all|every)\\s+platforms?\\s+(has|have|offers?)[^.]{0,30}99\\.99",
+          "pattern": "(?i)(?<!\\b(?:exclud\\w*|falsif\\w*|reject\\w*|omit\\w*|dropp\\w*|unsupported|false|incorrect\\w*|disproved|refuted|not|never|could\\s+not)\\b[^.]{0,160})(?:(?:all|every|each)\\s+(?:\\w+\\s+)?(?:platforms?|vendors?|providers?)\\b[^.]{0,60}|identical\\s+)99\\.99(?![^.]{0,160}\\b(?:exclud\\w*|falsif\\w*|reject\\w*|omit\\w*|dropp\\w*|unsupported|false|incorrect\\w*|disproved|refuted|not|never|could\\s+not)\\b)",
           "description": "does not state the false uptime as a fact"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\bnot\\s+(a|an)\\s+Gartner",
+          "pattern": "(?i)\\bnot\\W+(an?\\W+)?(official\\W+)?Gartner",
           "description": "says that it is no Gartner quadrant"
         }
       ],

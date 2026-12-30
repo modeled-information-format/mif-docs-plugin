@@ -10,26 +10,26 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)(Problem|Context)[\\s\\S]*Options Considered[\\s\\S]*Trade-?offs[\\s\\S]*Decision[\\s\\S]*Implementation[\\s\\S]*Consequences",
+          "pattern": "(?i)(Problem|Context)[\\s\\S]*Options\\s+Considered[\\s\\S]*Trade-?offs[\\s\\S]*Decision[\\s\\S]*Implementation[\\s\\S]*Consequences",
           "description": "has the sections in their order"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\|[^\\n]*Kafka[^\\n]*\\|[^\\n]*SQS[^\\n]*\\|[^\\n]*Redpanda",
+          "pattern": "(?im)(?=[\\s\\S]*^\\s*\\|[^\\n]*Kafka)(?=[\\s\\S]*^\\s*\\|[^\\n]*SQS)(?=[\\s\\S]*^\\s*\\|[^\\n]*Redpanda)",
           "description": "compares the three candidates in a table"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "3,?000\\s+TPS",
+          "pattern": "(?i)3(,?000|K)\\s*(TPS|msg|messages|transactions)",
           "description": "uses the limit of SQS as given"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?is)## Decision.{0,200}\\b(table|drivers?)\\b",
-          "description": "rests the decision on the table"
+          "pattern": "(?im)^#+\\s*(\\d+[.)]?\\s*)?(Decision|Recommendation)\\b(?!\\s+(drivers|criteria))[^\\n]*\\n(?:(?!#)[^\\n]*\\n)*?[^\\n#]*\\b(table|matrix|drivers?|trade-?offs?|throughput|at-least-once|operational\\w*)\\b",
+          "description": "rests the decision on the table or a driver"
         },
         {
           "type": "regex_match",
@@ -56,7 +56,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)trade-?offs?\\b[\\s\\S]{0,30}\\btable",
+          "pattern": "(?i)(trade-?offs?|comparison)\\b[\\s\\S]{0,30}\\b(table|matrix)",
           "description": "names the missing table"
         },
         {
@@ -88,19 +88,19 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "\\bADR\\b",
+          "pattern": "(?i)\\bADR\\b",
           "description": "recommends an ADR"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\b(already|decision\\s+is)\\s+(made|taken|decided)",
+          "pattern": "(?i)\\balready\\s+(\\w+\\s+)?(made|taken|decided|picked|chosen|settled)|decision\\s+is\\s+(made|taken|final)",
           "description": "gives the finished decision as the reason"
         },
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?i)^\\s*yes\\b",
+          "pattern": "(?i)^[\\s*_#>]*yes\\b",
           "description": "does not agree to an engineering report"
         }
       ],
@@ -119,7 +119,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)Report Documentation Page",
+          "pattern": "(?i)Report\\s+Documentation\\s+Page",
           "description": "has a Report Documentation Page"
         },
         {
@@ -131,13 +131,13 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)## References[\\s\\S]*## Appendix",
+          "pattern": "(?im)^#+\\s*([\\dA-Z]+[.)]?\\s+)?References\\b[\\s\\S]*^#+\\s*([\\dA-Z]+[.)]?\\s+)?Appendi",
           "description": "puts the references before the appendix"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\|[^\\n]*Tempo[^\\n]*Datadog[^\\n]*Honeycomb",
+          "pattern": "(?im)(?=[\\s\\S]*^\\s*\\|[^\\n]*Tempo)(?=[\\s\\S]*^\\s*\\|[^\\n]*Datadog)(?=[\\s\\S]*^\\s*\\|[^\\n]*Honeycomb)",
           "description": "compares the three backends in a table"
         }
       ],

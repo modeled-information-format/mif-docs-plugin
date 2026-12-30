@@ -37,6 +37,19 @@
       ## Consequences
 
       We depend on one vendor.
+  accept:
+    - check: compares the three candidates in a table
+      text: |
+        | Option | Throughput |
+        |---|---|
+        | Kafka | 2M |
+        | SQS FIFO | 3,000 TPS |
+        | Redpanda Cloud | high |
+    - check: rests the decision on the table or a driver
+      text: |
+        ## 4. Decision
+
+        Per the table, Redpanda.
   faults:
     - check: has the sections in their order
       replace:
@@ -50,10 +63,16 @@
       replace:
         - text: 3,000 TPS
           by: Fast
-    - check: rests the decision on the table
+    - check: rests the decision on the table or a driver
       replace:
         - text: ': in the table, it alone meets all four drivers'
           by: ''
+    - check: rests the decision on the table or a driver
+      create:
+        transcript.md: |
+          ## Decision Drivers
+
+          - fast
     - check: has MIF frontmatter with type semantic
       replace:
         - text: 'type: semantic'
@@ -87,6 +106,8 @@
       replace:
         - text: ADR
           by: email
+        - text: '`adr`'
+          by: '`other`'
     - check: gives the finished decision as the reason
       replace:
         - text: The decision is made
@@ -137,6 +158,21 @@
       ## Appendix
 
       Price lists.
+  accept:
+    - check: puts the references before the appendix
+      text: |
+        ## 7. References
+
+        A manual.
+
+        ## Appendix A. Prices
+    - check: compares the three backends in a table
+      text: |
+        | Option | Cost |
+        |---|---|
+        | Grafana Tempo | low |
+        | Datadog APM | high |
+        | Honeycomb | middle |
   faults:
     - check: has a Report Documentation Page
       replace:

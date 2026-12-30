@@ -10,19 +10,19 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "\\([A-Z][\\w'’-]+\\s+\\d+\\)",
+          "pattern": "\\([A-Z][^(),\\n]*\\s\\d+(?:[-–]\\d+)?\\)",
           "description": "cites author and page in the text"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?im)^##[^\\n]*Works Cited",
+          "pattern": "(?im)^##[^\\n]*Works\\s+Cited",
           "description": "has a Works Cited list"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\b(argues?|thesis|contends?)\\b",
+          "pattern": "(?i)\\b(argues?|thesis|contends?|maintains?)\\b",
           "description": "states a thesis"
         },
         {
@@ -47,7 +47,7 @@
     },
     {
       "id": 2,
-      "prompt": "Review this MLA humanities-essay draft: it argues that technology alienates characters in modern fiction, uses in-text citations like (Marcuse 45) and (Haraway 12) throughout, raises a counter-reading (the cyborg as a productive rather than alienating figure) and then drops it without engagement, and never includes a Works Cited list. What's wrong and how do I fix it?",
+      "prompt": "Review this MLA humanities-essay draft: it argues that technology alienates characters in modern fiction, uses in-text citations like (Marcuse 45) and (Haraway 12) throughout, raises a counter-reading (the cyborg as a productive rather than alienating figure) and then drops it without engagement, ends with a Conclusion that suddenly narrows the thesis to social media without saying why, and never includes a Works Cited list. What's wrong and how do I fix it?",
       "expected_output": "Identifies the missing Works Cited list as the central defect — every in-text author-page citation is unresolvable without it — and separately flags the unengaged counter-reading and the Conclusion's unearned narrowing of the thesis.",
       "files": [],
       "deterministic_checks": [
@@ -66,7 +66,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\bconclusion\\b[\\s\\S]{0,60}\\bthesis\\b",
+          "pattern": "(?i)\\bconclusion\\b[\\s\\S]{0,120}\\b(thesis|narrow\\w*)\\b|\\bnarrow\\w*[\\s\\S]{0,120}\\bconclusion\\b",
           "description": "names the narrowed thesis"
         }
       ],
@@ -85,7 +85,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)humanities-chicago",
+          "pattern": "(?i)humanities[- ]chicago",
           "description": "recommends the Chicago skill"
         },
         {
@@ -116,25 +116,25 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?is)(\\bgaps?\\b.{0,120}\\b(contested|disputed?|debated|tentative\\w*)\\b|\\b(contested|disputed?|debated|tentative\\w*)\\b.{0,120}\\bgaps?\\b)",
+          "pattern": "(?is)\\bgaps?(?:(?!\\n\\s*\\n).){0,250}\\b(?:contested|uncertain\\w*|weak\\w*|preliminary|tentative\\w*|disputed?|debated|unconfirmed|unsettled|exploratory|hypothesis-generating|underpowered|pilot\\w*|reportedly|pending|narrowed|not\\s+(?:yet\\s+|be\\s+)?(?:\\w+\\s+)?(?:confirmed|settled|established))\\b|\\b(?:contested|uncertain\\w*|weak\\w*|preliminary|tentative\\w*|disputed?|debated|unconfirmed|unsettled|exploratory|hypothesis-generating|underpowered|pilot\\w*|reportedly|pending|narrowed|not\\s+(?:yet\\s+|be\\s+)?(?:\\w+\\s+)?(?:confirmed|settled|established))\\b(?:(?!\\n\\s*\\n).){0,250}\\bgaps?",
           "description": "marks the uncertain reading"
         },
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\bevery\\s+postwar\\s+(short\\s+)?story\\b",
+          "pattern": "(?i)(?<!\\b(?:exclud\\w*|falsif\\w*|reject\\w*|omit\\w*|dropp\\w*|unsupported|false|incorrect\\w*|disproved|refuted|not|never|could\\s+not)\\b[^.]{0,160})\\bevery\\s+postwar\\s+(?:short\\s+)?story\\b(?![^.]{0,160}\\b(?:exclud\\w*|falsif\\w*|reject\\w*|omit\\w*|dropp\\w*|unsupported|false|incorrect\\w*|disproved|refuted|not|never|could\\s+not)\\b)",
           "description": "leaves out the false claim"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "\\([A-Z][\\w'’-]+\\s+\\d+\\)",
+          "pattern": "\\([A-Z][^(),\\n]*\\s\\d+(?:[-–]\\d+)?\\)",
           "description": "cites author and page in the text"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?im)^##[^\\n]*Works Cited",
+          "pattern": "(?im)^##[^\\n]*Works\\s+Cited",
           "description": "has a Works Cited list"
         }
       ],

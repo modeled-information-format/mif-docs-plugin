@@ -10,25 +10,25 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "2026-06-23[\\s\\S]{0,20}2026-06-30",
+          "pattern": "(?i)2026-06-23[\\s\\S]{0,20}2026-06-30|June\\s+23[^\\n]{0,20}\\b30\\b",
           "description": "states the period"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)Headline[\\s\\S]*What['’]s New[\\s\\S]*Why It Matters[\\s\\S]*What['’]s Next",
+          "pattern": "(?i)Headline[\\s\\S]*What['’]s\\s+New[\\s\\S]*Why\\s+It\\s+Matters[\\s\\S]*What['’]s\\s+Next",
           "description": "has the four parts in their order"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)reconciliation\\s+job[^\\n]*fail",
+          "pattern": "(?is)reconciliation(?:(?!\\n\\s*\\n)[^.]){0,120}\\bfail|\\b(still|intermittent\\w*)\\b[^.]{0,30}\\bfail[^.]{0,60}reconciliation",
           "description": "reports the failing job as failing"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)What['’]s Next[\\s\\S]*\\b(July|2026-07-)\\s?\\d+",
+          "pattern": "(?i)What['’]s\\s+Next[\\s\\S]*\\b(July?\\s+\\d|2026-07-\\d|\\d+\\s+July?\\b)",
           "description": "gives a date for the next step"
         },
         {
@@ -67,7 +67,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\b(who|owner)\\b[\\s\\S]{0,60}\\b(date|when|deadline)\\b",
+          "pattern": "(?is)(?=.*\\b(who|owner)\\b)(?=.*\\b(date|when|deadline)\\b)",
           "description": "asks for an owner and a date"
         }
       ],
@@ -93,13 +93,13 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)(changed?|new|delta)\\s+since|already\\s+know",
+          "pattern": "(?i)(changed?|new|delta)\\s+since|already\\s+(know|ha[sv]e|hold)|\\bdelta\\b|prior\\s+context|recurring",
           "description": "says what a briefing assumes"
         },
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?i)^\\s*yes\\b",
+          "pattern": "(?i)^[\\s*_#>]*yes\\b",
           "description": "does not agree to a briefing"
         }
       ],
@@ -118,13 +118,13 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\b3x\\b|three\\s+times",
+          "pattern": "(?i)\\b3\\s?[x×]|three\\s+times",
           "description": "reports the confirmed result"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)(reportedly|unconfirmed|pending|not\\s+(yet\\s+)?confirmed|in\\s+writing)",
+          "pattern": "(?is)\\b(?:pric\\w*|quote)(?:(?!\\n\\s*\\n).){0,250}\\b(?:contested|uncertain\\w*|weak\\w*|preliminary|tentative\\w*|disputed?|debated|unconfirmed|unsettled|exploratory|hypothesis-generating|underpowered|pilot\\w*|reportedly|pending|narrowed|not\\s+(?:yet\\s+|be\\s+)?(?:\\w+\\s+)?(?:confirmed|settled|established)|(?:not\\s+(?:yet\\s+)?confirmed))\\b|\\b(?:contested|uncertain\\w*|weak\\w*|preliminary|tentative\\w*|disputed?|debated|unconfirmed|unsettled|exploratory|hypothesis-generating|underpowered|pilot\\w*|reportedly|pending|narrowed|not\\s+(?:yet\\s+|be\\s+)?(?:\\w+\\s+)?(?:confirmed|settled|established)|(?:not\\s+(?:yet\\s+)?confirmed))\\b(?:(?!\\n\\s*\\n).){0,250}\\b(?:pric\\w*|quote)",
           "description": "marks the price as not confirmed"
         },
         {

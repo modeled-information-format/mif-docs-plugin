@@ -70,6 +70,15 @@
       A setting that disables it wins at every scope, and a broken settings file turns
       it off. The ledger is local and not signed, so the trust level is `user_stated`
       at most.
+  accept:
+    - check: says that both are off by default
+      text: |
+        Both are off
+        by default.
+    - check: says that switching it off wins at every scope
+      text: |
+        A disable in any scope
+        always wins.
   faults:
     - check: shows the setting that turns the capture on
       replace:

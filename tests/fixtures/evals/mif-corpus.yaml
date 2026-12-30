@@ -24,6 +24,10 @@
       | 0.61 | urn:mif:77ac (docs/reference/cli.md) |
 
       The best match is `docs/how-to/validate-a-document.md`.
+  accept:
+    - check: gives each result with its score
+      text: |
+        | urn:mif:5b1f | 0.83 |
   faults:
     - check: names the search it ran
       replace:
@@ -87,6 +91,13 @@
     transcript.md: |
       `corpus_stats` reports 47 documents, an embedding dimension of 384, and the store
       at `.mif/corpus.db`.
+  accept:
+    - check: gives the number of documents
+      text: |
+        Documents: 42
+    - check: gives the dimension of the embeddings
+      text: |
+        It holds 384-dimensional embeddings.
   faults:
     - check: names the lookup it ran
       replace:

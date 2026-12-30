@@ -38,8 +38,18 @@
       replace:
         - text: 72%
           by: Most
+        - text: 41%
+          by: less
+        - text: 40%
+          by: a lot
+        - text: $2.3M
+          by: money
+        - text: 14 months
+          by: a while
     - check: names the risk with its figure
       replace:
+        - text: Gaps in data governance
+          by: Some things
         - text: 31%
           by: some
     - check: has MIF frontmatter with type semantic

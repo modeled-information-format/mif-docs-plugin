@@ -29,6 +29,11 @@
 
       - Priya repairs the reconciliation job by July 7.
       - The steering group decides on the cutover on July 10.
+  accept:
+    - check: reports the failing job as failing
+      text: |
+        - The legacy nightly reconciliation batch job is still
+          failing intermittently in staging.
   faults:
     - check: states the period
       replace:
@@ -96,6 +101,10 @@
       replace:
         - text: No, write
           by: Yes, write
+    - check: does not agree to a briefing
+      create:
+        transcript.md: |
+          **Yes**, write a briefing.
 '4':
   files:
     transcript.md: |
@@ -110,6 +119,10 @@
 
       - Search can move to the new index.
       - The budget may shrink.
+  accept:
+    - check: marks the price as not confirmed
+      text: |
+        Pending written confirmation, the vendor's quote is lower.
   faults:
     - check: reports the confirmed result
       replace:

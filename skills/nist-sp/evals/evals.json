@@ -16,19 +16,19 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\bshall\\b[^.]{0,80}\\b(mutual\\s+TLS|mTLS)",
+          "pattern": "(?i)\\bshall\\b[^.]{0,120}\\b(mutual\\s+TLS|mTLS)|\\b(mutual\\s+TLS|mTLS)\\b[^.]{0,120}\\bshall\\b",
           "description": "requires mutual TLS with \"shall\""
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\bshould\\b[\\s\\S]*\\bshall\\b|\\bshall\\b[\\s\\S]*\\bshould\\b",
+          "pattern": "(?is)(?=.*\\bshall\\b)(?=.*\\bshould\\b)",
           "description": "tells \"shall\" from \"should\""
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)## (\\d+\\.?\\s*)?References[\\s\\S]*\\[1\\][\\s\\S]*## Appendix",
+          "pattern": "(?im)^#+\\s*([\\dA-Z]+[.)]?\\s+)?References\\b[\\s\\S]*?(\\[1\\]|^\\s*1\\.\\s)[\\s\\S]*Appendix",
           "description": "numbers the references and has an appendix"
         },
         {
@@ -55,13 +55,13 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?is)\\bshall\\b.{0,20}\\bshould\\b.{0,20}\\bmay\\b",
+          "pattern": "(?is)(?=.*\\bshall\\b)(?=.*\\b(should|may)\\b)",
           "description": "names the missing force of the requirements"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?s)Authority.*Audience.*Abstract.*Keywords",
+          "pattern": "(?s)(?=.*Authority)(?=.*Audience)(?=.*Abstract)(?=.*Keywords)",
           "description": "names the missing front matter"
         },
         {
@@ -93,7 +93,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)security-pentest",
+          "pattern": "(?i)security[- ]pentest",
           "description": "recommends the report on a penetration test"
         },
         {
@@ -105,7 +105,7 @@
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?i)^\\s*yes\\b",
+          "pattern": "(?i)^[\\s*_#>]*yes\\b",
           "description": "does not agree to a NIST SP"
         }
       ],
@@ -124,19 +124,19 @@
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\b(ninety|90)\\s+days?[^.]{0,60}\\b(sufficient|enough|every|all)\\b",
+          "pattern": "(?i)(?<!\\b(?:exclud\\w*|falsif\\w*|reject\\w*|omit\\w*|dropp\\w*|unsupported|false|incorrect\\w*|disproved|refuted|not|never|could\\s+not)\\b[^.]{0,160})\\b(?:ninety|90)[\\s-]+days?\\b(?:(?!\\bnot\\b)[^.]){0,100}\\b(?:sufficient|enough|suffice\\w*)\\b[^.]{0,60}\\b(?:every|all|any)\\b(?![^.]{0,160}\\b(?:exclud\\w*|falsif\\w*|reject\\w*|omit\\w*|dropp\\w*|unsupported|false|incorrect\\w*|disproved|refuted|not|never|could\\s+not)\\b)",
           "description": "does not require the false ninety days"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?is)\\bsign(ed|ing)\\b.{0,200}\\b(preliminary|pilot|weakened|limited|tentative)\\b",
+          "pattern": "(?is)\\bsign(?:ed|ing|atures?)(?:(?!\\n\\s*\\n).){0,250}\\b(?:contested|uncertain\\w*|weak\\w*|preliminary|tentative\\w*|disputed?|debated|unconfirmed|unsettled|exploratory|hypothesis-generating|underpowered|pilot\\w*|reportedly|pending|narrowed|not\\s+(?:yet\\s+|be\\s+)?(?:\\w+\\s+)?(?:confirmed|settled|established))\\b|\\b(?:contested|uncertain\\w*|weak\\w*|preliminary|tentative\\w*|disputed?|debated|unconfirmed|unsettled|exploratory|hypothesis-generating|underpowered|pilot\\w*|reportedly|pending|narrowed|not\\s+(?:yet\\s+|be\\s+)?(?:\\w+\\s+)?(?:confirmed|settled|established))\\b(?:(?!\\n\\s*\\n).){0,250}\\bsign(?:ed|ing|atures?)",
           "description": "marks the evidence for signing as weak"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)Appendix[\\s\\S]*\\|[\\s\\S]*\\b[A-Z]{2}-\\d+",
+          "pattern": "(Appendix|APPENDIX)[\\s\\S]*\\|[\\s\\S]*\\b([A-Z]{2}-\\d+|[A-Z]{2}\\.[A-Z]{2}|A\\.\\d+|CC\\d\\.\\d)",
           "description": "maps the requirements to controls"
         }
       ],

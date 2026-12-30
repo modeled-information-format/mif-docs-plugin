@@ -208,6 +208,19 @@
         even named.
 
       Add both, with the trade-offs that led to Postgres.
+  accept:
+    - check: States clearly that the one-pager does not qualify as-is
+      text: |
+        No — it is a proposal masquerading as a design doc.
+    - check: States clearly that the one-pager does not qualify as-is
+      text: |
+        **No** — it lists no alternatives.
+    - check: States clearly that the one-pager does not qualify as-is
+      text: |
+        This isn’t a design doc.
+    - check: States clearly that the one-pager does not qualify as-is
+      text: |
+        It doesn’t count as one.
   faults:
     - check: Flags missing Non-Goals
       replace:

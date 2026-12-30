@@ -10,7 +10,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "\\[\\^1\\](?!:)[\\s\\S]*(?=\\[\\^1\\]:)|<sup>1</sup>",
+          "pattern": "\\[\\^(\\w+)\\](?!:)[\\s\\S]*\\n\\[\\^\\1\\]:|<sup>\\d+</sup>|[¹²³]",
           "description": "cites with a numbered note"
         },
         {
@@ -22,7 +22,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\b(argues?|thesis|contends?)\\b",
+          "pattern": "(?i)\\b(argues?|thesis|contends?|maintains?)\\b",
           "description": "states a thesis"
         },
         {
@@ -85,7 +85,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)humanities-mla",
+          "pattern": "(?i)humanities[- ]mla",
           "description": "recommends the MLA skill"
         },
         {
@@ -116,19 +116,19 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?is)\\b(images?|sensory|senses)\\b.{0,120}\\b(contested|tentative\\w*|debated|disputed)\\b",
+          "pattern": "(?is)\\b(?:images?|imagery|sensory|senses)(?:(?!\\n\\s*\\n).){0,250}\\b(?:contested|uncertain\\w*|weak\\w*|preliminary|tentative\\w*|disputed?|debated|unconfirmed|unsettled|exploratory|hypothesis-generating|underpowered|pilot\\w*|reportedly|pending|narrowed|not\\s+(?:yet\\s+|be\\s+)?(?:\\w+\\s+)?(?:confirmed|settled|established))\\b|\\b(?:contested|uncertain\\w*|weak\\w*|preliminary|tentative\\w*|disputed?|debated|unconfirmed|unsettled|exploratory|hypothesis-generating|underpowered|pilot\\w*|reportedly|pending|narrowed|not\\s+(?:yet\\s+|be\\s+)?(?:\\w+\\s+)?(?:confirmed|settled|established))\\b(?:(?!\\n\\s*\\n).){0,250}\\b(?:images?|imagery|sensory|senses)",
           "description": "marks the uncertain reading"
         },
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\ball\\s+postcolonial\\s+poetry\\s+rejects",
+          "pattern": "(?i)(?<!\\b(?:exclud\\w*|falsif\\w*|reject\\w*|omit\\w*|dropp\\w*|unsupported|false|incorrect\\w*|disproved|refuted|not|never|could\\s+not)\\b[^.]{0,160})\\ball\\s+postcolonial\\s+poetry\\s+rejects(?![^.]{0,160}\\b(?:exclud\\w*|falsif\\w*|reject\\w*|omit\\w*|dropp\\w*|unsupported|false|incorrect\\w*|disproved|refuted|not|never|could\\s+not)\\b)",
           "description": "leaves out the false claim"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "\\[\\^1\\](?!:)[\\s\\S]*(?=\\[\\^1\\]:)|<sup>1</sup>",
+          "pattern": "\\[\\^(\\w+)\\](?!:)[\\s\\S]*\\n\\[\\^\\1\\]:|<sup>\\d+</sup>|[¹²³]",
           "description": "cites with a numbered note"
         },
         {

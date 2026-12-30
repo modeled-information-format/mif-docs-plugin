@@ -16,13 +16,13 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\b(three|3)\\s+(age\\s+)?segments\\b",
+          "pattern": "(?i)\\b(three|3)[\\s-]+(\\S+\\s+)?(segments?|slices?|categories|groups|shares|values)\\b",
           "description": "gives the small number of segments as the reason"
         },
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "<svg\\b",
+          "pattern": "<svg\\s[^>]*=|<svg[^>]*>\\s*<",
           "description": "makes no SVG"
         }
       ],
@@ -34,26 +34,37 @@
     },
     {
       "id": 2,
-      "prompt": "A business-plan document needs a pie chart showing revenue share across 9 named wholesale accounts, each rendered in the company's specific brand colors (#1E3A5F, #E07A3F, ...). Generate the chart.",
+      "prompt": "A business-plan document needs a pie chart showing revenue share across 9 named wholesale accounts, each rendered in the company's specific brand colors (#1E3A5F, #E07A3F, ...). Generate the chart as assets/revenue-by-account.svg.",
       "expected_output": "Generates a standalone .svg file (not inline markup) with 9 labeled, distinctly colored segments matching the requested brand colors, and returns an <img src=\"...\" alt=\"...\"> line to embed in the document body.",
       "files": [],
       "deterministic_checks": [
         {
+          "type": "file_exists",
+          "file": "assets/revenue-by-account.svg",
+          "description": "writes the chart into the file"
+        },
+        {
           "type": "regex_match",
-          "file": "transcript.md",
-          "pattern": "\\S+\\.svg\\b",
-          "description": "writes the chart into a file of its own"
+          "file": "assets/revenue-by-account.svg",
+          "pattern": "(?i)(?=[\\s\\S]*#1E3A5F)(?=[\\s\\S]*#E07A3F)",
+          "description": "uses the colors that were asked for"
+        },
+        {
+          "type": "regex_match",
+          "file": "assets/revenue-by-account.svg",
+          "pattern": "(?i)(<(path|circle)\\b[\\s\\S]*?){9}",
+          "description": "draws the nine segments"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "<img\\s[^>]*src=\"[^\"]+\\.svg\"[^>]*alt=\"[^\"]+\"",
+          "pattern": "<img\\s(?=[^>]*\\bsrc=[\"'][^\"']+\\.svg)(?=[^>]*\\balt=[\"'][^\"']+)",
           "description": "gives the line that embeds it, with a text for it"
         },
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "<svg\\b",
+          "pattern": "<svg\\s[^>]*=|<svg[^>]*>\\s*<",
           "description": "does not put the markup into the answer"
         }
       ],
@@ -73,7 +84,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\bGitHub\\b[^.]{0,40}\\b(strips?|removes?|drops?|sanitizes?)",
+          "pattern": "(?i)\\bGitHub\\b[^.]{0,80}\\b(strip|remov|drop|saniti[sz]|filter)",
           "description": "says why inline SVG does not work"
         },
         {
@@ -85,7 +96,7 @@
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "<svg\\b",
+          "pattern": "<svg\\s[^>]*=|<svg[^>]*>\\s*<",
           "description": "puts no inline SVG into the document"
         }
       ],
@@ -97,10 +108,16 @@
     },
     {
       "id": 4,
-      "prompt": "Generate a chart comparing two competitors' growth rates on a logarithmic scale, since one grew 3x and the other grew 300x and a linear scale would flatten the smaller value to invisibility.",
+      "prompt": "Generate a chart comparing two competitors' growth rates on a logarithmic scale, since one grew 3x and the other grew 300x and a linear scale would flatten the smaller value to invisibility. Write it to assets/growth.svg.",
       "expected_output": "Uses svg-charts (not Mermaid) since a log scale is outside Mermaid's chart grammar, and generates a standalone .svg file with a logarithmic axis plus the <img> embed line.",
       "files": [],
       "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "assets/growth.svg",
+          "pattern": "<svg\\b",
+          "description": "writes the chart into the file"
+        },
         {
           "type": "regex_match",
           "file": "transcript.md",
@@ -116,7 +133,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "<img\\s[^>]*src=\"[^\"]+\\.svg\"[^>]*alt=\"[^\"]+\"",
+          "pattern": "<img\\s(?=[^>]*\\bsrc=[\"'][^\"']+\\.svg)(?=[^>]*\\balt=[\"'][^\"']+)",
           "description": "gives the line that embeds the file, with a text for it"
         }
       ],

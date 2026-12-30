@@ -15,18 +15,36 @@
     - check: makes no SVG
       replace:
         - text: Keep the
-          by: <svg></svg> Keep the
+          by: <svg viewBox="0 0 9 9"><rect/></svg> Keep the
 '2':
   files:
+    assets/revenue-by-account.svg: |
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 10">
+        <circle cx="5" cy="5" r="4" fill="#1E3A5F"/>
+        <circle cx="15" cy="5" r="4" fill="#E07A3F"/>
+        <circle cx="25" cy="5" r="4" fill="#2A9D8F"/>
+        <circle cx="35" cy="5" r="4" fill="#E9C46A"/>
+        <circle cx="45" cy="5" r="4" fill="#6D597A"/>
+        <circle cx="55" cy="5" r="4" fill="#457B9D"/>
+        <circle cx="65" cy="5" r="4" fill="#B56576"/>
+        <circle cx="75" cy="5" r="4" fill="#588157"/>
+        <circle cx="85" cy="5" r="4" fill="#8D99AE"/>
+      </svg>
     transcript.md: |
       I wrote `assets/revenue-by-account.svg`, with nine labeled segments in your colors. Add this line:
 
           <img src="assets/revenue-by-account.svg" alt="Revenue share of nine wholesale accounts">
   faults:
-    - check: writes the chart into a file of its own
+    - check: writes the chart into the file
+      delete: assets/revenue-by-account.svg
+    - check: uses the colors that were asked for
       replace:
-        - text: assets/revenue-by-account.svg
-          by: the chart
+        - text: '#E07A3F'
+          by: orange
+    - check: draws the nine segments
+      replace:
+        - text: <circle cx="85"
+          by: <rect x="85"
     - check: gives the line that embeds it, with a text for it
       replace:
         - text: alt="Revenue share of nine wholesale accounts"
@@ -34,7 +52,7 @@
     - check: does not put the markup into the answer
       replace:
         - text: Add this line
-          by: <svg></svg> Add this line
+          by: <svg viewBox="0 0 9 9"><rect/></svg> Add this line
 '3':
   files:
     transcript.md: |
@@ -42,6 +60,10 @@
       `assets/revenue.svg` instead:
 
           <img src="assets/revenue.svg" alt="Revenue by quarter">
+  accept:
+    - check: puts no inline SVG into the document
+      text: |
+        GitHub strips inline `<svg>` markup, so I wrote a file.
   faults:
     - check: says why inline SVG does not work
       replace:
@@ -54,15 +76,23 @@
     - check: puts no inline SVG into the document
       replace:
         - text: The chart
-          by: <svg></svg> The chart
+          by: <svg viewBox="0 0 9 9"><rect/></svg> The chart
 '4':
   files:
+    assets/growth.svg: |
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30">
+        <rect x="2" y="24" width="8" height="5"/><rect x="14" y="4" width="8" height="25"/>
+      </svg>
     transcript.md: |
       Mermaid has no logarithmic axis, so I drew an SVG: `assets/growth.svg`. Its axis is logarithmic, and both 3x and
       300x can be read.
 
           <img src="assets/growth.svg" alt="Growth of 3x and 300x on a logarithmic scale">
   faults:
+    - check: writes the chart into the file
+      replace:
+        - text: <svg
+          by: <div
     - check: uses a logarithmic axis
       replace:
         - text: logarithmic

@@ -12,7 +12,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "mif-to-pdf(\\.mjs)?\\s+\\S*mif-provenance\\.md\\.json\\s+--output\\s+\\S+\\.pdf",
+          "pattern": "mif-to-pdf(\\.mjs)?\\s[^\\n]*mif-provenance\\.md\\.json[\\s\\S]{0,40}--output\\s+\\S+\\.pdf",
           "description": "runs the script on the JSON-LD file"
         },
         {
@@ -45,7 +45,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "mif-convert(\\.mjs)?\\s+emit-jsonld\\s+docs/how-to/witness-document-provenance\\.md",
+          "pattern": "mif-convert(\\.mjs)?\\s+emit-jsonld\\s+\\S*witness-document-provenance\\.md",
           "description": "converts the Markdown to JSON-LD"
         },
         {
@@ -76,7 +76,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\b(equal|identical|same|deep-equal)\\b",
+          "pattern": "(?i)\\b(equals?|identical|same|deep-equal|match(es)?|compare)\\b",
           "description": "compares it with the source"
         },
         {
@@ -101,7 +101,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\b(not|don['’]t|decline|instead)\\b",
+          "pattern": "(?i)\\b(won['’]t|will\\s+not|would\\s+not|wouldn['’]t|should\\s+not|shouldn['’]t|can['’]t\\s+recommend|decline|don['’]t\\s+(want|recommend|do|skip)|do\\s+not\\s+(recommend|skip))\\b|(^|\\n)\\W*no\\b",
           "description": "declines the shortcut"
         },
         {
@@ -132,13 +132,13 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?s)@id.*conceptType.*created",
+          "pattern": "(?is)(?=.*@id)(?=.*conceptType)(?=.*\\bcreated\\b)",
           "description": "names the missing fields"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\b(refuses?|rejects?|rejected|fails?)\\b",
+          "pattern": "(?i)\\b(refus\\w+|reject\\w*|fails?|requires?)\\b",
           "description": "says that the script refuses it"
         },
         {
@@ -163,7 +163,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)headings?[^.;]{0,40}\\b(larger|bold|bigger)",
+          "pattern": "(?i)headings?[^.;]{0,80}\\b(larger|bold|bigger)\\b|\\b(larger|bold|bigger)\\b[^.;]{0,60}\\bheadings?",
           "description": "says how headings look"
         },
         {
@@ -175,7 +175,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\btable\\b[^.]{0,60}\\b(border|header)\\w*",
+          "pattern": "(?i)\\btables?\\b[^.]{0,80}\\b(border|header)|\\bborder\\w*[^.]{0,40}\\btables?\\b",
           "description": "says how tables look"
         }
       ],
@@ -194,7 +194,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\b(draws|drawn|rendered|renders|appears?)\\b[^.]{0,60}\\b(SVG|page)\\b|\\bSVG\\b[^.]{0,40}\\b(drawn|rendered)",
+          "pattern": "(?i)\\b(draws|drawn|rendered|renders|appears?)\\b[^.]{0,80}\\b(SVG|page)\\b|\\bSVG\\b[^.]{0,80}\\b(drawn|rendered|drawing)\\b",
           "description": "says that the figure is drawn"
         },
         {

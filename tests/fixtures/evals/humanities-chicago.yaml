@@ -107,6 +107,10 @@
       Example, Ada. *Rooms*. London: Example Press, 2001.
 
       [^1]: Ada Example, *Rooms* (London: Example Press, 2001), 12.
+  accept:
+    - check: leaves out the false claim
+      text: |
+        The claim that all postcolonial poetry rejects European form was excluded.
   faults:
     - check: marks the uncertain reading
       replace:

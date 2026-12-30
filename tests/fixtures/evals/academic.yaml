@@ -35,6 +35,10 @@
       Dao, T. (2023). FlashAttention-2. https://arxiv.org/abs/2307.08691
 
       Jiang, A. et al. (2024). Mixtral of Experts. https://arxiv.org/abs/2401.04088
+  accept:
+    - check: cites by author and date in the text
+      text: |
+        As Dao (2023) reports, memory traffic falls.
   faults:
     - check: has the six sections in their order
       replace:

@@ -28,6 +28,10 @@
       | MFA for administrators | Settings inspected | Met | None |
       | Peer review and CI gates | 25 changes sampled | Met | None |
       | Daily encrypted backups | Quarterly restores inspected | Met | None |
+  accept:
+    - check: says that it is no attestation
+      text: |
+        This section is a DRAFT placeholder only. No audit opinion is expressed.
   faults:
     - check: calls itself a draft
       replace:
@@ -113,6 +117,10 @@
       ## Management's Response
 
       Management concurs. The reminder is already scheduled.
+  accept:
+    - check: shows the late review as a gap of medium severity
+      text: |
+        | Quarterly access-review | Exception: 17 calendar days late | Medium |
   faults:
     - check: shows the late review as a gap of medium severity
       replace:

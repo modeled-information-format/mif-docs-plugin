@@ -30,6 +30,10 @@
       ## Technical Appendix
 
       The questionnaire.
+  accept:
+    - check: discloses the dates of the fieldwork
+      text: |
+        Online fieldwork, April 2–19, 2026
   faults:
     - check: has the sections in their order
       replace:
@@ -102,6 +106,16 @@
       41% of the consumers asked bought a plant-based dairy product in the last 30 days.
 
       The price may decide whether people switch; the evidence for this is weak.
+  accept:
+    - check: leaves the false claim out of the findings
+      text: |
+        ## Findings
+
+        41%.
+
+        ## Methodology
+
+        Excluded: a claim of 100% household penetration.
   faults:
     - check: states the finding that holds
       replace:

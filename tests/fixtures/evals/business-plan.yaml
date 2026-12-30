@@ -56,6 +56,14 @@
       ## Appendix
 
       Tax returns.
+  accept:
+    - check: gives the assumptions behind the projection
+      text: |
+        ## Financial Plan & Projections
+
+        ### Assumptions
+
+        - Revenue grows 12% a year.
   faults:
     - check: has the sections in their order
       replace:

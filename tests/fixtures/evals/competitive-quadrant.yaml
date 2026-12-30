@@ -121,6 +121,12 @@
       ## Methodology
 
       One claim about uptime was excluded because it could not be confirmed.
+  accept:
+    - check: does not state the false uptime as a fact
+      text: |
+        ## Methodology
+
+        We excluded the claim that every platform has identical 99.99% uptime.
   faults:
     - check: draws the quadrant with Mermaid
       replace:

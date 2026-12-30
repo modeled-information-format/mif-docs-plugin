@@ -10,25 +10,25 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "frontmatter-schema[\\s\\S]*link-integrity[\\s\\S]*ontology-reference",
+          "pattern": "(?is)(?=.*frontmatter-schema)(?=.*link-integrity)(?=.*ontology-reference)",
           "description": "lists the deterministic checks"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "duplication-drift[\\s\\S]*coverage-gaps",
+          "pattern": "(?is)(?=.*duplication-drift)(?=.*coverage-gaps)",
           "description": "lists the checks across documents"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "editorial-voice[\\s\\S]*accuracy-code",
+          "pattern": "(?is)(?=.*editorial-voice)(?=.*accuracy-code)",
           "description": "lists the checks for each file"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "--checks\\b[\\s\\S]*--fix\\b",
+          "pattern": "(?is)(?=.*--checks\\b)(?=.*--fix\\b)",
           "description": "lists the options"
         },
         {
@@ -64,7 +64,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?is)(\\b(0|zero|no)\\s+agent\\s+calls|agent[\\s-]+calls?\\W{1,4}(0|zero)\\b)",
+          "pattern": "(?i)\\b(0|zero|no)\\s+agent\\s+calls|agent[\\s-]+calls?(\\s+this\\s+run)?\\W{1,6}(0|zero|none)\\b(?![^\\n]*=\\s*[1-9])",
           "description": "states that it needs no Agent call"
         }
       ],
@@ -120,7 +120,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\b(9|10|11)\\s+agent\\s+calls",
+          "pattern": "(?i)\\b(9|10|11)\\s+((total\\s+)?(agent\\s+)?calls|total)\\b|agent\\s+calls[^\\n]{0,120}(=|:|about|roughly|~)\\s*\\**(9|10|11)\\b",
           "description": "plans about ten calls"
         },
         {
@@ -132,13 +132,13 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)never\\s+(one|per)\\b",
+          "pattern": "(?i)\\b(never|not|no)\\b[^.]{0,30}\\b(one|per)\\b[^.]{0,30}\\b(file|finding|check)s?\\b",
           "description": "rules out one call for each file or finding"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)deterministic[^.]{0,60}\\b(none|zero|no|0)\\b",
+          "pattern": "(?is)\\bdeterministic\\b.{0,80}\\b(?:none|zero|no|0)\\b|\\b(?:none|zero|no|0)\\b.{0,80}\\bdeterministic\\b",
           "description": "says that the deterministic checks cost no call"
         }
       ],
@@ -157,7 +157,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\b(0|zero|no)\\s+agent\\s+calls",
+          "pattern": "(?i)\\b(0|zero|no)\\s+agent\\s+calls|agent[\\s-]+calls?(\\s+this\\s+run)?\\W{1,6}(0|zero|none)\\b(?![^\\n]*=\\s*[1-9])",
           "description": "makes no Agent call"
         },
         {
@@ -206,7 +206,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "check-doc-links(\\.mjs)?\\s+--write",
+          "pattern": "check-doc-links(\\.mjs)?\\s[^\\n]*--write",
           "description": "gives the command that repairs all of them"
         },
         {
@@ -237,7 +237,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "supersession_candidate\\W{1,3}true",
+          "pattern": "supersession_candidate\\W{1,6}true",
           "description": "marks the wrong claim for a new record"
         },
         {
@@ -255,7 +255,7 @@
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\b(edit|rewrite|correct)\\s+the\\s+(accepted\\s+)?(text|record|body)",
+          "pattern": "(?i)(?<!\\b(never|not|no|without|instead\\s+of|rather\\s+than)\\b[^.]{0,40}|n['’]t\\b[^.]{0,40})\\b(edit|rewrite|correct)\\s+the\\s+(accepted\\s+)?(text|record|body)",
           "description": "does not advise a change of the accepted text"
         }
       ],
@@ -280,19 +280,19 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\b(once|one\\s+(more\\s+)?(time|retry))\\b",
+          "pattern": "(?i)\\b(once|one\\s+(more\\s+)?(time|retry|attempt))\\b",
           "description": "asks again exactly once"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)(this|that)\\s+batch\\s+(alone|only)|only\\s+(for\\s+)?(this|that)\\s+batch",
+          "pattern": "(?i)\\b(this|that)\\s+(one\\s+)?batch\\W+(alone|only)|only\\s+(for\\s+)?(this|that)\\s+(one\\s+)?batch",
           "description": "limits the fallback to this batch"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)extra\\s+calls|reconcil",
+          "pattern": "(?i)(extra|additional)\\s+(agent\\s+)?calls|reconcil",
           "description": "accounts for the extra calls"
         }
       ],

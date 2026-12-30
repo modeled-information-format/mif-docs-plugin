@@ -16,19 +16,19 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)(no\\s+opinion|not\\s+an?\\s+(issued\\s+)?attestation)",
+          "pattern": "(?i)no\\s+(\\w+\\s+)?opinion|not\\s+(an?\\s+)?((issued|formal)\\s+)*attest",
           "description": "says that it is no attestation"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?is)Auditor['’]s Report.*Management['’]s Assertion.*System Description.*Tests of Controls",
+          "pattern": "(?is)Auditor['’]s\\s+Report.*Management['’]s\\s+Assertion.*System\\s+Description.*Tests\\s+of\\s+Controls",
           "description": "has the parts in their order"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\|\\s*Severity\\s*\\|[\\s\\S]*MFA[^\\n]*Met[\\s\\S]*backups[^\\n]*Met",
+          "pattern": "(?i)\\|[^\\n]*\\bSeverity\\b[^\\n]*\\|(?=[\\s\\S]*\\|[^\\n]*(MFA|multi-factor))(?=[\\s\\S]*\\|[^\\n]*(backup|restor))",
           "description": "lists the tested controls in a matrix"
         },
         {
@@ -54,7 +54,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)tests?[- ]of[- ]controls",
+          "pattern": "(?i)tests?[- ]of[- ]controls|(findings|controls)\\s+matrix",
           "description": "names the missing matrix"
         },
         {
@@ -66,13 +66,13 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\bdraft\\b",
+          "pattern": "(?i)\\b(call|label|mark|frame|title|refram|retitl|present|rename|state)\\w*\\b[^.]{0,80}\\bdraft\\b",
           "description": "tells the writer to call it a draft"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\bfive\\b[\\s\\S]{0,60}\\bcriteria",
+          "pattern": "(?i)\\b(five|5|all)\\b[\\s\\S]{0,80}\\bcriteria\\b",
           "description": "names the claim about all five criteria"
         }
       ],
@@ -91,19 +91,19 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)security-pentest|vulnerability[- ]assessment",
+          "pattern": "(?i)security[- ]pentest|vulnerability[- ]assessment",
           "description": "recommends the report on a penetration test"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\bcontrols?\\b[^.]{0,40}\\b(criteria|framework)",
+          "pattern": "(?is)\\bcontrols?\\b.{0,60}\\b(?:criteria|frameworks?)\\b|\\b(?:criteria|frameworks?)\\b.{0,60}\\bcontrols?\\b",
           "description": "says what a compliance audit tests"
         },
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?i)^\\s*yes\\b",
+          "pattern": "(?i)^[\\s*_#>]*yes\\b",
           "description": "does not agree to a compliance audit"
         }
       ],
@@ -122,19 +122,19 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\|[^\\n]*access review[^\\n]*17 days[^\\n]*Medium",
+          "pattern": "(?im)^(?=[^\\n]*\\|)(?=[^\\n]*access[\\s-]+review)(?=[^\\n]*\\b17[\\s-]+(\\w+[\\s-]+)?days?\\b)(?=[^\\n]*\\bmedium\\b)",
           "description": "shows the late review as a gap of medium severity"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?is)Remediation.*\\bOwner\\b.*\\b20\\d\\d-\\d\\d-\\d\\d",
+          "pattern": "(?is)Remediation.*\\bOwner\\b.*(\\b20\\d\\d-\\d\\d|\\b(jan|feb|mar|apr|may|june?|july?|aug|sep|oct|nov|dec)[a-z]*\\.?\\s+\\d)",
           "description": "gives an owner and a date for the repair"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)management\\s+(concurs|agrees|does\\s+not\\s+concur|disagrees)",
+          "pattern": "(?i)management\\b[^.]{0,40}\\b(concurs?|agrees?|accepts?|disagrees?)\\b|management\\s+does\\s+not\\s+concur",
           "description": "states what management answers"
         }
       ],

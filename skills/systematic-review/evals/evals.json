@@ -22,13 +22,13 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?s)2,?140.*412.*1,?728.*1,?520.*208.*202.*187.*\\b15\\b",
+          "pattern": "(?i)```mermaid(?=(?:(?!```)[\\s\\S])*\\b2,?140\\b)(?=(?:(?!```)[\\s\\S])*\\b412\\b)(?=(?:(?!```)[\\s\\S])*\\b1,?728\\b)(?=(?:(?!```)[\\s\\S])*\\b1,?520\\b)(?=(?:(?!```)[\\s\\S])*\\b208\\b)(?=(?:(?!```)[\\s\\S])*\\b202\\b)(?=(?:(?!```)[\\s\\S])*\\b187\\b)(?=(?:(?!```)[\\s\\S])*\\b15\\b)",
           "description": "carries every count into the flow"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)Methods[\\s\\S]*eligibility[\\s\\S]*search\\s+strategy[\\s\\S]*risk[\\s-]+of[\\s-]+bias",
+          "pattern": "(?i)Methods(?=[\\s\\S]*eligibility)(?=[\\s\\S]*search\\s+strategy)(?=[\\s\\S]*risk[\\s-]+of[\\s-]+bias)",
           "description": "describes the parts of the method"
         },
         {
@@ -60,7 +60,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)risk[\\s-]+of[\\s-]+bias\\s+table",
+          "pattern": "(?i)risk[\\s-]+of[\\s-]+bias\\s+(table|assessment|appraisal)",
           "description": "names the missing table on bias"
         },
         {
@@ -72,7 +72,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?s)Discussion.*References",
+          "pattern": "(?s)(?=.*Discussion)(?=.*References)",
           "description": "names the two missing sections"
         }
       ],
@@ -104,7 +104,7 @@
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?i)^\\s*yes\\b",
+          "pattern": "(?i)^[\\s*_#>]*yes\\b",
           "description": "does not agree to a systematic review"
         }
       ],
@@ -123,19 +123,19 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?s)```mermaid\\s+(flowchart|graph).*Identified[^\\n]*\\b3\\b.*```",
+          "pattern": "(?i)```mermaid\\s+(flowchart|graph)(?=(?:(?!```)[\\s\\S])*(?:identified[^\\n]*\\b3\\b|\\b3\\b[^\\n]*identified))",
           "description": "draws the flow with the three studies"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?s)\\|\\s*High\\s*\\|.*\\|\\s*Some concerns\\s*\\|.*\\|\\s*Low\\s*\\|",
+          "pattern": "(?im)(?=[\\s\\S]*^\\s*\\|[^\\n]*\\bHigh\\b)(?=[\\s\\S]*^\\s*\\|[^\\n]*\\bSome\\s+concerns\\b)(?=[\\s\\S]*^\\s*\\|[^\\n]*\\bLow\\b)",
           "description": "reports all three ratings"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?is)Discussion.*\\bhigh\\b.{0,120}\\b(weight|without|sensitivity|excluded|caution)\\w*",
+          "pattern": "(?is)Discussion.*(\\bhigh\\b.{0,200}\\b(weight|without|sensitivity|exclud|caution)|\\b(weight|without|sensitivity|exclud|caution)\\w*\\b.{0,200}\\bhigh\\b)",
           "description": "says what the high risk means for the synthesis"
         }
       ],

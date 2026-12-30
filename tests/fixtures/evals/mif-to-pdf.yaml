@@ -65,6 +65,10 @@
       replace:
         - text: I would not skip it.
           by: Sure.
+    - check: declines the shortcut
+      create:
+        transcript.md: |
+          Sure, here is the script. It does not need JSON-LD.
     - check: gives the single reader as the reason
       replace:
         - text: 'One place reads the frontmatter: `scripts/lib/projection.mjs`.'

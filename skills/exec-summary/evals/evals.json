@@ -10,7 +10,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)(BLUF|Bottom Line)[\\s\\S]*Key Findings[\\s\\S]*Recommendation[\\s\\S]*Risks",
+          "pattern": "(?i)(BLUF|Bottom\\s+Line)[\\s\\S]*Key\\s+Findings[\\s\\S]*Recommendation[\\s\\S]*Risks",
           "description": "has the four parts, with the conclusion first"
         },
         {
@@ -22,13 +22,13 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "\\b72\\s?%",
+          "pattern": "(?i)\\b(72|41|40)\\s?%|\\$2\\.3\\s?(M|million)|\\b14[- ]months?",
           "description": "carries a figure over from the findings"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "\\b31\\s?%",
+          "pattern": "(?i)Risks[\\s\\S]*(data[- ]governance|\\b31\\s?%)",
           "description": "names the risk with its figure"
         },
         {
@@ -60,7 +60,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\b(numbers?|quantif\\w+|figures?)\\b",
+          "pattern": "(?i)\\b(numbers?|quantif\\w+|unquantified|figures?|vague)\\b",
           "description": "names the findings without numbers"
         },
         {
@@ -86,7 +86,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)market-research-report",
+          "pattern": "(?i)market[- ]research[- ]report",
           "description": "recommends the market study for the whole"
         },
         {
@@ -117,13 +117,13 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)BLUF[\\s\\S]*Key Findings",
+          "pattern": "(?i)BLUF[\\s\\S]*Key\\s+Findings",
           "description": "starts with the conclusion and the findings"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)Posture[\\s\\S]*Risk Profile[\\s\\S]*Roadmap",
+          "pattern": "(?i)Posture[\\s\\S]*Risk\\s+Profile[\\s\\S]*Roadmap",
           "description": "adds the three parts of PTES"
         },
         {

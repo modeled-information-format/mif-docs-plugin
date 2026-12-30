@@ -5,7 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -14,10 +14,14 @@ import { holds, readEvals, toRegExp } from "../scripts/lib/eval-checks.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SAMPLES = join(ROOT, "tests", "fixtures", "evals");
-const SKILLS = readdirSync(join(ROOT, "skills"));
+const SKILLS = readdirSync(join(ROOT, "skills"), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
 const TEMPLATES = join(ROOT, "skills", "business-process", "templates");
 
-const samplesOf = (skill) => load(readFileSync(join(SAMPLES, `${skill}.yaml`), "utf8"));
+// Without its file, a skill has no samples, and the tests below say so.
+function samplesOf(skill) {
+  const path = join(SAMPLES, `${skill}.yaml`);
+  return existsSync(path) ? load(readFileSync(path, "utf8")) : {};
+}
 
 function folder(t) {
   const path = mkdtempSync(join(tmpdir(), "check-evals-"));
@@ -70,12 +74,22 @@ for (const skill of SKILLS) {
   });
 
   for (const one of evals) {
-    const { files, faults } = samples[one.id] ?? { files: {}, faults: [] };
+    const { files, faults, accept = [] } = samples[one.id] ?? { files: {}, faults: [] };
     test(`${skill}, eval ${one.id}: the good sample passes, and each planted fault fails its check`, (t) => {
       const good = put(t, files);
+      const named = (description) => {
+        const check = one.deterministic_checks.find((c) => c.description === description);
+        assert.ok(check, `no check is called "${description}"`);
+        return check;
+      };
       for (const check of one.deterministic_checks) assert.ok(holds(check, good), `rejects the good sample: ${check.description}`);
+      // Right answers in other words, each for one check.
+      for (const { check: description, text } of accept) {
+        const check = named(description);
+        assert.ok(holds(check, put(t, { [check.file]: text })), `rejects a right answer: ${description}: ${text}`);
+      }
       for (const fault of faults) {
-        const check = one.deterministic_checks.find((c) => c.description === fault.check);
+        const check = named(fault.check);
         const run = put(t, withFault(files, fault, check.file));
         assert.equal(holds(check, run), false, `misses the fault: ${check.description}`);
       }
