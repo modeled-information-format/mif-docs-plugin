@@ -11,7 +11,7 @@ tags:
   - safety
 temporal:
   '@type': TemporalMetadata
-  validFrom: '2026-12-30T00:00:00Z'
+  validFrom: '2026-03-01T00:00:00Z'
   recordedAt: '2026-12-30T10:00:00Z'
 provenance:
   '@type': Provenance
@@ -35,8 +35,8 @@ entity:
 
 # SOP: Test a power tool after a repair
 
-> **Draft.** Based on notes from a talk with the workshop lead on 28 December 2026. The
-> workshop lead has not read this document yet.
+> **Draft.** Based on notes from a talk with the workshop lead on 28 December 2026, who has
+> tested tools this way since 1 March 2026. The workshop lead has not read this document yet.
 
 ## Purpose and scope
 

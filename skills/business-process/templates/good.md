@@ -11,7 +11,7 @@ tags:
   - repairs
 temporal:
   '@type': TemporalMetadata
-  validFrom: '2026-12-30T00:00:00Z'
+  validFrom: '2026-03-01T00:00:00Z'
   recordedAt: '2026-12-30T10:00:00Z'
 provenance:
   '@type': Provenance
@@ -36,7 +36,8 @@ entity:
 # Handle a damaged tool at the tool library
 
 > **Draft.** Based on notes from a talk with two desk volunteers and the workshop lead on
-> 28 December 2026. They have not read this document yet.
+> 28 December 2026. By their account, they have worked this way since 1 March 2026. They have
+> not read this document yet.
 
 ## Purpose and scope
 

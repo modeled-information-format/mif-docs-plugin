@@ -156,7 +156,7 @@
         {
           "type": "regex_match",
           "file": "process.md",
-          "pattern": "(?is)(open (point|question)|not (known|stated|named|specified)|unknown|unclear|nobody has said|does not say|TBD|to be confirmed).{0,120}(responsible|owner|owns)|(responsible|owner|owns|ownership).{0,120}(open (point|question)|not (known|stated|named|specified)|unknown|unclear|nobody has said|does not say|TBD|to be confirmed)",
+          "pattern": "(?is)(open (point|question)|not (yet )?(known|stated|named|specified)|unknown|unclear|nobody has said|does not say|TBD|to be confirmed).{0,120}(responsible|owner|owns)|(responsible|owner|owns|ownership).{0,120}(open (point|question)|not (yet )?(known|stated|named|specified)|unknown|unclear|nobody has said|does not say|TBD|to be confirmed)",
           "description": "Marks as open who is responsible for the process"
         },
         {

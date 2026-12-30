@@ -29,6 +29,10 @@ cannot tell it from the real ones. So a visible gap is worth more than a smooth 
 - **Check these every time**, because sources often leave them out: the person or role
   responsible for the process, who does each step, what starts it, the exact condition
   of each decision, what happens on every outcome, and who may make an exception.
+- **Mark a gap where it matters**: where the reader cannot act without the answer, or where two
+  people would act differently. Leave out details that nobody needs, such as the job title of
+  someone who is named, and join questions that one answer settles. Twenty small questions hide
+  the three that count.
 - **An unclear step stays unclear.** Quote the source's words and say what they leave
   open. Do not turn "sort it out with the office" into a procedure.
 - **Where sources disagree, give both versions** with who said which, as an open point.
@@ -81,7 +85,8 @@ source does.
 ## MIF frontmatter
 
 `type: procedural`. Reach the highest level that the source supports, and do not fill a field
-with a guess to get there:
+with a guess to get there. Level 3 needs `temporal.validFrom`, the day since when the work is
+done this way. Many sources do not say it. Then level 2 is the right result, without that field:
 
 - `templates/good-l1.md` is the floor: `id`, `type`, and `created`. Check it with
   `mif-validate --level 1`.

@@ -7,7 +7,8 @@ created: '2026-12-30T10:00:00Z'
 # Handle a damaged tool at the tool library
 
 > **Draft.** Based on notes from a talk with two desk volunteers and the workshop lead on
-> 28 December 2026. They have not read this document yet.
+> 28 December 2026. By their account, they have worked this way since 1 March 2026. They have
+> not read this document yet.
 
 ## Purpose and scope
 
