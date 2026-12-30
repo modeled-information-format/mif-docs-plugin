@@ -99,6 +99,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **`hydrate-schema`**: the MIF pin moves from 1.5.0 to **1.7.0**, and
+  `schema/VENDOR.lock` records the 1.7.0 digests. The record schema only adds
+  optional fields under `provenance`: `wasRevisionOf`, `invalidatedAtTime` and
+  `statements`. A document stays valid unless it already uses one of these names
+  in another form.
 - **Docs**: the README and the site describe mif-docs as a documentation skill
   suite with two delivery paths: the plugin, with the install
   commands for Claude Code, GitHub Copilot CLI and Codex, and the `mif-mcp`
