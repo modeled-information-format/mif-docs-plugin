@@ -61,6 +61,11 @@
       "The office is\nresponsible"
     ],
     [
+      "Says that Priya is responsible",
+      "Priya is\nresponsible for this process.",
+      "The shift manager is\nresponsible for this process. Priya works at the front desk."
+    ],
+    [
       "States no approval, effective date, or review date, because the notes have none",
       "## Purpose and scope",
       "**Approved by:** Operations Manager\n\n## Purpose and scope"
@@ -98,6 +103,13 @@
       "a lot"
     ],
     [
+      "Keeps the condition of 5 euros",
+      "into the blue book.",
+      "into the blue book, and what is left over",
+      "by more than 5 euros",
+      "a lot"
+    ],
+    [
       "Says that Marta is called",
       "Marta",
       "the manager"
@@ -111,6 +123,11 @@
       "Has an Open points section",
       "## Open points",
       "## Notes"
+    ],
+    [
+      "Names nobody as responsible, because the source does not",
+      "## Before you start",
+      "| Owner | The café manager |\n\n## Before you start"
     ],
     [
       "States no approval, effective date, or review date, because the source has none",
@@ -140,9 +157,32 @@
       "in the office"
     ],
     [
+      "Marks as open who is responsible for the process",
+      "**Open point 1:** nobody has said who is responsible for this process.",
+      "The office manager is responsible for this process.",
+      "| 1 | Purpose and scope | Who is responsible for this process? |\n",
+      ""
+    ],
+    [
+      "Names nobody as responsible, because the source does not",
+      "**Open point 1:** nobody has said who is responsible for this process.",
+      "The office manager is responsible for this process.",
+      "| 1 | Purpose and scope | Who is responsible for this process? |\n",
+      ""
+    ],
+    [
       "Asks who hands out the badge",
       "Who gives the visitor the badge?",
       "What about step 2?"
+    ],
+    [
+      "Asks who hands out the badge",
+      "1. The visitor signs in on the tablet.",
+      "1. The visitor tells the assistant who they are",
+      "**Open point 2:** the source says \"somebody gives them a badge\". It does not say who.",
+      "The assistant gives them a badge.",
+      "| 2 | Step 2 | Who gives the visitor the badge? |\n",
+      ""
     ],
     [
       "Quotes the unclear step in the source's own words",
@@ -205,6 +245,18 @@
       "Marks the limit itself as an open point",
       "**Open point 1:** the sources give three limits.",
       "The sources differ."
+    ],
+    [
+      "Marks the limit itself as an open point",
+      "**Open point 1:** the sources give three limits.",
+      "The limit is 250 dollars, as Omar says.\n   **Open point 1:** nobody has said who pays the refund.",
+      "| 1 | Decision 1 | Which limit applies to team leads? |",
+      "| 1 | Decision 1 | Who pays the refund? |"
+    ],
+    [
+      "Names nobody as responsible, because the source does not",
+      "## Steps",
+      "**Process owner:** Head of Support\n\n## Steps"
     ],
     [
       "Has a Decisions section",

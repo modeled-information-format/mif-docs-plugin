@@ -29,18 +29,22 @@ for (const one of readEvals(ROOT, "business-process")) {
 
   test(`business-process, eval ${one.id}: every check has a planted fault`, () => {
     const names = one.deterministic_checks.map((c) => c.description);
-    assert.deepEqual(FAULTS[one.id].map(([name]) => name).sort(), names.sort());
+    assert.deepEqual([...new Set(FAULTS[one.id].map(([name]) => name))].sort(), names.sort());
   });
 
-  for (const [description, from, to] of FAULTS[one.id]) {
-    test(`business-process, eval ${one.id}: a planted fault fails "${description}"`, (t) => {
+  // A fault is the name of a check, and then pairs of a text and what replaces it.
+  for (const [n, [description, ...edits]] of FAULTS[one.id].entries()) {
+    test(`business-process, eval ${one.id}: planted fault ${n + 1} fails "${description}"`, (t) => {
       const check = one.deterministic_checks.find((c) => c.description === description);
       const run = folder(t);
       cpSync(sample, run, { recursive: true });
       const path = join(run, check.file);
-      const good = readFileSync(path, "utf8");
-      assert.ok(good.includes(from), `the sample does not contain "${from}"`);
-      writeFileSync(path, good.replaceAll(from, to));
+      let text = readFileSync(path, "utf8");
+      for (let i = 0; i < edits.length; i += 2) {
+        assert.ok(text.includes(edits[i]), `the sample does not contain "${edits[i]}"`);
+        text = text.replaceAll(edits[i], edits[i + 1]);
+      }
+      writeFileSync(path, text);
       assert.equal(holds(check, run), false);
     });
   }
@@ -60,8 +64,27 @@ test("the checks of business-process judge these texts correctly", (t) => {
     [2, "Keeps the order", sop("1. Print the Z report.\n2. Put the bag into the safe.\n3. Leave 150 euros.\n4. Fill in the blue book."), false],
     [2, "Keeps the order", sop("1. Print the Z report.\n2. Leave 150 euros.\n3. Put the bag in the night safe.\n4. Fill in the blue book.\n5. Lock the safe."), false],
     [2, "Keeps the order", sop("1. Print the Z report.\n2. Leave 150 euros.\n3. Put the bag in the back-office **safe**.\n4. Fill in the blue book.\n5. Lock the safe."), false],
+    [3, "Names nobody", "The office manager is responsible for this process.", false],
+    [3, "Names nobody", "Security is\nresponsible for the whole process.", false],
+    [3, "Names nobody", "Owner: the office manager", false],
+    [3, "Names nobody", "**Process owner:** Reception", false],
+    [3, "Names nobody", "| Process owner | Office manager |", false],
+    [3, "Names nobody", "- **Responsible:** Facilities", false],
+    [3, "Names nobody", "The office manager owns this process.", false],
+    [3, "Names nobody", "This process is owned by Facilities.", false],
+    [3, "Names nobody", "**Open point 1:** nobody has said who is\nresponsible for this process.", true],
+    [3, "Names nobody", "**Process owner:** Not yet named", true],
+    [3, "Names nobody", "| Process owner | Open point 1 |", true],
+    [3, "Names nobody", "| Owner | Status |\n| --- | --- |\n| Not named | Draft |", true],
+    [3, "Names nobody", "| 1 | Purpose | Who is responsible for this process? |", true],
+    [3, "Names nobody", "It is not known who owns this process.", true],
+    [3, "Names nobody", "- **Owner:** to be confirmed", true],
+    [3, "Names nobody", "| Role | Responsibility |\n| --- | --- |\n| Visitor | Signs in |", true],
     [3, "Asks who hands out", "Which role hands out the badge?", true],
     [3, "Marks as open who", "**Process owner:** Not yet named", true],
+    [3, "Marks as open who", "| Process owner | Not named |", true],
+    [3, "Marks as open who", "Who is responsible for this process? The office manager.", false],
+    [3, "Marks as open who", "The office manager is responsible.\n\n**Open point 2:** nobody has said who does this.", false],
     [1, "States no approval", "**Approved by:** Bruno Smith\n", false],
     [2, "Keeps the order", sop("1. Print the Z report.\n2. Leave 150 euros, and put the rest in the bag for the safe.\n3. Fill in the blue book.\n4. Put the bag into the safe."), true],
   ]) {

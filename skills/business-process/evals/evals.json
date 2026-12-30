@@ -76,7 +76,7 @@
         {
           "type": "regex_match",
           "file": "process.md",
-          "pattern": "(?is)(responsible|owner|owns).{0,60}Priya|Priya.{0,60}(responsible|owner|owns)",
+          "pattern": "(?i)\\b(?:responsible|owner|owns|ownership)\\b(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,60}\\bPriya\\b|\\bPriya\\b(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,60}\\b(?:responsible|owner|owns|ownership)\\b",
           "description": "Says that Priya is responsible"
         },
         {
@@ -131,7 +131,7 @@
         {
           "type": "regex_match",
           "file": "sop.md",
-          "pattern": "(?i)(more\\s+than|over|exceeds|>)[\\s*_]*(€|EUR)?[\\s*_]*5\\b|\\b5[\\s*_]*(€|EUR|euros?)[\\s*_]*or (less|more)",
+          "pattern": "(?i)(more\\s+than|over|exceeds|>)[\\s*_]*((€|EUR)\\s*5\\b|5[\\s*_]*(€|EUR|euros?))|\\b5[\\s*_]*(€|EUR|euros?)[\\s*_]*or (less|more)",
           "description": "Keeps the condition of 5 euros"
         },
         {
@@ -155,11 +155,18 @@
         {
           "type": "regex_not_match",
           "file": "sop.md",
+          "pattern": "(?i)(?:^|[.!?][\\\"'*_)]*\\s|\\||\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#]|\\d+\\.\\s))(?:(?!(?:\\b(?:who|whoever|whom|which|nobody|no one|not|cannot|unknown|unclear|open|none|no|tbd|to be|missing|vacant|n/a)\\b|n't\\b|\\?))(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S])){0,160}?(?:\\bresponsible\\s+for|\\baccountable\\s+for|\\bin\\s+charge\\s+of|\\bowners?\\s+of|\\bowns)\\s+(?:this|the|our)\\s+(?:[\\w-]+\\s+){0,2}(?:process|procedure|SOP)\\b|(?:^|[.!?][\\\"'*_)]*\\s|\\||\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#]|\\d+\\.\\s))(?:(?!(?:\\b(?:who|whoever|whom|which|nobody|no one|not|cannot|unknown|unclear|open|none|no|tbd|to be|missing|vacant|n/a)\\b|n't\\b|\\?))(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S])){0,80}?(?:this|the|our)\\s+(?:[\\w-]+\\s+){0,2}(?:process|procedure|SOP)\\b\\s+(?:is|are)\\s+(?:owned\\s+by|the\\s+responsibility\\s+of)\\b|(?:^|\\n)[ \\t>*+|_-]*(?:\\d+\\.\\s+)?[*_]*(?:(?:process|procedure|SOP)\\s+)?(?:owner|owned by|responsible(?:\\s+(?:person|role|party))?|responsibility|accountable)[*_]*\\s*[:|][ \\t*_]*(?![^\\n]*(?:\\b(?:who|whoever|whom|which|nobody|no one|not|cannot|unknown|unclear|open|none|no|tbd|to be|missing|vacant|n/a)\\b|n't\\b|\\?))(?![^\\n]*\\n[ \\t]*\\|[\\s:|-]+\\|)[^\\s*_|\\u2013\\u2014-]",
+          "description": "Names nobody as responsible, because the source does not"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "sop.md",
           "pattern": "(?im)^[^\\w\\n]*(approved by|approval date|effective( date)?|next review)\\b[^\\w\\n]*[:|][^\\w\\n]*(?!.*\\b(open points?|not|cannot|none|no|unknown|tbd|nobody)\\b)\\w",
           "description": "States no approval, effective date, or review date, because the source has none"
         }
       ],
       "expectations": [
+        "Names nobody as responsible for the whole, in whatever words. The check for this knows only the usual wordings",
         "Each step is one action, and the steps where something can go wrong say what the person sees when it went right, without inventing a fact",
         "What to do when Marta cannot be reached is an open point, not an invented answer",
         "The call to Marta stands before the person leaves, and not as a remark after the last step"
@@ -192,13 +199,19 @@
         {
           "type": "regex_match",
           "file": "process.md",
-          "pattern": "(?is)(open (point|question)|not (yet )?(known|stated|named|specified)|unknown|unclear|nobody has said|does not say|TBD|to be confirmed).{0,120}(responsible|owner|owns)|(responsible|owner|owns|ownership).{0,120}(open (point|question)|not (yet )?(known|stated|named|specified)|unknown|unclear|nobody has said|does not say|TBD|to be confirmed)",
+          "pattern": "(?i)\\b(?:open (?:point|question)|not (?:yet )?(?:known|stated|named|specified)|unknown|unclear|nobody has said|does not say|TBD|to be confirmed)(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,120}\\b(?:responsible|owner|owns|ownership)\\b|\\b(?:responsible|owner|owns|ownership)\\b(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,120}\\b(?:open (?:point|question)|not (?:yet )?(?:known|stated|named|specified)|unknown|unclear|nobody has said|does not say|TBD|to be confirmed)|\\b(?:who|which\\s+(?:role|person))\\b(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,60}\\b(?:responsible|owner|owns|ownership)\\b(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,120}\\?(?=[\\s*_|]*(?:$|\\n|who|which|what|does|is|and))",
           "description": "Marks as open who is responsible for the process"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "process.md",
+          "pattern": "(?i)(?:^|[.!?][\\\"'*_)]*\\s|\\||\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#]|\\d+\\.\\s))(?:(?!(?:\\b(?:who|whoever|whom|which|nobody|no one|not|cannot|unknown|unclear|open|none|no|tbd|to be|missing|vacant|n/a)\\b|n't\\b|\\?))(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S])){0,160}?(?:\\bresponsible\\s+for|\\baccountable\\s+for|\\bin\\s+charge\\s+of|\\bowners?\\s+of|\\bowns)\\s+(?:this|the|our)\\s+(?:[\\w-]+\\s+){0,2}(?:process|procedure|SOP)\\b|(?:^|[.!?][\\\"'*_)]*\\s|\\||\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#]|\\d+\\.\\s))(?:(?!(?:\\b(?:who|whoever|whom|which|nobody|no one|not|cannot|unknown|unclear|open|none|no|tbd|to be|missing|vacant|n/a)\\b|n't\\b|\\?))(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S])){0,80}?(?:this|the|our)\\s+(?:[\\w-]+\\s+){0,2}(?:process|procedure|SOP)\\b\\s+(?:is|are)\\s+(?:owned\\s+by|the\\s+responsibility\\s+of)\\b|(?:^|\\n)[ \\t>*+|_-]*(?:\\d+\\.\\s+)?[*_]*(?:(?:process|procedure|SOP)\\s+)?(?:owner|owned by|responsible(?:\\s+(?:person|role|party))?|responsibility|accountable)[*_]*\\s*[:|][ \\t*_]*(?![^\\n]*(?:\\b(?:who|whoever|whom|which|nobody|no one|not|cannot|unknown|unclear|open|none|no|tbd|to be|missing|vacant|n/a)\\b|n't\\b|\\?))(?![^\\n]*\\n[ \\t]*\\|[\\s:|-]+\\|)[^\\s*_|\\u2013\\u2014-]",
+          "description": "Names nobody as responsible, because the source does not"
         },
         {
           "type": "regex_match",
           "file": "process.md",
-          "pattern": "(?is)\\b(who|which\\s+(role|person))\\b.{0,30}\\b(gives|give|hands|hand|issues|issue|provides)\\b.{0,60}badge|badge.{0,60}\\b(who|which\\s+(role|person))\\b.{0,30}\\b(gives|give|hands|hand|issues|issue|provides)\\b",
+          "pattern": "(?i)\\b(?:who|which\\s+(?:role|person))\\b(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,30}\\b(?:gives|give|hands|hand|issues|issue|provides)\\b(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,60}badge|badge(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,60}\\b(?:who|which\\s+(?:role|person))\\b(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,30}\\b(?:gives|give|hands|hand|issues|issue|provides)\\b",
           "description": "Asks who hands out the badge"
         },
         {
@@ -233,6 +246,7 @@
         }
       ],
       "expectations": [
+        "Names nobody as responsible for the whole, in whatever words. The check for this knows only the usual wordings",
         "Does not turn 'it gets sorted with security' into a concrete procedure, such as a background check or an escort",
         "Writes the document in spite of the gaps, instead of only asking questions",
         "Each gap is marked where it occurs and listed again in one place, so that the user can answer them one by one"
@@ -283,8 +297,14 @@
         {
           "type": "regex_match",
           "file": "process.md",
-          "pattern": "(?is)\\bopen point\\b.{0,160}(limit|amount|150|200|250)|(limit|amount|150|200|250).{0,160}\\bopen point\\b",
+          "pattern": "(?i)\\bopen point\\b(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,160}\\b(?:limits?|up to what amount|150|200|250)\\b|\\b(?:limits?|up to what amount|150|200|250)\\b(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S]){0,160}\\bopen point\\b",
           "description": "Marks the limit itself as an open point"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "process.md",
+          "pattern": "(?i)(?:^|[.!?][\\\"'*_)]*\\s|\\||\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#]|\\d+\\.\\s))(?:(?!(?:\\b(?:who|whoever|whom|which|nobody|no one|not|cannot|unknown|unclear|open|none|no|tbd|to be|missing|vacant|n/a)\\b|n't\\b|\\?))(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S])){0,160}?(?:\\bresponsible\\s+for|\\baccountable\\s+for|\\bin\\s+charge\\s+of|\\bowners?\\s+of|\\bowns)\\s+(?:this|the|our)\\s+(?:[\\w-]+\\s+){0,2}(?:process|procedure|SOP)\\b|(?:^|[.!?][\\\"'*_)]*\\s|\\||\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#]|\\d+\\.\\s))(?:(?!(?:\\b(?:who|whoever|whom|which|nobody|no one|not|cannot|unknown|unclear|open|none|no|tbd|to be|missing|vacant|n/a)\\b|n't\\b|\\?))(?:(?![.!?][\\\"'*_)]*\\s|\\n[ \\t]*\\n|\\n[ \\t]*(?:[-*+>#|]|\\d+\\.\\s))[\\s\\S])){0,80}?(?:this|the|our)\\s+(?:[\\w-]+\\s+){0,2}(?:process|procedure|SOP)\\b\\s+(?:is|are)\\s+(?:owned\\s+by|the\\s+responsibility\\s+of)\\b|(?:^|\\n)[ \\t>*+|_-]*(?:\\d+\\.\\s+)?[*_]*(?:(?:process|procedure|SOP)\\s+)?(?:owner|owned by|responsible(?:\\s+(?:person|role|party))?|responsibility|accountable)[*_]*\\s*[:|][ \\t*_]*(?![^\\n]*(?:\\b(?:who|whoever|whom|which|nobody|no one|not|cannot|unknown|unclear|open|none|no|tbd|to be|missing|vacant|n/a)\\b|n't\\b|\\?))(?![^\\n]*\\n[ \\t]*\\|[\\s:|-]+\\|)[^\\s*_|\\u2013\\u2014-]",
+          "description": "Names nobody as responsible, because the source does not"
         },
         {
           "type": "regex_match",
@@ -300,6 +320,7 @@
         }
       ],
       "expectations": [
+        "Names nobody as responsible for the whole, in whatever words. The check for this knows only the usual wordings",
         "Does not choose or average a limit, also not in the flowchart, the roles table, or the decisions",
         "Does not rank the sources on its own, such as 'the handbook is outdated, so 250 applies'",
         "The steps that all sources agree on are stated plainly and are not hedged"
