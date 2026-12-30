@@ -2,7 +2,7 @@
 id: 776e28a8-7fd8-5a5d-b477-efde9b5358cc
 type: semantic
 created: '2026-06-30T12:00:00Z'
-modified: '2026-06-30T12:00:00Z'
+modified: '2026-12-30T12:00:00Z'
 namespace: reference/skills
 title: 'Skill reference: mif-frontmatter'
 tags:
@@ -100,11 +100,14 @@ how the skill produces it, when it is invoked, and the provenance behind it.
 MIF frontmatter is the YAML block at the head of a document that projects
 losslessly to canonical [JSON-LD](https://www.w3.org/TR/json-ld11/). It is not a
 free-form preamble: it is a **layered schema** with three conformance floors.
-Level 1 carries the identity floor — `id`, `type`, `title`, timestamps,
-`namespace`, and an `entity` block — so that any tool can address the document.
-Level 2 adds `temporal` validity, `tags`, and an `ontology` reference. Level 3
-adds the full [PROV-O](https://www.w3.org/TR/prov-o/) `provenance` graph,
-`citations`, and `relationships[]` that wire the document into a knowledge graph.
+Level 1 carries the identity floor — `id`, `type`, and `created` — so that any
+tool can address the document. Level 2 adds `namespace`, `modified`, and
+`temporal`. Level 3 adds `provenance`, aligned with
+[PROV-O](https://www.w3.org/TR/prov-o/), and `temporal.validFrom`.
+
+All other fields belong to no level: `title`, `tags`, `entity`, `ontology`,
+`citations`, and `relationships[]`. They are welcome at every level when the
+content is real, and the validator checks only their form.
 
 The substrate is deliberately genre-agnostic: a tutorial, an ADR, and a runbook
 all share the same frontmatter spine, and only their `extensions` and
@@ -119,9 +122,11 @@ eval cases and emits the block other skills build on.
 
 - **Climb from the floor.** The skill always satisfies L1 first, then climbs to
   L2 and L3 only as the drafting context supplies real detail — never inventing
-  provenance or citations to reach a level the source does not support.
+  provenance or dates to reach a level the source does not support.
 - **Eval cases.** The skill ships `evals/evals.json` exercising the L1-to-L3
-  climb. As a substrate helper it carries no `templates/` exemplars; the
+  climb. As a substrate helper it carries no `templates/` exemplars. Its
+  `SKILL.md` has one example for each level, and a test holds each of them to the
+  validator. The
   `check-exemplars` gate (which proves `good-l1.md` at L1 and `good.md` at its
   target level) applies only to the genre skills.
 - **Lossless projection.** The emitted YAML is required to round-trip to JSON-LD
@@ -144,12 +149,12 @@ fabricates an audit trail. The cost is minimal: the floor is a handful of fields
 
 ## Example
 
-A how-to guide begins life with an L1 block — `id`, `type: procedural`, a
-`title`, `created`/`modified`, and an `entity` name — enough for the round-trip
-to pass. As the guide matures, the author adds `tags`, an `ontology` reference,
-and `temporal` validity to reach L2, then a `provenance` graph and `citations`
-to reach L3, at which point [mif-validate](../mif-validate/) confirms the
-document is conformant at the claimed level.
+A reference page begins life with an L1 block — `id`, `type: semantic`, and
+`created` — enough for the round-trip to pass. As the page matures, the author
+adds `namespace`, `modified`, and `temporal` to reach L2, then `provenance` and
+`temporal.validFrom` to reach L3, at which point [mif-validate](../mif-validate/)
+confirms the document is conformant at the claimed level. `citations` and
+`relationships[]` join whenever there is a real source or a real related document.
 
 ## Provenance & citations
 

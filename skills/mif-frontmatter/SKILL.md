@@ -30,11 +30,17 @@ the canonical source for this enum; don't restate its definitions here.
 
 ## Level floors (attempt the highest the context supports)
 
-| Level | Frontmatter fields | Emit when |
+| Level | Fields the validator requires | Emit when |
 | --- | --- | --- |
 | **L1 (hard floor)** | `id` (a UUID), `type` (enum: `semantic` \| `episodic` \| `procedural`), `created` (+ body becomes `content`) | **Always.** Below L1 is a skill error. |
-| **L2** | `namespace`, `modified`, `temporal` | review cadence / topic namespace known |
-| **L3** | `provenance`, `citations[]`, `relationships[]` | doc sourced from real, attributable input |
+| **L2** | L1, and `namespace`, `modified`, `temporal` | topic namespace, last change, and a time fact such as the review cadence known |
+| **L3** | L2, and `provenance`, `temporal.validFrom` | where the content comes from, and since when it holds, known |
+
+`citations[]` and `relationships[]` belong to no level. Emit them at any level
+as soon as the context names a real source or a real related document, and leave
+them out otherwise. A document without them can still be L3, and adding them
+does not raise a document to L3. `mif-validate --level` checks exactly the
+fields in this table; it checks the other fields only for their form.
 
 ### Field projection (markdown frontmatter -> JSON-LD)
 
@@ -57,20 +63,78 @@ the canonical source for this enum; don't restate its definitions here.
 - every other field passes through verbatim (it must be a valid MIF property or
   an open extension key).
 
+A citation needs all five of these keys, and a relationship both of its own:
+
+```yaml
+citations:
+  - '@type': Citation
+    citationType: specification # or article, book, paper, website, documentation, repository, dataset, tool, other
+    citationRole: source # or supports, refutes, background, methodology, extends, derived, example, review
+    title: 'RFC 9111: HTTP Caching'
+    url: https://www.rfc-editor.org/rfc/rfc9111
+relationships:
+  - type: relates-to
+    target: /semantic/policy.md
+```
+
 ## Grade-down rule (never fabricate)
 
 Attempt the highest level the drafting context supports, **field by field**. If a
-level's required field cannot be populated from real input (no citations -> no
-L3; no review cadence -> omit `temporal`), **drop to the next lower level rather
-than writing a placeholder**. Never emit an empty or unresolved-placeholder MIF
+level's required field cannot be populated from real input (no known origin ->
+no `provenance`, so no L3; no known start date -> no `temporal.validFrom`, so no
+L3; no time fact -> no `temporal`, so no L2). The creation date alone is no such
+time fact: repeating it in `temporal` adds nothing. Then **drop to the next lower
+level rather than writing a placeholder**. Keep the higher-level fields that are
+known: a document with `provenance` and no `namespace` is L1, and its
+`provenance` stays. Never emit an empty or unresolved-placeholder MIF
 field. This helper *proposes* frontmatter; `mif-validate` *disposes*.
 
-## Minimal L1 example
+## One example for each level
+
+Each block validates at its level. The L1 and L2 blocks fail at the next one.
+
+L1:
 
 ```yaml
 ---
 id: 7b3c1e90-5a2f-4c8d-9e10-2f6a4b8c1d3e
 type: semantic
 created: 2026-06-29T10:30:00Z
+---
+```
+
+L2, where the namespace, the last change and a yearly review are known:
+
+```yaml
+---
+id: 7b3c1e90-5a2f-4c8d-9e10-2f6a4b8c1d3e
+type: semantic
+created: 2026-06-29T10:30:00Z
+namespace: policies/caching
+modified: 2026-07-02T09:00:00Z
+temporal:
+  '@type': TemporalMetadata
+  ttl: P1Y
+---
+```
+
+L3, where the origin and the start date are known too. There is no citation,
+because this document has no source to cite:
+
+```yaml
+---
+id: 7b3c1e90-5a2f-4c8d-9e10-2f6a4b8c1d3e
+type: semantic
+created: 2026-06-29T10:30:00Z
+namespace: policies/caching
+modified: 2026-07-02T09:00:00Z
+temporal:
+  '@type': TemporalMetadata
+  validFrom: 2026-07-01T00:00:00Z
+  ttl: P1Y
+provenance:
+  '@type': Provenance
+  sourceType: user_explicit
+  trustLevel: user_stated
 ---
 ```

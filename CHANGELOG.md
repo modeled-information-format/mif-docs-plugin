@@ -145,6 +145,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- **Skills**: `mif-frontmatter` no longer lists `citations` and `relationships`
+  as Level 3 fields. No level requires them, and `mif-validate --level` never
+  did. It now names `temporal.validFrom`, which Level 3 does require, and has an
+  example for each level. A test holds the table and the examples to the
+  validator. Two new evals cover a Level 3 document without citations and a
+  Level 1 document with one. The reference page, the how-to and the explanation
+  say the same.
 - **`validate-ontology`**: passes, and runs in CI and before a release. It failed
   with 60 problems, and no workflow ran it (#323). It accepts the nine core
   relationship types of MIF, checks the ontology against the hydrated schema
