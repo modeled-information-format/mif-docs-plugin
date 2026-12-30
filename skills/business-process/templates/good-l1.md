@@ -54,11 +54,12 @@ flowchart TD
 2. **Desk volunteer** sets the tool to "in repair" on the tool list, and puts it in the red
    box. Nobody can reserve it now.
 3. **Workshop lead** inspects the tool and writes the expected repair cost on the tag. The
-   red box is emptied every Tuesday.
+   workshop lead empties the red box every Tuesday.
 4. **Workshop lead** applies [decision 1](#decisions). The tool goes to step 5 or to the
    treasurer.
-5. **Workshop lead** repairs the tool and tests it as the SOP "Test a power tool after a repair"
-   says. The tag now says "tested", with the date.
+5. **Workshop lead** repairs the tool, and tests a tool with a mains cable as the SOP "Test a
+   power tool after a repair" says. The tag now says "tested", with the date. **Open point 3:**
+   nobody has said how other tools are tested.
 6. **Desk volunteer** removes the tag, sets the tool to "available" on the list, and puts it on
    the shelf. The process ends here.
 7. **Desk volunteer** takes a tool that is replaced off the list. The process ends here.
@@ -82,7 +83,7 @@ flowchart TD
 
 - The tag holds the damage, the expected cost, and the date of the test.
 - The tool list holds the state of each tool.
-- **Open point 3:** nobody has said how long the tags are kept.
+- **Open point 4:** nobody has said how long the tags are kept, and where.
 
 ## Open points
 
@@ -90,7 +91,8 @@ flowchart TD
 | --- | --- | --- |
 | 1 | Decision 2 | How does the treasurer decide between repair and replacement? |
 | 2 | Exceptions | Who inspects the tools when the workshop lead is away? |
-| 3 | Records | How long are the tags kept, and where? |
+| 3 | Step 5 | How are tools without a mains cable tested after a repair? |
+| 4 | Records | How long are the tags kept, and where? |
 
 <!--
 MIF level 1, the floor: id, type, created, and the body. A tool cannot tell what kind of

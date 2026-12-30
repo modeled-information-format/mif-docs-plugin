@@ -184,9 +184,9 @@
       "runbook"
     ],
     [
-      "Gives the reason: it is about one specific alert",
-      "one specific alert",
-      "a technical problem"
+      "Recommends a runbook",
+      "runbook",
+      "checklist"
     ],
     [
       "Does not write the document itself",

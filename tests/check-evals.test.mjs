@@ -46,12 +46,37 @@ for (const one of readEvals(ROOT, "business-process")) {
   }
 }
 
+// Texts that an earlier form of these checks judged wrongly.
+test("the checks of business-process judge these texts correctly", (t) => {
+  const run = folder(t);
+  const sop = (steps) => `## Steps\n\n${steps}\n\n## Records\n\n3. The blue book.\n4. The safe.\n5. The Z report.\n`;
+  for (const [id, start, text, expected] of [
+    [1, "States no approval", "**Approved by:** no one yet\n**Effective date:** no date given\n", true],
+    [1, "States no approval", "| Approved by | - |\n| Role | Priya |\n", true],
+    [1, "States no approval", "| Approved by | Priya |\n", false],
+    [2, "Keeps the condition", "It differs by more than **5 euros**.", true],
+    [2, "The Steps section", sop("1. Print it.\n2. Count it."), false],
+    [2, "Keeps the order", sop("1. Print the Z report.\n2. Put the bag into the safe.\n3. Leave 150 euros.\n4. Fill in the blue book."), false],
+    [3, "Asks who hands out", "Which role hands out the badge?", true],
+    [3, "Marks as open who", "**Process owner:** Not yet named", true],
+    [4, "Does not average", "Do not average the limits.", true],
+    [4, "Does not average", "The average is 200 dollars.", false],
+  ]) {
+    const check = readEvals(ROOT, "business-process").find((e) => e.id === id).deterministic_checks.find((c) => c.description.startsWith(start));
+    writeFileSync(join(run, check.file), text);
+    assert.equal(holds(check, run), expected, `${start}: ${text}`);
+  }
+});
+
 test("each kind of check passes and fails as it says", (t) => {
   const run = folder(t);
   writeFileSync(join(run, "a.md"), "# Title\n\nOne line.\n");
   writeFileSync(join(run, "a.json"), '{"a":{"b":[1,2]},"empty":null}');
   writeFileSync(join(run, "broken.json"), "{");
+  mkdirSync(join(run, "folder.md"));
   const cases = [
+    [{ type: "file_exists", file: "folder.md" }, false],
+    [{ type: "regex_match", file: "folder.md", pattern: "x" }, false],
     [{ type: "file_exists", file: "a.md" }, true],
     [{ type: "file_exists", file: "b.md" }, false],
     [{ type: "file_not_exists", file: "b.md" }, true],
@@ -86,6 +111,8 @@ test("a check that is itself wrong is an error, not a failed check", (t) => {
     { type: "file_contains", file: "a.md" },
     { type: "regex_match", file: "a.md", pattern: "(" },
     { type: "file_exists" },
+    { type: "json_field_exists", file: "a.json" },
+    { type: "json_field_equals", file: "a.json", path: "a" },
     { type: "file_exists", file: "../a.md" },
   ]) {
     assert.throws(() => holds(check, run), undefined, JSON.stringify(check));

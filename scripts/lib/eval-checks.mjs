@@ -1,7 +1,7 @@
 // eval-checks.mjs — decides the `deterministic_checks` of a skill's
 // evals/evals.json against the files that one run of an eval produced. No model
 // is involved: the same files always give the same result.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 
 // The patterns in evals.json put their flags in front, as in "(?im)^## Steps".
@@ -51,7 +51,7 @@ export function holds(check, folder) {
   if (isAbsolute(inside) || inside === ".." || inside.startsWith(`..${sep}`)) {
     throw new Error(`\`${check.file}\` is outside the folder of the run`);
   }
-  const there = existsSync(path);
+  const there = statSync(path, { throwIfNoEntry: false })?.isFile() ?? false;
   if (check.type === "file_exists") return there;
   if (check.type === "file_not_exists") return !there;
   if (Object.hasOwn(TEXT_CHECKS, check.type)) {
@@ -60,6 +60,7 @@ export function holds(check, folder) {
     return there && result;
   }
   if (Object.hasOwn(JSON_CHECKS, check.type)) {
+    JSON_CHECKS[check.type]({}, check); // as above
     let data;
     try {
       data = JSON.parse(readFileSync(path, "utf8"));

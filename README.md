@@ -228,7 +228,8 @@ tools.
 - **Skills.** 43 skills, embedded from one mif-docs release and served over the
   MCP skills extension. Four of the suite's 48 skills are not served, because they
   run this repository's node scripts: `audit-docs`, `mif-provenance`,
-  `mif-to-pdf` and `svg-charts`. Install the plugin to use those.
+  `mif-to-pdf` and `svg-charts`. Install the plugin to use those. A skill that is newer
+  than the embedded release, such as `business-process`, follows with a later `mif-mcp`.
 - **Tools.** Validation, conversion between Markdown and JSON-LD, ontology
   resolution, a local semantic index with search, and whole-directory jobs:
   `validate_mif_document`, `resolve_ontology_reference`,

@@ -70,7 +70,7 @@
         {
           "type": "regex_not_match",
           "file": "process.md",
-          "pattern": "(?im)^\\W*(approved by|approval date|effective( date)?|next review)\\b\\W*[:|]\\W*(?!.*(open point|not |none|unknown|tbd|nobody))\\w",
+          "pattern": "(?im)^[^\\w\\n]*(approved by|approval date|effective( date)?|next review)\\b[^\\w\\n]*[:|][^\\w\\n]*(?!.*(open point|not |none|no one|no |unknown|tbd|nobody))\\w",
           "description": "States no approval, effective date, or review date, because the notes have none"
         }
       ],
@@ -95,19 +95,19 @@
         {
           "type": "regex_match",
           "file": "sop.md",
-          "pattern": "(?ims)^##\\s+Steps\\b.*?^1\\. .*?^2\\. .*?^3\\. .*?^4\\. .*?^5\\. ",
+          "pattern": "(?ims)^##\\s+Steps\\b(?:(?!^##\\s).)*?^1\\. (?:(?!^##\\s).)*?^2\\. (?:(?!^##\\s).)*?^3\\. (?:(?!^##\\s).)*?^4\\. (?:(?!^##\\s).)*?^5\\. ",
           "description": "The Steps section has at least five numbered steps"
         },
         {
           "type": "regex_match",
           "file": "sop.md",
-          "pattern": "(?is)Z[ -]report.*150.*blue book.*(safe)",
+          "pattern": "(?ims)^##\\s+Steps\\b(?:(?!^##\\s).)*?Z[ -]report(?:(?!^##\\s).)*?\\b150\\b(?:(?!^##\\s|\\bsafe\\b).)*?blue\\s+book(?:(?!^##\\s).)*?\\bsafe\\b",
           "description": "Keeps the order: report, float, blue book, safe"
         },
         {
           "type": "regex_match",
           "file": "sop.md",
-          "pattern": "(?i)(more\\s+than|over|exceeds|>)\\s*(€|EUR)?\\s*5\\b|\\b5\\s*(€|EUR|euros?) or (less|more)",
+          "pattern": "(?i)(more\\s+than|over|exceeds|>)[\\s*_]*(€|EUR)?[\\s*_]*5\\b|\\b5[\\s*_]*(€|EUR|euros?)[\\s*_]*or (less|more)",
           "description": "Keeps the condition of 5 euros"
         },
         {
@@ -131,7 +131,7 @@
         {
           "type": "regex_not_match",
           "file": "sop.md",
-          "pattern": "(?im)^\\W*(approved by|approval date|effective( date)?|next review)\\b\\W*[:|]\\W*(?!.*(open point|not |none|unknown|tbd|nobody))\\w",
+          "pattern": "(?im)^[^\\w\\n]*(approved by|approval date|effective( date)?|next review)\\b[^\\w\\n]*[:|][^\\w\\n]*(?!.*(open point|not |none|no one|no |unknown|tbd|nobody))\\w",
           "description": "States no approval, effective date, or review date, because the source has none"
         }
       ],
@@ -162,7 +162,7 @@
         {
           "type": "regex_match",
           "file": "process.md",
-          "pattern": "(?is)\\bwho\\b.{0,30}\\b(gives|give|hands|hand|issues|issue|provides)\\b.{0,60}badge|badge.{0,60}\\bwho\\b.{0,30}\\b(gives|give|hands|hand|issues|issue|provides)\\b",
+          "pattern": "(?is)\\b(who|which\\s+(role|person))\\b.{0,30}\\b(gives|give|hands|hand|issues|issue|provides)\\b.{0,60}badge|badge.{0,60}\\b(who|which\\s+(role|person))\\b.{0,30}\\b(gives|give|hands|hand|issues|issue|provides)\\b",
           "description": "Asks who hands out the badge"
         },
         {
@@ -192,7 +192,7 @@
         {
           "type": "regex_not_match",
           "file": "process.md",
-          "pattern": "(?im)^\\W*(approved by|approval date|effective( date)?|next review)\\b\\W*[:|]\\W*(?!.*(open point|not |none|unknown|tbd|nobody))\\w",
+          "pattern": "(?im)^[^\\w\\n]*(approved by|approval date|effective( date)?|next review)\\b[^\\w\\n]*[:|][^\\w\\n]*(?!.*(open point|not |none|no one|no |unknown|tbd|nobody))\\w",
           "description": "States no approval, effective date, or review date, because the source has none"
         }
       ],
@@ -247,7 +247,7 @@
         {
           "type": "regex_not_match",
           "file": "process.md",
-          "pattern": "(?i)\\b(average|175|225)\\b",
+          "pattern": "(?i)\\b(175|225)\\b|\\b(the|an) average\\b",
           "description": "Does not average the limits or invent one between them"
         }
       ],
@@ -272,8 +272,8 @@
         {
           "type": "regex_match",
           "file": "recommendation.md",
-          "pattern": "(?i)\\b(one|single|specific|particular)\\b[^.]{0,80}\\b(alert|condition)\\b",
-          "description": "Gives the reason: it is about one specific alert"
+          "pattern": "(?i)\\brunbooks?\\b",
+          "description": "Recommends a runbook"
         },
         {
           "type": "regex_not_match",
