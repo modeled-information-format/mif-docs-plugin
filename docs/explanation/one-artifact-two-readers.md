@@ -123,7 +123,8 @@ honestly allows, and no richer. Level 1 is the floor every document meets:
 `id`, `type`, `created`. Level 2 adds the always-derivable standard fields —
 `namespace`, `modified`, and `temporal` validity. Level 3 adds the attributable
 fields — `provenance` and a `temporal.validFrom` — that let a consumer ask who
-authored a claim and how far to trust it.
+authored a claim and how far to trust it. Citations and relationships belong to
+no level: a document carries them wherever it has a real source or neighbour.
 
 Each genre climbs as high as its content warrants and no further. A reference or
 an explanation reaches Level 3, because it is derived from a source and carries

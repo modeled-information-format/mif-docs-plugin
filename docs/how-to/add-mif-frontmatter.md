@@ -124,8 +124,9 @@ provenance:
 ## Step 4 — Add citations and relationships
 
 Record your sources as `citations[]` and your links to other documents as typed
-`relationships[]` edges. These are what make the document a node in a graph rather
-than an island:
+`relationships[]` edges. No level requires them, so you can add them at Level 1
+too, and a document without them can still reach Level 3. They are what make the
+document a node in a graph rather than an island:
 
 ```yaml
 relationships:

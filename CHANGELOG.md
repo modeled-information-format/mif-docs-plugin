@@ -143,6 +143,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **Lint**: the markdownlint rules are the org's canonical ones. The repo's own
   100-character line limit (MD013) is no longer enforced.
 
+### Fixed
+
+- **Skills**: `mif-frontmatter` no longer lists `citations` and `relationships`
+  as Level 3 fields. No level requires them, and `mif-validate --level` never
+  did. It now names `temporal.validFrom`, which Level 3 does require, and has an
+  example for each level. A test holds the table and the examples to the
+  validator. Two new evals cover a Level 3 document without citations and a
+  Level 1 document with one. The reference page, the how-to and the explanation
+  say the same.
+
 ## [0.12.1] - 2026-12-18
 
 ### Fixed
