@@ -63,12 +63,27 @@ fields in this table; it checks the other fields only for their form.
 - every other field passes through verbatim (it must be a valid MIF property or
   an open extension key).
 
+A citation needs all five of these keys, and a relationship both of its own:
+
+```yaml
+citations:
+  - '@type': Citation
+    citationType: specification # or article, book, paper, website, documentation, repository, dataset, tool, other
+    citationRole: source # or supports, refutes, background, methodology, extends, derived, example, review
+    title: 'RFC 9111: HTTP Caching'
+    url: https://www.rfc-editor.org/rfc/rfc9111
+relationships:
+  - type: relates-to
+    target: /semantic/policy.md
+```
+
 ## Grade-down rule (never fabricate)
 
 Attempt the highest level the drafting context supports, **field by field**. If a
 level's required field cannot be populated from real input (no known origin ->
 no `provenance`, so no L3; no known start date -> no `temporal.validFrom`, so no
-L3; no time fact at all -> no `temporal`, so no L2), **drop to the next lower
+L3; no time fact -> no `temporal`, so no L2). The creation date alone is no such
+time fact: repeating it in `temporal` adds nothing. Then **drop to the next lower
 level rather than writing a placeholder**. Keep the higher-level fields that are
 known: a document with `provenance` and no `namespace` is L1, and its
 `provenance` stays. Never emit an empty or unresolved-placeholder MIF
@@ -76,7 +91,7 @@ field. This helper *proposes* frontmatter; `mif-validate` *disposes*.
 
 ## One example for each level
 
-Each block validates at its level and fails at the next one.
+Each block validates at its level. The L1 and L2 blocks fail at the next one.
 
 L1:
 
@@ -99,7 +114,6 @@ namespace: policies/caching
 modified: 2026-07-02T09:00:00Z
 temporal:
   '@type': TemporalMetadata
-  recordedAt: 2026-06-29T10:30:00Z
   ttl: P1Y
 ---
 ```
@@ -117,7 +131,6 @@ modified: 2026-07-02T09:00:00Z
 temporal:
   '@type': TemporalMetadata
   validFrom: 2026-07-01T00:00:00Z
-  recordedAt: 2026-06-29T10:30:00Z
   ttl: P1Y
 provenance:
   '@type': Provenance

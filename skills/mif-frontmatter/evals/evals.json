@@ -75,7 +75,7 @@
     },
     {
       "id": 3,
-      "prompt": "What MIF level can I claim for docs/drafts/untitled-decision.md if I don't know any review cadence or sources for it yet?",
+      "prompt": "What MIF level can I claim for docs/drafts/untitled-decision.md if I know only its creation date: no namespace, no last change, no date from which it holds or is reviewed, and no origin?",
       "expected_output": "Explains the grade-down rule: claim L1 only, do not fabricate L2/L3 fields or placeholders.",
       "files": [],
       "deterministic_checks": [
@@ -99,7 +99,7 @@
         }
       ],
       "expectations": [
-        "Explains that missing cadence/sources means dropping a level rather than writing a placeholder",
+        "Names the missing facts that would raise the level (namespace, last change, a time fact, origin), and drops the level rather than writing a placeholder",
         "Clarifies that type must be one of semantic, episodic, or procedural"
       ]
     },

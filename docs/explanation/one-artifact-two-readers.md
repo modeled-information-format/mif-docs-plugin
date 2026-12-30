@@ -8,7 +8,7 @@ tags:
   - explanation
   - mif-docs
   - design-rationale
-modified: '2026-06-30T10:00:00Z'
+modified: '2026-12-30T12:00:00Z'
 temporal:
   '@type': TemporalMetadata
   validFrom: '2026-06-30T00:00:00Z'

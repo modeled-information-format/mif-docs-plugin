@@ -2,7 +2,7 @@
 id: 863330a0-a451-5c64-a9d3-1ee1147c06a2
 type: procedural
 created: '2026-06-30T12:00:00Z'
-modified: '2026-06-30T12:00:00Z'
+modified: '2026-12-30T12:00:00Z'
 namespace: how-to/frontmatter
 title: How to add MIF frontmatter to a document
 tags:

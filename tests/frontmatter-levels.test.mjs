@@ -1,6 +1,7 @@
 // The levels that the skill `mif-frontmatter` describes are those of the
-// validator: each example in SKILL.md passes at its level and fails at the next,
-// and the table names exactly the fields of schema/profiles/.
+// validator: each example in SKILL.md passes at its level, those of L1 and L2 fail at
+// the next, and the table names exactly the fields that the validator
+// and schema/profiles/ require.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -28,7 +29,7 @@ test("the skill has one example for each level", () => {
 });
 
 for (const [level, yaml] of EXAMPLES) {
-  test(`the L${level} example validates at level ${level} and not at the next`, (t) => {
+  test(`the L${level} example validates at level ${level}${level < 3 ? " and not at the next" : ""}`, (t) => {
     const own = validate(t, yaml, level);
     assert.equal(own.status, 0, own.stderr);
     if (level < 3) {
@@ -39,10 +40,10 @@ for (const [level, yaml] of EXAMPLES) {
   });
 }
 
-test("each field that the table adds to a level is one the validator requires there", () => {
+test("each field that the table adds to a level is one the validator requires there", (t) => {
   const added = (level) => {
     const row = SKILL.split("\n").find((line) => line.startsWith(`| **L${level}`));
-    const fields = row.split("|")[2].match(/`[a-zA-Z.[\]]+`/g).map((f) => f.slice(1, -1));
+    const fields = row.split(/(?<!\\)\|/)[2].match(/`[a-zA-Z.[\]]+`/g).map((f) => f.slice(1, -1));
     return fields.sort();
   };
   const profile = (level) => JSON.parse(readFileSync(join(ROOT, "schema", "profiles", `level-${level}.json`), "utf8"));
@@ -50,12 +51,21 @@ test("each field that the table adds to a level is one the validator requires th
     const { required: fields = [], temporalRequired = [] } = profile(level);
     return [...fields, ...temporalRequired.map((f) => `temporal.${f}`)];
   };
+  const floor = [...EXAMPLES.get(1).matchAll(/^(\w+):.*\n/gm)];
+  const body = "content"; // the row names it, and it is no frontmatter field
+  const types = ["semantic", "episodic", "procedural"];
+  assert.deepEqual(added(1).filter((f) => f !== body && !types.includes(f)), floor.map(([, field]) => field).sort());
+  for (const [line, field] of floor) {
+    const without = validate(t, EXAMPLES.get(1).replace(line, ""), 1);
+    assert.equal(without.status, 1, `level 1 passes without ${field}`);
+  }
   assert.deepEqual(added(2), required(2).sort());
   assert.deepEqual(added(3), required(3).filter((f) => !required(2).includes(f)).sort());
 });
 
 test("citations and relationships change no level", (t) => {
-  const extra = "citations:\n  - '@type': Citation\n    citationType: documentation\n    citationRole: source\n    title: A page\n    url: https://example.com/\nrelationships:\n  - type: relates-to\n    target: /semantic/policy.md\n---\n";
+  // The block that the skill itself shows.
+  const extra = `${/^citations:\n[\s\S]*?(?=```)/m.exec(SKILL)[0]}---\n`;
   for (const [level, yaml] of EXAMPLES) {
     const more = yaml.replace(/---\n$/, extra);
     assert.notEqual(more, yaml);

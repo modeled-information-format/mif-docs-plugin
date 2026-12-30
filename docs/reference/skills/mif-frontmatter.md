@@ -2,7 +2,7 @@
 id: 776e28a8-7fd8-5a5d-b477-efde9b5358cc
 type: semantic
 created: '2026-06-30T12:00:00Z'
-modified: '2026-06-30T12:00:00Z'
+modified: '2026-12-30T12:00:00Z'
 namespace: reference/skills
 title: 'Skill reference: mif-frontmatter'
 tags:
@@ -149,8 +149,8 @@ fabricates an audit trail. The cost is minimal: the floor is a handful of fields
 
 ## Example
 
-A how-to guide begins life with an L1 block — `id`, `type: procedural`, and
-`created` — enough for the round-trip to pass. As the guide matures, the author
+A reference page begins life with an L1 block — `id`, `type: semantic`, and
+`created` — enough for the round-trip to pass. As the page matures, the author
 adds `namespace`, `modified`, and `temporal` to reach L2, then `provenance` and
 `temporal.validFrom` to reach L3, at which point [mif-validate](../mif-validate/)
 confirms the document is conformant at the claimed level. `citations` and
