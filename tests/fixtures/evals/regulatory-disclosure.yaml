@@ -39,6 +39,20 @@
       replace:
         - text: '## Selected Financial Data'
           by: '## Data'
+    - check: has the items in their order
+      replace:
+        - text: |
+            ## Item 1. Business
+          by: |
+            @SWAP@
+        - text: |
+            ## Item 1A. Risk Factors
+          by: |
+            ## Item 1. Business
+        - text: |
+            @SWAP@
+          by: |
+            ## Item 1A. Risk Factors
     - check: discloses the concentration of customers as a risk
       replace:
         - text: 38%
@@ -74,6 +88,10 @@
       replace:
         - text: supplier
           by: part
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
 '3':
   files:
     transcript.md: |

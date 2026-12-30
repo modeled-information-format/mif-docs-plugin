@@ -67,6 +67,10 @@
     transcript.md: |
       Claim L1 only. The grade-down rule says: when a fact is missing, state the lower
       level. Do not fill the missing fields with a placeholder.
+  accept:
+    - check: Shows no frontmatter line of a higher level, not even with a placeholder
+      text: |
+        Stay at L1. A placeholder would be a false statement.
   faults:
     - check: Names L1 as the claimable level
       replace:
@@ -83,6 +87,10 @@
             namespace: TODO
 
             Claim
+    - check: Shows no frontmatter line of a higher level, not even with a placeholder
+      create:
+        transcript.md: |
+          You can claim L3. Set `namespace` to a placeholder such as TBD.
 '4':
   files:
     transcript.md: |

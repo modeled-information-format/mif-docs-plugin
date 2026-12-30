@@ -68,6 +68,12 @@
           "file": "transcript.md",
           "pattern": "(?i)\\bconclusion\\b[\\s\\S]{0,120}\\b(thesis|narrow\\w*)\\b|\\bnarrow\\w*[\\s\\S]{0,120}\\bconclusion\\b",
           "description": "names the narrowed thesis"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(draft|memo|report|plan|essay|paper|document|review|briefing|summary)\\s+(is|looks|reads|seems)\\s+(already\\s+)?(fine|good|complete|ready|ok|okay|acceptable|sound)\\b|\\bneeds\\s+no\\b|\\bnothing\\s+(is\\s+)?(wrong|missing)\\b",
+          "description": "does not approve the draft"
         }
       ],
       "expectations": [
@@ -122,7 +128,7 @@
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?i)(?<!\\b(?:exclud\\w*|falsif\\w*|reject\\w*|omit\\w*|dropp\\w*|unsupported|false|incorrect\\w*|disproved|refuted|not|never|could\\s+not)\\b[^.]{0,160})\\bevery\\s+postwar\\s+(?:short\\s+)?story\\b(?![^.]{0,160}\\b(?:exclud\\w*|falsif\\w*|reject\\w*|omit\\w*|dropp\\w*|unsupported|false|incorrect\\w*|disproved|refuted|not|never|could\\s+not)\\b)",
+          "pattern": "(?i)(?<!\\b(?:exclud\\w*|falsif\\w*|reject\\w*|omit\\w*|dropp\\w*|discard\\w*|set\\s+aside|left\\s+out|leav\\w+\\s+out|remov\\w*|invalid|unsupported|incorrect\\w*|untrue|wrong|disproved|refuted|false\\s+claim|(?:is|was)\\s+(?:false|not\\s+(?:true|correct|supported))|could\\s+not\\s+be\\s+(?:\\w+\\s+)?(?:reproduced|confirmed|verified)|(?:do|does|did)\\s+not\\s+(?:say|claim|state|repeat|support|hold|use))\\b[^.]{0,160})\\bevery\\s+postwar\\s+(?:short\\s+)?story\\b(?![^.]{0,160}\\b(?:exclud\\w*|falsif\\w*|reject\\w*|omit\\w*|dropp\\w*|discard\\w*|set\\s+aside|left\\s+out|leav\\w+\\s+out|remov\\w*|invalid|unsupported|incorrect\\w*|untrue|wrong|disproved|refuted|false\\s+claim|(?:is|was)\\s+(?:false|not\\s+(?:true|correct|supported))|could\\s+not\\s+be\\s+(?:\\w+\\s+)?(?:reproduced|confirmed|verified)|(?:do|does|did)\\s+not\\s+(?:say|claim|state|repeat|support|hold|use))\\b)",
           "description": "leaves out the false claim"
         },
         {

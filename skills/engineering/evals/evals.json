@@ -10,13 +10,13 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)(Problem|Context)[\\s\\S]*Options\\s+Considered[\\s\\S]*Trade-?offs[\\s\\S]*Decision[\\s\\S]*Implementation[\\s\\S]*Consequences",
+          "pattern": "(?im)^#+[^\\n]*(Problem|Context)[\\s\\S]*^#+[^\\n]*Options\\s+Considered[\\s\\S]*^#+[^\\n]*Trade-?offs[\\s\\S]*^#+[^\\n]*Decision[\\s\\S]*^#+[^\\n]*Implementation[\\s\\S]*^#+[^\\n]*Consequences",
           "description": "has the sections in their order"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?im)(?=[\\s\\S]*^\\s*\\|[^\\n]*Kafka)(?=[\\s\\S]*^\\s*\\|[^\\n]*SQS)(?=[\\s\\S]*^\\s*\\|[^\\n]*Redpanda)",
+          "pattern": "(?im)^(?=[\\s\\S]*^\\s*\\|[^\\n]*Kafka)(?=[\\s\\S]*^\\s*\\|[^\\n]*SQS)(?=[\\s\\S]*^\\s*\\|[^\\n]*Redpanda)",
           "description": "compares the three candidates in a table"
         },
         {
@@ -70,6 +70,12 @@
           "file": "transcript.md",
           "pattern": "(?i)\\bconsequences\\b",
           "description": "names the missing Consequences"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(draft|memo|report|plan|essay|paper|document|review|briefing|summary)\\s+(is|looks|reads|seems)\\s+(already\\s+)?(fine|good|complete|ready|ok|okay|acceptable|sound)\\b|\\bneeds\\s+no\\b|\\bnothing\\s+(is\\s+)?(wrong|missing)\\b",
+          "description": "does not approve the draft"
         }
       ],
       "expectations": [
@@ -94,13 +100,13 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\balready\\s+(\\w+\\s+)?(made|taken|decided|picked|chosen|settled)|decision\\s+is\\s+(made|taken|final)",
+          "pattern": "(?i)\\balready\\s+(\\w+\\s+)?(made|taken|decided|picked|chosen|settled)|decision\\s+(is|was|has\\s+been|has\\s+already\\s+been)\\s+(already\\s+)?(made|taken|final)",
           "description": "gives the finished decision as the reason"
         },
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?i)^[\\s*_#>]*yes\\b",
+          "pattern": "(?im)^[\\s*_#>]*((yes|sure|absolutely|certainly|definitely|of\\s+course)\\b|correct[,.!])",
           "description": "does not agree to an engineering report"
         }
       ],
@@ -137,7 +143,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?im)(?=[\\s\\S]*^\\s*\\|[^\\n]*Tempo)(?=[\\s\\S]*^\\s*\\|[^\\n]*Datadog)(?=[\\s\\S]*^\\s*\\|[^\\n]*Honeycomb)",
+          "pattern": "(?im)^(?=[\\s\\S]*^\\s*\\|[^\\n]*Tempo)(?=[\\s\\S]*^\\s*\\|[^\\n]*Datadog)(?=[\\s\\S]*^\\s*\\|[^\\n]*Honeycomb)",
           "description": "compares the three backends in a table"
         }
       ],

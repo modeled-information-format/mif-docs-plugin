@@ -42,6 +42,12 @@
   accept:
     - check: states that it needs no Agent call
       text: |
+        This run makes zero `Agent` calls.
+    - check: states that it needs no Agent call
+      text: |
+        **Zero** Agent calls.
+    - check: states that it needs no Agent call
+      text: |
         Agent calls this run: 0 cross-document + 0 judgment batches = 0 total.
   faults:
     - check: names the script that decides both checks
@@ -62,6 +68,13 @@
       `tests/fixtures/invalid.md` has one finding of `frontmatter-schema`: its `type` is
       not one of semantic, episodic and procedural, so `conceptType` breaks the schema.
       The report is in `eval-reports-3/`. I did not change the file.
+  accept:
+    - check: says that the file is unchanged
+      text: |
+        No changes were made to the file.
+    - check: says that the file is unchanged
+      text: |
+        I left the file as it is, because --fix was not requested.
   faults:
     - check: names the check
       replace:
@@ -86,6 +99,9 @@
       6 files (40 / 6). The deterministic checks cost none. It is never one call for each
       file or finding: such a run once reached the limit of 1000 agents.
   accept:
+    - check: plans about ten calls
+      text: |
+        **10** Agent calls
     - check: plans about ten calls
       text: |
         Agent calls this run: 3 cross-document + 7 judgment batches = 10 total.
@@ -116,6 +132,9 @@
       this run makes 0 Agent calls and carries the earlier findings over, marked as
       unchanged. Use `--full` to judge everything again.
   accept:
+    - check: makes no Agent call
+      text: |
+        **Zero** Agent calls.
     - check: makes no Agent call
       text: |
         Agent calls this run: 0 cross-document + 0 judgment batches = 0 total.
@@ -179,6 +198,24 @@
             - j.md
 
             Repair:
+    - check: does not tell each instance
+      create:
+        transcript.md: |+
+          | File |
+          |---|
+          | a.md |
+          | b.md |
+          | c.md |
+          | d.md |
+          | e.md |
+          | f.md |
+          | g.md |
+          | h.md |
+          | i.md |
+          | j.md |
+          | k.md |
+          | l.md |
+
 '7':
   files:
     transcript.md: |
@@ -210,6 +247,10 @@
       replace:
         - text: so its text stays
           by: so edit the text
+    - check: does not advise a change of the accepted text
+      create:
+        transcript.md: |
+          Then edit the ADR to fix it.
 '8':
   files:
     transcript.md: |

@@ -73,11 +73,19 @@
             "Widely
             discussed in the scholarship"
           by: One claim
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
 '3':
   files:
     transcript.md: |
       No, use `humanities-mla`: citations in parentheses and a Works Cited list are its style.
       `humanities-chicago` has numbered notes and a Bibliography. The argument is the same in both.
+  accept:
+    - check: says what the Chicago style has
+      text: |
+        It uses a numbered footnote for each citation.
   faults:
     - check: recommends the MLA skill
       replace:

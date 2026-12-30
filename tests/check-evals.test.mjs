@@ -5,7 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,10 +17,13 @@ const SAMPLES = join(ROOT, "tests", "fixtures", "evals");
 const SKILLS = readdirSync(join(ROOT, "skills"), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
 const TEMPLATES = join(ROOT, "skills", "business-process", "templates");
 
-// Without its file, a skill has no samples, and the tests below say so.
+// A file that is missing or cannot be read gives no samples; the tests below say so.
 function samplesOf(skill) {
-  const path = join(SAMPLES, `${skill}.yaml`);
-  return existsSync(path) ? load(readFileSync(path, "utf8")) : {};
+  try {
+    return load(readFileSync(join(SAMPLES, `${skill}.yaml`), "utf8")) ?? {};
+  } catch {
+    return {};
+  }
 }
 
 function folder(t) {
@@ -63,6 +66,7 @@ for (const skill of SKILLS) {
   const evals = readEvals(ROOT, skill);
 
   test(`${skill}: each eval has checks with names of their own, and a sample`, () => {
+    assert.doesNotThrow(() => load(readFileSync(join(SAMPLES, `${skill}.yaml`), "utf8")));
     assert.deepEqual(Object.keys(samples).sort(), evals.map((e) => String(e.id)).sort());
     for (const one of evals) {
       const names = (one.deterministic_checks ?? []).map((c) => c.description);

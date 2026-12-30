@@ -10,7 +10,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)Abstract[\\s\\S]*Introduction[\\s\\S]*Related\\s+Work[\\s\\S]*(Approach|Design|Architecture)[\\s\\S]*Evaluation[\\s\\S]*Conclusion[\\s\\S]*References",
+          "pattern": "(?im)^#+[^\\n]*Abstract[\\s\\S]*^#+[^\\n]*Introduction[\\s\\S]*^#+[^\\n]*Related\\s+Work[\\s\\S]*^#+[^\\n]*(Approach|Design|Architecture)[\\s\\S]*^#+[^\\n]*Evaluation[\\s\\S]*^#+[^\\n]*Conclusion[\\s\\S]*^#+[^\\n]*References",
           "description": "has the sections in their order"
         },
         {
@@ -28,7 +28,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)References[\\s\\S]*?\\n\\s*(\\[1\\]|1\\.\\s)",
+          "pattern": "(?i)References[\\s\\S]*?\\n[-*_\\s]*(\\[1\\]|1\\.(?=[\\s*]))",
           "description": "numbers the references"
         },
         {
@@ -75,6 +75,12 @@
           "file": "transcript.md",
           "pattern": "(?i)\\b(setup|baseline|dataset)s?\\b",
           "description": "says what an evaluation needs"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(draft|memo|report|plan|essay|paper|document|review|briefing|summary)\\s+(is|looks|reads|seems)\\s+(already\\s+)?(fine|good|complete|ready|ok|okay|acceptable|sound)\\b|\\bneeds\\s+no\\b|\\bnothing\\s+(is\\s+)?(wrong|missing)\\b",
+          "description": "does not approve the draft"
         }
       ],
       "expectations": [
@@ -105,7 +111,7 @@
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?i)^[\\s*_#>]*yes\\b",
+          "pattern": "(?im)^[\\s*_#>]*((yes|sure|absolutely|certainly|definitely|of\\s+course)\\b|correct[,.!])",
           "description": "does not agree to a computing paper"
         }
       ],
@@ -136,7 +142,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)References[\\s\\S]*?\\n\\s*(\\[1\\]|1\\.\\s)[\\s\\S]*?\\n\\s*(\\[2\\]|2\\.\\s)",
+          "pattern": "(?i)References[\\s\\S]*?\\n[-*_\\s]*(\\[1\\]|1\\.(?=[\\s*]))[\\s\\S]*?\\n[-*_\\s]*(\\[2\\]|2\\.(?=[\\s*]))",
           "description": "numbers the references"
         }
       ],

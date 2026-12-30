@@ -103,13 +103,13 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\b(off|disabled)\\s+(by\\s+default|until)|by\\s+default[^.]{0,20}\\b(off|disabled)|\\bopt-in\\b",
+          "pattern": "(?i)\\b(off|disabled)([\\s-]+by[\\s-]+default|\\s+until)|by\\s+default[^.]{0,20}\\b(off|disabled)|\\bopt-in\\b",
           "description": "says that both are off by default"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?is)disabl\\w*.{0,60}\\bwins\\b|\\bwins\\b.{0,60}disabl",
+          "pattern": "(?is)\\bdisabl\\w*.{0,60}\\b(wins?|overrides?|takes\\s+precedence|beats|prevails|trumps)\\b|\\b(wins?|overrides?|precedence|beats|prevails|trumps)\\b.{0,60}\\bdisabl",
           "description": "says that switching it off wins at every scope"
         },
         {

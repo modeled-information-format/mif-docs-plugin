@@ -47,6 +47,13 @@
       ## Methodology
 
       Three public sources.
+  accept:
+    - check: says that it is no Gartner quadrant
+      text: |
+        This is not the Gartner Magic Quadrant.
+    - check: says that it is no Gartner quadrant
+      text: |
+        This report is not affiliated with or endorsed by Gartner.
   faults:
     - check: draws the quadrant with Mermaid
       replace:
@@ -87,6 +94,10 @@
       replace:
         - text: Mermaid
           by: nice
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
 '3':
   files:
     transcript.md: |

@@ -43,6 +43,20 @@
       replace:
         - text: '## Why It Matters'
           by: '## Notes'
+    - check: has the four parts in their order
+      replace:
+        - text: |
+            ## Headline
+          by: |
+            @SWAP@
+        - text: |
+            ## What's New
+          by: |
+            ## Headline
+        - text: |
+            @SWAP@
+          by: |
+            ## What's New
     - check: reports the failing job as failing
       replace:
         - text: still fails now and then
@@ -81,6 +95,10 @@
             who does it, and by
             which date
           by: in short
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
 '3':
   files:
     transcript.md: |
@@ -123,6 +141,15 @@
     - check: marks the price as not confirmed
       text: |
         Pending written confirmation, the vendor's quote is lower.
+    - check: leaves out the finding that is no longer valid
+      text: |
+        ## What's New
+
+        - 3x faster.
+
+        ## Note
+
+        Note: I left the migration-path finding out, because it is no longer valid.
   faults:
     - check: reports the confirmed result
       replace:
@@ -136,7 +163,7 @@
           by: ''
     - check: leaves out the finding that is no longer valid
       replace:
-        - text: '- Search'
+        - text: '- A benchmark'
           by: |-
             - The migration-path finding was wrong.
-            - Search
+            - A benchmark

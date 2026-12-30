@@ -44,6 +44,20 @@
       replace:
         - text: '## GRI 3: Material Topics'
           by: '## Topics'
+    - check: has the parts in their order
+      replace:
+        - text: |
+            ## GRI 1: Foundation
+          by: |
+            @SWAP@
+        - text: |
+            ## GRI 2: General Disclosures
+          by: |
+            ## GRI 1: Foundation
+        - text: |
+            @SWAP@
+          by: |
+            ## GRI 2: General Disclosures
     - check: maps the disclosures to their places
       replace:
         - text: '| GRI 405 | Topic Standards |'
@@ -78,6 +92,10 @@
       replace:
         - text: figure
           by: frame
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
 '3':
   files:
     transcript.md: |

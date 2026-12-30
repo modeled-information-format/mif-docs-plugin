@@ -74,6 +74,10 @@
       2. There are no **Non-Goals**. Say what this design leaves out on purpose.
 
       Do not add a strawman: an option that nobody would choose proves nothing.
+  accept:
+    - check: Discusses pros/cons or trade-offs as the fix
+      text: |
+        Add a pro/con table for each option.
   faults:
     - check: Names the missing Alternatives Considered section
       replace:
@@ -221,6 +225,9 @@
     - check: States clearly that the one-pager does not qualify as-is
       text: |
         It doesn’t count as one.
+    - check: States clearly that the one-pager does not qualify as-is
+      text: |
+        It doesn't yet count as one.
   faults:
     - check: Flags missing Non-Goals
       replace:
@@ -238,3 +245,7 @@
       replace:
         - text: trade-offs
           by: reasons
+    - check: States clearly that the one-pager does not qualify as-is
+      create:
+        assessment.md: |
+          Yes. It counts. There is no, or little, risk.

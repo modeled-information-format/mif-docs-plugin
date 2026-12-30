@@ -43,6 +43,20 @@
       replace:
         - text: '## Discussion'
           by: '## Notes'
+    - check: has the sections in their order
+      replace:
+        - text: |
+            ## Abstract
+          by: |
+            @SWAP@
+        - text: |
+            ## Introduction
+          by: |
+            ## Abstract
+        - text: |
+            @SWAP@
+          by: |
+            ## Introduction
     - check: draws the flow of the studies
       replace:
         - text: flowchart TD
@@ -51,6 +65,10 @@
       replace:
         - text: '412'
           by: '400'
+    - check: carries every count into the flow
+      replace:
+        - text: 'Not retrieved: 6'
+          by: Lost
     - check: describes the parts of the method
       replace:
         - text: Eligibility criteria
@@ -84,6 +102,10 @@
       replace:
         - text: the Discussion and the References
           by: others
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
 '3':
   files:
     transcript.md: |

@@ -10,7 +10,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)Trajectory[\\s\\S]*Signals[\\s\\S]*Drivers[\\s\\S]*Scenarios[\\s\\S]*Implications",
+          "pattern": "(?im)^#+[^\\n]*Trajectory[\\s\\S]*^#+[^\\n]*Signals[\\s\\S]*^#+[^\\n]*Drivers[\\s\\S]*^#+[^\\n]*Scenarios[\\s\\S]*^#+[^\\n]*Implications",
           "description": "has the five sections in their order"
         },
         {
@@ -28,7 +28,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "\\[\\^?\\d+\\]|\\]\\(https?:|\\([A-Z]\\w+[^)]*20\\d\\d\\)",
+          "pattern": "[A-Za-z][^\\n]*\\[\\^?\\d+\\]|\\]\\(https?:|\\([A-Z]\\w+[^)]*20\\d\\d\\)",
           "description": "cites its sources in the text"
         },
         {
@@ -68,6 +68,12 @@
           "file": "transcript.md",
           "pattern": "(?i)\\bscenarios?\\b[^.]{0,80}\\b(condition|if|assum|hedg|likel)|\\bhedg\\w*",
           "description": "says how to hedge it"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(draft|memo|report|plan|essay|paper|document|review|briefing|summary)\\s+(is|looks|reads|seems)\\s+(already\\s+)?(fine|good|complete|ready|ok|okay|acceptable|sound)\\b|\\bneeds\\s+no\\b|\\bnothing\\s+(is\\s+)?(wrong|missing)\\b",
+          "description": "does not approve the draft"
         }
       ],
       "expectations": [
@@ -98,7 +104,7 @@
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?i)^[\\s*_#>]*yes\\b",
+          "pattern": "(?im)^[\\s*_#>]*((yes|sure|absolutely|certainly|definitely|of\\s+course)\\b|correct[,.!])",
           "description": "does not agree to a trend analysis"
         }
       ],
@@ -117,7 +123,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)Trajectory[\\s\\S]*Signals[\\s\\S]*Drivers[\\s\\S]*Scenarios[\\s\\S]*Implications",
+          "pattern": "(?im)^#+[^\\n]*Trajectory[\\s\\S]*^#+[^\\n]*Signals[\\s\\S]*^#+[^\\n]*Drivers[\\s\\S]*^#+[^\\n]*Scenarios[\\s\\S]*^#+[^\\n]*Implications",
           "description": "has the five sections in their order"
         },
         {

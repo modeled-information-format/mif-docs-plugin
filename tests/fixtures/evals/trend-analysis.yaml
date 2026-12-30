@@ -35,12 +35,27 @@
 
       Watch the licenses.
 
-      [1] https://example.com/a [2] https://example.com/b
+      [1] https://example.com/a
+      [2] https://example.com/b
   faults:
     - check: has the five sections in their order
       replace:
         - text: '## Signals'
           by: '## Notes'
+    - check: has the five sections in their order
+      replace:
+        - text: |
+            ## Trajectory
+          by: |
+            @SWAP@
+        - text: |
+            ## Signals
+          by: |
+            ## Trajectory
+        - text: |
+            @SWAP@
+          by: |
+            ## Signals
     - check: has a Mermaid diagram
       replace:
         - text: '```mermaid'
@@ -51,10 +66,10 @@
           by: now
     - check: cites its sources in the text
       replace:
-        - text: '[1]'
-          by: ''
-        - text: '[2]'
-          by: ''
+        - text: grows [1]
+          by: grows
+        - text: offers [2]
+          by: offers
     - check: has MIF frontmatter with type semantic
       replace:
         - text: 'type: semantic'
@@ -79,6 +94,10 @@
       replace:
         - text: as a scenario with its conditions
           by: again
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
 '3':
   files:
     transcript.md: |
@@ -138,6 +157,20 @@
       replace:
         - text: '## Scenarios'
           by: '## Notes'
+    - check: has the five sections in their order
+      replace:
+        - text: |
+            ## Trajectory
+          by: |
+            @SWAP@
+        - text: |
+            ## Signals
+          by: |
+            ## Trajectory
+        - text: |
+            @SWAP@
+          by: |
+            ## Signals
     - check: adds the scan of the surroundings
       replace:
         - text: STEEP

@@ -69,6 +69,20 @@
       replace:
         - text: '## Operations Plan'
           by: '## Work'
+    - check: has the sections in their order
+      replace:
+        - text: |
+            ## Executive Summary
+          by: |
+            @SWAP@
+        - text: |
+            ## Company Description
+          by: |
+            ## Executive Summary
+        - text: |
+            @SWAP@
+          by: |
+            ## Company Description
     - check: states the amount of the loan in the request
       replace:
         - text: $150,000 for
@@ -104,6 +118,10 @@
       replace:
         - text: lender
           by: reader
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
 '3':
   files:
     transcript.md: |
@@ -164,6 +182,10 @@
       replace:
         - text: Write a `business-plan`.
           by: ''
+    - check: recommends the business plan
+      create:
+        transcript.md: |
+          Do not use business-plan. Use market-research-report, with a Market Analysis section.
     - check: places the market study
       replace:
         - text: market-research-report

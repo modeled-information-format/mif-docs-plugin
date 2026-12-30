@@ -55,6 +55,20 @@
       replace:
         - text: '## Consequences'
           by: '## End'
+    - check: has the sections in their order
+      replace:
+        - text: |
+            ## Problem / Context
+          by: |
+            @SWAP@
+        - text: |
+            ## Options Considered
+          by: |
+            ## Problem / Context
+        - text: |
+            @SWAP@
+          by: |
+            ## Options Considered
     - check: compares the three candidates in a table
       replace:
         - text: '| SQS FIFO |'
@@ -96,11 +110,19 @@
       replace:
         - text: Consequences
           by: More
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
 '3':
   files:
     transcript.md: |
       No, write an ADR with the `adr` skill. The decision is made, and you only need it on
       record. An engineering report compares options to reach a decision.
+  accept:
+    - check: gives the finished decision as the reason
+      text: |
+        The decision has been made.
   faults:
     - check: recommends an ADR
       replace:

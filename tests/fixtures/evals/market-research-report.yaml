@@ -33,12 +33,32 @@
   accept:
     - check: discloses the dates of the fieldwork
       text: |
+        Fieldwork ran online from April 2 to 19, 2026.
+    - check: discloses the dates of the fieldwork
+      text: |
+        from 2 to 19 April 2026
+    - check: discloses the dates of the fieldwork
+      text: |
         Online fieldwork, April 2–19, 2026
   faults:
     - check: has the sections in their order
       replace:
         - text: '## Technical Appendix'
           by: '## End'
+    - check: has the sections in their order
+      replace:
+        - text: |
+            ## Background & Objectives
+          by: |
+            @SWAP@
+        - text: |
+            ## Methodology
+          by: |
+            ## Background & Objectives
+        - text: |
+            @SWAP@
+          by: |
+            ## Methodology
     - check: discloses the sample
       replace:
         - text: n=620
@@ -76,6 +96,10 @@
       replace:
         - text: Technical Appendix
           by: end
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
 '3':
   files:
     transcript.md: |

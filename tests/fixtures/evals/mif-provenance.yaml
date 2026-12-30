@@ -73,8 +73,14 @@
   accept:
     - check: says that both are off by default
       text: |
+        Both are off-by-default.
+    - check: says that both are off by default
+      text: |
         Both are off
         by default.
+    - check: says that switching it off wins at every scope
+      text: |
+        An explicit disable at any scope overrides every enable.
     - check: says that switching it off wins at every scope
       text: |
         A disable in any scope

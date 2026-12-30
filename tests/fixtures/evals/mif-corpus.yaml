@@ -94,6 +94,9 @@
   accept:
     - check: gives the number of documents
       text: |
+        The corpus holds 52 MIF documents.
+    - check: gives the number of documents
+      text: |
         Documents: 42
     - check: gives the dimension of the embeddings
       text: |

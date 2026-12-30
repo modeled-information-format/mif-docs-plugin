@@ -25,11 +25,29 @@
       ## Risks & Caveats
 
       Gaps in data governance blocked 31% of rollouts (Forrester).
+  accept:
+    - check: asks for the decision on the budget
+      text: |
+        approve the $5,000,000 budget
   faults:
     - check: has the four parts, with the conclusion first
       replace:
         - text: '## BLUF'
           by: '## Background'
+    - check: has the four parts, with the conclusion first
+      replace:
+        - text: |
+            ## BLUF
+          by: |
+            @SWAP@
+        - text: |
+            ## Key Findings
+          by: |
+            ## BLUF
+        - text: |
+            @SWAP@
+          by: |
+            ## Key Findings
     - check: asks for the decision on the budget
       replace:
         - text: $5M
@@ -77,11 +95,22 @@
       replace:
         - text: recommendation
           by: end
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
 '3':
   files:
     transcript.md: |
       No. Write the study as a `market-research-report`: sampling, fieldwork and the appendix
       belong there. `exec-summary` gives you only the one or two pages in front of it.
+  accept:
+    - check: says how short the summary is
+      text: |
+        It runs one to two pages.
+    - check: says how short the summary is
+      text: |
+        a 1-2-page BLUF
   faults:
     - check: recommends the market study for the whole
       replace:
@@ -122,10 +151,38 @@
       replace:
         - text: '## BLUF'
           by: '## Intro'
+    - check: starts with the conclusion and the findings
+      replace:
+        - text: |
+            ## BLUF
+          by: |
+            @SWAP@
+        - text: |
+            ## Key Findings
+          by: |
+            ## BLUF
+        - text: |
+            @SWAP@
+          by: |
+            ## Key Findings
     - check: adds the three parts of PTES
       replace:
         - text: '## Risk Profile'
           by: '## Notes'
+    - check: adds the three parts of PTES
+      replace:
+        - text: |
+            ## Posture
+          by: |
+            @SWAP@
+        - text: |
+            ## Risk Profile
+          by: |
+            ## Posture
+        - text: |
+            @SWAP@
+          by: |
+            ## Risk Profile
     - check: names the open admin panel
       replace:
         - text: admin panel

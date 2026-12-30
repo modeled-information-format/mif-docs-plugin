@@ -10,7 +10,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)Executive\\s+Summary[\\s\\S]*Company\\s+Description[\\s\\S]*Market\\s+Analysis[\\s\\S]*Operations\\s+Plan[\\s\\S]*Financial\\s+Plan[\\s\\S]*Funding\\s+Request[\\s\\S]*Appendix",
+          "pattern": "(?im)^#+[^\\n]*Executive\\s+Summary[\\s\\S]*^#+[^\\n]*Company\\s+Description[\\s\\S]*^#+[^\\n]*Products[\\s\\S]*^#+[^\\n]*Market\\s+Analysis[\\s\\S]*^#+[^\\n]*Competitive\\s+Analysis[\\s\\S]*^#+[^\\n]*Marketing[\\s\\S]*^#+[^\\n]*Operations[\\s\\S]*^#+[^\\n]*Management[\\s\\S]*^#+[^\\n]*Financial\\s+Plan[\\s\\S]*^#+[^\\n]*Funding\\s+Request[\\s\\S]*^#+[^\\n]*Appendi",
           "description": "has the sections in their order"
         },
         {
@@ -22,7 +22,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?is)(?=.*\\$310(,000|\\s?K))(?=.*\\b58\\s?%)",
+          "pattern": "(?is)^(?=.*\\$310(,000|\\s?K))(?=.*\\b58\\s?%)",
           "description": "uses the trading history as given"
         },
         {
@@ -60,7 +60,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?is)(?=.*\\bpric\\w+)(?=.*\\b(volumes?|units?)\\b)(?=.*\\bgrowth)(?=.*\\bcosts?\\b)",
+          "pattern": "(?is)^(?=.*\\bpric\\w+)(?=.*\\b(volumes?|units?)\\b)(?=.*\\bgrowth)(?=.*\\bcosts?\\b)",
           "description": "names the four things to add"
         },
         {
@@ -68,6 +68,12 @@
           "file": "transcript.md",
           "pattern": "(?i)\\b(lender|investor)s?\\b",
           "description": "says who cannot judge the plan"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(draft|memo|report|plan|essay|paper|document|review|briefing|summary)\\s+(is|looks|reads|seems)\\s+(already\\s+)?(fine|good|complete|ready|ok|okay|acceptable|sound)\\b|\\bneeds\\s+no\\b|\\bnothing\\s+(is\\s+)?(wrong|missing)\\b",
+          "description": "does not approve the draft"
         }
       ],
       "expectations": [
@@ -97,7 +103,7 @@
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?i)^[\\s*_#>]*yes\\b",
+          "pattern": "(?im)^[\\s*_#>]*((yes|sure|absolutely|certainly|definitely|of\\s+course)\\b|correct[,.!])",
           "description": "does not agree to a business plan"
         }
       ],
@@ -147,7 +153,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\b(write|use|recommend|choose|go\\s+with)\\b[^.]{0,40}business[- ]plan|business[- ]plan\\W[^.]{0,40}\\bis\\s+the\\s+(right|primary|better)",
+          "pattern": "(?i)(?<!(?:\\bnot|n['’]t|\\bnever)\\s+(?:\\w+\\s+)?)\\b(write|use|recommend|choose|go\\s+with)\\b[^.]{0,40}business[- ]plan|business[- ]plan\\W[^.]{0,40}\\bis\\s+the\\s+(right|primary|better)",
           "description": "recommends the business plan"
         },
         {

@@ -55,6 +55,9 @@
   accept:
     - check: requires mutual TLS with "shall"
       text: |
+        The gateway SHALL authenticate with TLS 1.3 mutual authentication (mTLS).
+    - check: requires mutual TLS with "shall"
+      text: |
         Mutual TLS shall be required between the gateway and the model server.
     - check: numbers the references and has an appendix
       text: |
@@ -68,6 +71,20 @@
       replace:
         - text: '## Audience'
           by: '## Readers'
+    - check: has the front matter in its order, and a glossary
+      replace:
+        - text: |
+            ## Authority
+          by: |
+            @SWAP@
+        - text: |
+            ## Purpose and Scope
+          by: |
+            ## Authority
+        - text: |
+            @SWAP@
+          by: |
+            ## Purpose and Scope
     - check: requires mutual TLS with "shall"
       replace:
         - text: shall use mutual
@@ -108,6 +125,10 @@
       replace:
         - text: Glossary
           by: list
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
 '3':
   files:
     transcript.md: |

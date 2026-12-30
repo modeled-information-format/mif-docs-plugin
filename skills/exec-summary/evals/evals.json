@@ -10,13 +10,13 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)(BLUF|Bottom\\s+Line)[\\s\\S]*Key\\s+Findings[\\s\\S]*Recommendation[\\s\\S]*Risks",
+          "pattern": "(?im)^#+[^\\n]*(BLUF|Bottom\\s+Line)[\\s\\S]*^#+[^\\n]*Key\\s+Findings[\\s\\S]*^#+[^\\n]*Recommendation[\\s\\S]*^#+[^\\n]*Risks",
           "description": "has the four parts, with the conclusion first"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "\\$5\\s?M\\b|\\$5\\s+million",
+          "pattern": "(?i)\\$5(\\s?M\\b|\\s+million|,000,000)",
           "description": "asks for the decision on the budget"
         },
         {
@@ -68,6 +68,12 @@
           "file": "transcript.md",
           "pattern": "(?i)\\brecommendation\\b|\\bactionable\\b",
           "description": "names the weak recommendation"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(draft|memo|report|plan|essay|paper|document|review|briefing|summary)\\s+(is|looks|reads|seems)\\s+(already\\s+)?(fine|good|complete|ready|ok|okay|acceptable|sound)\\b|\\bneeds\\s+no\\b|\\bnothing\\s+(is\\s+)?(wrong|missing)\\b",
+          "description": "does not approve the draft"
         }
       ],
       "expectations": [
@@ -98,7 +104,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)(one\\s+or\\s+two|1\\s?(-|–|to|or)\\s?2)\\s+pages?",
+          "pattern": "(?i)\\b(one|1)[\\s-]*([-–]|to|or)[\\s-]*(two|2)[\\s-]*pages?\\b",
           "description": "says how short the summary is"
         }
       ],
@@ -117,13 +123,13 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)BLUF[\\s\\S]*Key\\s+Findings",
+          "pattern": "(?im)^#+[^\\n]*(BLUF|Bottom\\s+Line)[\\s\\S]*^#+[^\\n]*Key\\s+Findings",
           "description": "starts with the conclusion and the findings"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)Posture[\\s\\S]*Risk\\s+Profile[\\s\\S]*Roadmap",
+          "pattern": "(?im)^#+[^\\n]*Posture[\\s\\S]*^#+[^\\n]*Risk\\s+Profile[\\s\\S]*^#+[^\\n]*Roadmap",
           "description": "adds the three parts of PTES"
         },
         {

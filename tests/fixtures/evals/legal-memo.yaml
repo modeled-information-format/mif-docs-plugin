@@ -47,6 +47,20 @@
       replace:
         - text: '## Brief Answer'
           by: '## Note'
+    - check: has the sections in their order
+      replace:
+        - text: |
+            ## Question Presented
+          by: |
+            @SWAP@
+        - text: |
+            ## Brief Answer
+          by: |
+            ## Question Presented
+        - text: |
+            @SWAP@
+          by: |
+            ## Brief Answer
     - check: divides the discussion into the four steps of IRAC
       replace:
         - text: '**Rule.**'
@@ -88,6 +102,10 @@
       replace:
         - text: authority
           by: page
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
 '3':
   files:
     transcript.md: |

@@ -125,7 +125,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\b\\d+\\s+documents|\\bdocuments?\\W{1,6}\\d+",
+          "pattern": "(?i)\\b\\d+\\s+(\\w+\\s+){0,2}documents|\\bdocuments?\\W{1,6}\\d+",
           "description": "gives the number of documents"
         },
         {

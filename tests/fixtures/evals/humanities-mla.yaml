@@ -69,6 +69,10 @@
       replace:
         - text: narrows the thesis
           by: ends
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
 '3':
   files:
     transcript.md: |

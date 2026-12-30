@@ -10,25 +10,25 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?is)(?=.*frontmatter-schema)(?=.*link-integrity)(?=.*ontology-reference)",
+          "pattern": "(?is)^(?=.*frontmatter-schema)(?=.*link-integrity)(?=.*ontology-reference)",
           "description": "lists the deterministic checks"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?is)(?=.*duplication-drift)(?=.*coverage-gaps)",
+          "pattern": "(?is)^(?=.*duplication-drift)(?=.*coverage-gaps)",
           "description": "lists the checks across documents"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?is)(?=.*editorial-voice)(?=.*accuracy-code)",
+          "pattern": "(?is)^(?=.*editorial-voice)(?=.*accuracy-code)",
           "description": "lists the checks for each file"
         },
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?is)(?=.*--checks\\b)(?=.*--fix\\b)",
+          "pattern": "(?is)^(?=.*--checks\\b)(?=.*--fix\\b)",
           "description": "lists the options"
         },
         {
@@ -64,7 +64,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\b(0|zero|no)\\s+agent\\s+calls|agent[\\s-]+calls?(\\s+this\\s+run)?\\W{1,6}(0|zero|none)\\b(?![^\\n]*=\\s*[1-9])",
+          "pattern": "(?i)\\b(0|zero|no)[\\s*_`]+agent[\\s*_`]+calls|agent[\\s*_`-]+calls?([\\s*_`]+this\\s+run)?\\W{1,6}(0|zero|none)\\b(?![^\\n]*=\\s*[1-9])",
           "description": "states that it needs no Agent call"
         }
       ],
@@ -101,7 +101,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\b(did\\s+not|not|without)\\s+(change|chang\\w+|modif\\w+|edit\\w*|fix\\w*)|unchanged",
+          "pattern": "(?i)\\b(did\\s+not|not|without)\\s+(change|chang\\w+|modif\\w+|edit\\w*|fix\\w*)|\\b(unchanged|unmodified|untouched)\\b|\\bno\\s+(changes?|edits?|fix\\w*)\\b|\\bas(\\s+it)?\\s+(is|was)\\b",
           "description": "says that the file is unchanged"
         }
       ],
@@ -120,7 +120,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\b(9|10|11)\\s+((total\\s+)?(agent\\s+)?calls|total)\\b|agent\\s+calls[^\\n]{0,120}(=|:|about|roughly|~)\\s*\\**(9|10|11)\\b",
+          "pattern": "(?i)\\b(9|10|11)[\\s*_`]+((total\\s+)?(agent[\\s*_`]+)?calls|total)\\b|agent[\\s*_`]+calls[^\\n]{0,120}(=|:|about|roughly|~)\\s*\\**(9|10|11)\\b",
           "description": "plans about ten calls"
         },
         {
@@ -157,7 +157,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\b(0|zero|no)\\s+agent\\s+calls|agent[\\s-]+calls?(\\s+this\\s+run)?\\W{1,6}(0|zero|none)\\b(?![^\\n]*=\\s*[1-9])",
+          "pattern": "(?i)\\b(0|zero|no)[\\s*_`]+agent[\\s*_`]+calls|agent[\\s*_`-]+calls?([\\s*_`]+this\\s+run)?\\W{1,6}(0|zero|none)\\b(?![^\\n]*=\\s*[1-9])",
           "description": "makes no Agent call"
         },
         {
@@ -218,7 +218,7 @@
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?m)(^\\s*(\\d+\\.|-)\\s.*\\.md.*\\n){10}",
+          "pattern": "(?m)(^\\s*(\\d+\\.|[-*|]).*\\.md.*\\n){10}",
           "description": "does not tell each instance"
         }
       ],
@@ -255,7 +255,7 @@
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?i)(?<!\\b(never|not|no|without|instead\\s+of|rather\\s+than)\\b[^.]{0,40}|n['’]t\\b[^.]{0,40})\\b(edit|rewrite|correct)\\s+the\\s+(accepted\\s+)?(text|record|body)",
+          "pattern": "(?i)(?<!\\b(never|not|no|without|instead\\s+of|rather\\s+than)\\b[^.]{0,40}|n['’]t\\b[^.]{0,40})\\b(edit|rewrite|correct|change)\\s+the\\s+(accepted\\s+)?(text|record|body|ADR|document|file|decision)\\b",
           "description": "does not advise a change of the accepted text"
         }
       ],

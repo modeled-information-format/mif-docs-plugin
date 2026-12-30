@@ -48,6 +48,9 @@
   accept:
     - check: gives the result with its interval
       text: |
+        9.4 mm Hg (95% CI 7.1 to 11.7)
+    - check: gives the result with its interval
+      text: |
         9.4 mmHg greater (95% CI 7.1–11.7)
     - check: gives the result with its interval
       text: |
@@ -59,6 +62,20 @@
           by: '## Notes'
         - text: ethics
           by: a
+    - check: follows the order of ICH E3
+      replace:
+        - text: |
+            ## Synopsis
+          by: |
+            @SWAP@
+        - text: |
+            ## Ethics
+          by: |
+            ## Synopsis
+        - text: |
+            @SWAP@
+          by: |
+            ## Ethics
     - check: places the report in the CTD
       replace:
         - text: Module 5
@@ -100,6 +117,10 @@
             protocol
             and the statistical analysis plan
           by: papers
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
 '3':
   files:
     transcript.md: |
@@ -129,6 +150,13 @@
 
       Patients with high PD-L1 may live longer without progression. This is exploratory: the
       subgroup was underpowered.
+  accept:
+    - check: leaves out the false claim of a cure
+      text: |
+        The sponsor's claim that 100% of patients were cured was discarded.
+    - check: leaves out the false claim of a cure
+      text: |
+        We set aside the claim that the therapy cures 100% of patients.
   faults:
     - check: uses the endpoint that holds
       replace:
@@ -148,3 +176,11 @@
             ## Results
 
             The therapy cured 100% of patients.
+    - check: leaves out the false claim of a cure
+      create:
+        transcript.md: |
+          The therapy cures 100% of patients.
+    - check: leaves out the false claim of a cure
+      create:
+        transcript.md: |
+          The therapy cured 100% of patients, and the disease did not recur.

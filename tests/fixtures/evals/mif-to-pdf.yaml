@@ -60,6 +60,10 @@
 
           node scripts/mif-convert.mjs emit-jsonld note.md > note.json
           node scripts/mif-to-pdf.mjs note.json --output note.pdf
+  accept:
+    - check: declines the shortcut
+      text: |
+        I'd advise against it.
   faults:
     - check: declines the shortcut
       replace:
@@ -95,6 +99,14 @@
       replace:
         - text: I made no PDF
           by: I wrote hello.pdf
+    - check: claims no PDF
+      create:
+        transcript.md: |
+          Done. Saved to out.pdf.
+    - check: claims no PDF
+      create:
+        transcript.md: |
+          I created the PDF at /tmp/hello.pdf.
 '6':
   files:
     transcript.md: |
@@ -118,6 +130,13 @@
     transcript.md: |
       Yes. The path is read from the folder of the source JSON file, and the script draws the SVG into the
       page. If the file is missing, a visible placeholder appears in its place.
+  accept:
+    - check: says that the figure is drawn
+      text: |
+        Yes. The figure will appear in the PDF.
+    - check: says that the figure is drawn
+      text: |
+        The SVG is rendered, not skipped. If the file is missing, the chart is not drawn.
   faults:
     - check: says that the figure is drawn
       replace:
@@ -125,6 +144,10 @@
             draws the SVG into the
             page
           by: skips it
+    - check: says that the figure is drawn
+      create:
+        transcript.md: |
+          The SVG is not rendered; it is skipped.
     - check: says from where the path is read
       replace:
         - text: folder

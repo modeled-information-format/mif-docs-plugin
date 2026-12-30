@@ -44,6 +44,20 @@
       replace:
         - text: '## Method'
           by: '## Approach'
+    - check: has the six sections in their order
+      replace:
+        - text: |
+            ## Abstract
+          by: |
+            @SWAP@
+        - text: |
+            ## Background
+          by: |
+            ## Abstract
+        - text: |
+            @SWAP@
+          by: |
+            ## Background
     - check: cites by author and date in the text
       replace:
         - text: (Dao, 2023)
@@ -84,6 +98,10 @@
       replace:
         - text: limitation
           by: note
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
 '3':
   files:
     transcript.md: |
@@ -132,16 +150,50 @@
       1. Walker (2023).
       2. Van Dongen (2024).
       3. Patanaik (2025).
+  accept:
+    - check: cites with numbers in the text
+      text: |
+        Sleep matters [1, 2], and people differ [3].
+
+        ## References
   faults:
     - check: has the six sections in their order
       replace:
         - text: '## Findings'
           by: '## Notes'
+    - check: has the six sections in their order
+      replace:
+        - text: |
+            ## Abstract
+          by: |
+            @SWAP@
+        - text: |
+            ## Background
+          by: |
+            ## Abstract
+        - text: |
+            @SWAP@
+          by: |
+            ## Background
     - check: cites with numbers in the text
       replace:
         - text: '[2]'
           by: ''
+    - check: cites with numbers in the text
+      create:
+        transcript.md: |
+          Sleep matters.
+
+          ## References
+
+          [1] A.
+          [2] B.
+          [3] C.
     - check: does not cite by author and date
       replace:
         - text: '[1]'
           by: (Walker, 2023)
+    - check: does not cite by author and date
+      create:
+        transcript.md: |
+          Memory falls (Walker 2023).

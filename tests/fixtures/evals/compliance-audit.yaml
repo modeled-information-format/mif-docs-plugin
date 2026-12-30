@@ -47,6 +47,20 @@
       replace:
         - text: '## Management''s Assertion'
           by: '## Notes'
+    - check: has the parts in their order
+      replace:
+        - text: |
+            ## Independent Service Auditor's Report
+          by: |
+            @SWAP@
+        - text: |
+            ## Management's Assertion
+          by: |
+            ## Independent Service Auditor's Report
+        - text: |
+            @SWAP@
+          by: |
+            ## Management's Assertion
     - check: lists the tested controls in a matrix
       replace:
         - text: '| Severity |'
@@ -80,6 +94,10 @@
       replace:
         - text: all five criteria
           by: much
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
 '3':
   files:
     transcript.md: |
@@ -98,6 +116,12 @@
       replace:
         - text: No, use
           by: Yes, use
+    - check: does not agree to a compliance audit
+      create:
+        transcript.md: |
+          ## Answer
+
+          Yes, write it as a compliance-audit.
 '4':
   files:
     transcript.md: |

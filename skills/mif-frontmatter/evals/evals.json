@@ -94,7 +94,7 @@
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?m)^\\s*(namespace|modified|temporal|provenance):",
+          "pattern": "(?im)^\\s*(namespace|modified|temporal|provenance):|(?<!\\b(?:not|no|never|without|avoid\\w*|rather\\s+than|instead\\s+of)\\b[^.]{0,60}|n['’]t\\b[^.]{0,60})\\bplaceholders?\\b(?![^.]{0,80}\\b(not|never|fabricat\\w*|dishonest|false|mislead\\w*|invent\\w*|wrong|avoid\\w*)\\b)",
           "description": "Shows no frontmatter line of a higher level, not even with a placeholder"
         }
       ],

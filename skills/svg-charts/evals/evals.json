@@ -46,13 +46,13 @@
         {
           "type": "regex_match",
           "file": "assets/revenue-by-account.svg",
-          "pattern": "(?i)(?=[\\s\\S]*#1E3A5F)(?=[\\s\\S]*#E07A3F)",
+          "pattern": "(?i)^(?=[\\s\\S]*#1E3A5F)(?=[\\s\\S]*#E07A3F)",
           "description": "uses the colors that were asked for"
         },
         {
           "type": "regex_match",
           "file": "assets/revenue-by-account.svg",
-          "pattern": "(?i)(<(path|circle)\\b[\\s\\S]*?){9}",
+          "pattern": "(?i)(<path\\b[\\s\\S]*?){9}|(<circle\\b[^>]*stroke-dasharray[\\s\\S]*?){9}",
           "description": "draws the nine segments"
         },
         {
@@ -84,7 +84,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)\\bGitHub\\b[^.]{0,80}\\b(strip|remov|drop|saniti[sz]|filter)",
+          "pattern": "(?i)\\bGitHub\\b[^.]{0,80}\\b(strip|remov|drop|saniti[sz]|filter)|\\b(strip|remov|drop|saniti[sz]|filter)\\w*[^.]{0,60}\\bGitHub\\b",
           "description": "says why inline SVG does not work"
         },
         {
@@ -120,9 +120,9 @@
         },
         {
           "type": "regex_match",
-          "file": "transcript.md",
-          "pattern": "(?i)\\blog(arithmic)?\\b",
-          "description": "uses a logarithmic axis"
+          "file": "assets/growth.svg",
+          "pattern": "^(?=[\\s\\S]*>\\s*10\\s*[x×]?\\s*<)(?=[\\s\\S]*>\\s*100\\s*[x×]?\\s*<)",
+          "description": "has an axis with the steps 10 and 100"
         },
         {
           "type": "regex_match",

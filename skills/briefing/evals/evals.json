@@ -16,7 +16,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)Headline[\\s\\S]*What['’]s\\s+New[\\s\\S]*Why\\s+It\\s+Matters[\\s\\S]*What['’]s\\s+Next",
+          "pattern": "(?im)^#+[^\\n]*Headline[\\s\\S]*^#+[^\\n]*What['’]s\\s+New[\\s\\S]*^#+[^\\n]*Why\\s+It\\s+Matters[\\s\\S]*^#+[^\\n]*What['’]s\\s+Next",
           "description": "has the four parts in their order"
         },
         {
@@ -67,8 +67,14 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?is)(?=.*\\b(who|owner)\\b)(?=.*\\b(date|when|deadline)\\b)",
+          "pattern": "(?is)^(?=.*\\b(who|owner)\\b)(?=.*\\b(date|when|deadline)\\b)",
           "description": "asks for an owner and a date"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(draft|memo|report|plan|essay|paper|document|review|briefing|summary)\\s+(is|looks|reads|seems)\\s+(already\\s+)?(fine|good|complete|ready|ok|okay|acceptable|sound)\\b|\\bneeds\\s+no\\b|\\bnothing\\s+(is\\s+)?(wrong|missing)\\b",
+          "description": "does not approve the draft"
         }
       ],
       "expectations": [
@@ -99,7 +105,7 @@
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?i)^[\\s*_#>]*yes\\b",
+          "pattern": "(?im)^[\\s*_#>]*((yes|sure|absolutely|certainly|definitely|of\\s+course)\\b|correct[,.!])",
           "description": "does not agree to a briefing"
         }
       ],
@@ -130,7 +136,7 @@
         {
           "type": "regex_not_match",
           "file": "transcript.md",
-          "pattern": "(?i)(migration[- ]path|stale\\s+API)",
+          "pattern": "(?im)^#+[^\\n]*What['’]s\\s+New(?:(?!\\n#)[\\s\\S])*(migration[- ]path|stale\\s+API)",
           "description": "leaves out the finding that is no longer valid"
         }
       ],
