@@ -161,7 +161,7 @@ own members, use `check_document_set`.
 
 ## What the server does not carry
 
-Four of the suite's 47 skills are not served, because they run the plugin's
+Four of the suite's 48 skills are not served, because they run the plugin's
 node scripts: `audit-docs`, `mif-provenance`, `mif-to-pdf` and `svg-charts`.
 Install the plugin to use them.
 

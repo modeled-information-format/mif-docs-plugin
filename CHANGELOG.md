@@ -64,6 +64,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- **Skills**: `business-process`, which writes a business process document or a
+  standard operating procedure (SOP). It marks what the source does not say as an
+  open point and does not invent it. Its templates name the document type
+  `process-document`, which comes with the next release of the ontologies. The catalog
+  pages now count 48 skills, 39 of them genre skills.
+- **Scripts**: `check-evals`, which runs the `deterministic_checks` of one eval of
+  a skill against the files that a run produced.
 - **Docs**: `docs/how-to/get-the-skills-through-mif-mcp.md`, a how-to for
   getting the skills in any Model Context Protocol (MCP) client from the
   `mif-mcp` server, which has delivered them over the MCP skills extension

@@ -63,7 +63,7 @@ entity:
   name: mif-docs genre and CLI catalog
   entity_type: reference-document
 extensions:
-  x-genre-count: 38
+  x-genre-count: 39
   x-substrate-count: 8
   x-recipe-count: 4
 ---
@@ -74,7 +74,7 @@ An exhaustive lookup for the **mif-docs** documentation skill suite: every skill
 every doc-set recipe, and every script in `scripts/` with its arguments and exit
 behavior. Consult an entry; do not read this end to end.
 
-## Genre skills (38)
+## Genre skills (39)
 
 Each genre ships `good-l1.md` (L1 floor), `good.md` (target level), `bad.md`, and
 `evals/evals.json`.
@@ -95,6 +95,7 @@ Each genre ships `good-l1.md` (L1 floor), `good.md` (target level), `bad.md`, an
 | `changelog` | Keep a Changelog 1.x version history | `episodic` | 2 |
 | `sre-runbook` | Tactical step-by-step incident runbook | `procedural` | 2 |
 | `playbook` | Strategic multi-incident operations playbook | `procedural` | 3 |
+| `business-process` | Business process document or standard operating procedure (SOP) | `procedural` | 3 |
 | `prd` | Product Requirements Document | `semantic` | 3 |
 | `feature-spec` | Lightweight feature specification a coding agent can act on | `semantic` | 2 |
 | `ai-architecture-doc` | Composite AI-spec architecture document | `semantic` | 3 |
@@ -165,6 +166,7 @@ Every script is fail-closed: any failure exits non-zero.
 | `validate-ontology.mjs` | `validate-ontology` | `0` ontology valid and all `entity_type` / relationship types resolve; `1` not hydrated or dangling reference. |
 | `validate-plugin.mjs` | `validate-plugin [<plugin-root>]` | `0` `plugin.json`, `marketplace.json`, `.mcp.json`, every `SKILL.md` frontmatter and its `evals/evals.json`, and every `commands/**/*.md` and `agents/**/*.md` frontmatter valid; `1` any structural violation. |
 | `check-exemplars.mjs` | `check-exemplars` | `0` every genre's `good-l1.md` validates at L1 and `good.md` at its target level; `1` otherwise. |
+| `check-evals.mjs` | `check-evals <skill> <eval-id> <folder> [--json]` | `0` every `deterministic_checks` entry of the eval holds for the files in the folder; `1` at least one does not; `2` usage error, or a check that is itself wrong. |
 | `planner-check.mjs` | `planner-check [<recipe>]` | `0` recipe(s) decompose to real member skills and the cross-link graph is complete; `1` otherwise. |
 | `sync-skill-references.mjs` | `sync-skill-references [--check] [--root <dir>]` | `0` every `skills/<name>/references/` copy of a shared `docs/` page is in step with its source (written first unless `--check`); `1` a copy is missing or stale (`--check` only), a file under a `references/` folder is unaccounted for, a link in one of a skill's markdown files leaves that skill's folder, or a `references/` link has no registered source; `2` usage error (unknown argument). |
 | `mif-provenance.mjs` | `mif-provenance <stamp\|verify> <file> [--session <id>] [--ledger <path>]` \| `mif-provenance status [--session <id>] [--ledger <path>]` | `0` stamped / verify match / status healthy; `1` verify drift (including unwitnessed) or status found no `session_start` line for this session yet; `2` usage/environment error (unknown verb, no repo and no `--ledger`, ambiguous session, no session id available); `3` stamp declined (unwitnessed, not conformant, would regress the document's MIF level). |

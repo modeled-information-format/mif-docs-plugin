@@ -60,7 +60,7 @@ entity:
   name: mif-docs skills by purpose
   entity_type: reference-document
 extensions:
-  x-skill-count: 47
+  x-skill-count: 48
   x-purpose-group-count: 14
 ---
 
@@ -69,7 +69,7 @@ extensions:
 Every skill the **mif-docs** suite ships, grouped by the job it does rather than
 by the genre it emits. Where the [genre and CLI catalog](../genre-and-cli-catalog/)
 is the terse lookup for scripts, recipes, and exit codes, this reference is the
-**index** to the suite's 47 skills (38 genre skills, 8 authoring helpers and
+**index** to the suite's 48 skills (39 genre skills, 8 authoring helpers and
 the orchestrator): a one-line orientation per skill, grouped by
 the job it does, with each name linking to its own deep reference doc — what the
 document type is, how the skill produces it, when it is beneficial, and the
@@ -93,7 +93,7 @@ Each skill name links to its full reference doc.
 | Decisions & proposals | [`adr`](../skills/adr/), [`engineering`](../skills/engineering/), [`rust-rfc`](../skills/rust-rfc/), [`python-pep`](../skills/python-pep/) | Record one decision, evaluate options before deciding, or propose one change for consensus. |
 | Product & feature specs | [`prd`](../skills/prd/), [`feature-spec`](../skills/feature-spec/) | Scope what to build and the build-ready slice of it. |
 | Kiro spec set | [`kiro-requirements`](../skills/kiro-requirements/), [`kiro-design`](../skills/kiro-design/), [`kiro-tasks`](../skills/kiro-tasks/) | The AWS Kiro three-document feature workflow. |
-| Operations | [`sre-runbook`](../skills/sre-runbook/), [`playbook`](../skills/playbook/) | Drive response to a failure — one alert, or a class of incidents. |
+| Operations | [`sre-runbook`](../skills/sre-runbook/), [`playbook`](../skills/playbook/), [`business-process`](../skills/business-process/) | Drive response to a failure (one alert, or a class of incidents), or write down how people do recurring work. |
 | Release history | [`changelog`](../skills/changelog/) | A human-curated, versioned record of what changed. |
 | Scholarly & scientific writing | [`academic`](../skills/academic/), [`systematic-review`](../skills/systematic-review/), [`computing-paper`](../skills/computing-paper/), [`humanities-mla`](../skills/humanities-mla/), [`humanities-chicago`](../skills/humanities-chicago/) | Formal research writing under a discipline's citation and structural conventions. |
 | Regulated & compliance reports | [`clinical-submission`](../skills/clinical-submission/), [`nist-sp`](../skills/nist-sp/), [`regulatory-disclosure`](../skills/regulatory-disclosure/), [`compliance-audit`](../skills/compliance-audit/), [`security-pentest`](../skills/security-pentest/), [`legal-memo`](../skills/legal-memo/) | Reports produced against an external regulatory, standards, or audit framework. |
@@ -500,7 +500,7 @@ implements.
 ## Operations
 
 Drive response to failure — one specific alert under pressure, or a class of
-incidents across roles and phases.
+incidents across roles and phases — or write down how people do recurring work.
 
 ### `sre-runbook`
 
@@ -521,6 +521,21 @@ outage, for instance — across roles, decision points, and phases.
 - **Authors:** a higher-altitude incident / operations coordination document.
 - **Reach for it when:** coordinating a class of incidents across roles and phases.
 - **Not this when:** fixing one specific alert step by step (use `sre-runbook`).
+- **MIF level / type:** L3, `procedural`.
+
+### `business-process`
+
+A readable document that says how people do recurring work: who does what, in which
+order, how each decision is made, and what happens in exceptions. What the source does
+not say is marked as an open point.
+
+- **Authors:** a process document for several roles, or a standard operating procedure
+  (SOP) for one.
+- **Reach for it when:** recurring work has to be written down, made the same for
+  everyone, or handed over.
+- **Not this when:** fixing one alert (use `sre-runbook`), coordinating a class of
+  incidents (use `playbook`), or telling a reader how to do one task with a product (use
+  `diataxis-how-to`).
 - **MIF level / type:** L3, `procedural`.
 
 ## Release history

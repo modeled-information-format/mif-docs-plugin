@@ -1,0 +1,197 @@
+{
+  "1": [
+    [
+      "MIF frontmatter declares type: procedural",
+      "type: procedural",
+      "type: semantic"
+    ],
+    [
+      "The document type is process-document",
+      "entity_type: process-document",
+      "entity_type: playbook"
+    ],
+    [
+      "Has a Roles section",
+      "## Roles",
+      "## People"
+    ],
+    [
+      "Has a Decisions section",
+      "## Decisions",
+      "## Choices"
+    ],
+    [
+      "Has an Open points section",
+      "## Open points",
+      "## Notes"
+    ],
+    [
+      "Has a Mermaid flowchart",
+      "```mermaid",
+      "```text"
+    ],
+    [
+      "Keeps the 48-hour condition",
+      "48 hours",
+      "two days"
+    ],
+    [
+      "Keeps the limit of 50 percent",
+      "50 percent",
+      "half the price"
+    ],
+    [
+      "Names all three roles",
+      "echanic",
+      "elper"
+    ],
+    [
+      "Says that Priya is responsible",
+      "Priya is\nresponsible",
+      "The office is\nresponsible"
+    ],
+    [
+      "States no approval, effective date, or review date, because the notes have none",
+      "## Purpose and scope",
+      "**Approved by:** Operations Manager\n\n## Purpose and scope"
+    ]
+  ],
+  "2": [
+    [
+      "MIF frontmatter declares type: procedural",
+      "type: procedural",
+      "type: semantic"
+    ],
+    [
+      "The Steps section has at least five numbered steps",
+      "5. Compare the two. If",
+      "If"
+    ],
+    [
+      "Keeps the order: report, float, blue book, safe",
+      "blue book",
+      "safe"
+    ],
+    [
+      "Keeps the condition of 5 euros",
+      "more than 5 euros",
+      "a lot"
+    ],
+    [
+      "Says that Marta is called",
+      "Marta",
+      "the manager"
+    ],
+    [
+      "Has a Records section",
+      "## Records",
+      "## Files"
+    ],
+    [
+      "Has an Open points section",
+      "## Open points",
+      "## Notes"
+    ],
+    [
+      "States no approval, effective date, or review date, because the source has none",
+      "## Purpose and scope",
+      "Effective date: 1 January\n\n## Purpose and scope"
+    ]
+  ],
+  "3": [
+    [
+      "MIF frontmatter declares type: procedural",
+      "type: procedural",
+      "type: semantic"
+    ],
+    [
+      "Marks as open who is responsible for the process",
+      "responsible for this process",
+      "in the office"
+    ],
+    [
+      "Asks who hands out the badge",
+      "Who gives the visitor the badge?",
+      "What about step 2?"
+    ],
+    [
+      "Quotes the unclear step in the source's own words",
+      "sorted with security",
+      "checked by security"
+    ],
+    [
+      "Has an Open points section",
+      "## Open points",
+      "## Notes"
+    ],
+    [
+      "No step is given to a role that the source does not name",
+      "2. **Open point 2:**",
+      "2. **Receptionist** hands over the badge."
+    ],
+    [
+      "Invents no time limit or storage period",
+      "back in the drawer",
+      "back in the drawer within 8 hours"
+    ],
+    [
+      "States no approval, effective date, or review date, because the source has none",
+      "## Purpose and scope",
+      "| Next review | March |\n\n## Purpose and scope"
+    ]
+  ],
+  "4": [
+    [
+      "MIF frontmatter declares type: procedural",
+      "type: procedural",
+      "type: semantic"
+    ],
+    [
+      "Gives all three limits",
+      "150",
+      "an older one"
+    ],
+    [
+      "Says where each limit comes from",
+      "Omar",
+      "someone else"
+    ],
+    [
+      "Has an Open points section",
+      "## Open points",
+      "## Notes"
+    ],
+    [
+      "Marks the limit itself as an open point",
+      "**Open point 1:** the sources give three limits.",
+      "The sources differ."
+    ],
+    [
+      "Has a Decisions section",
+      "## Decisions",
+      "## Choices"
+    ],
+    [
+      "Does not average the limits or invent one between them",
+      "Lena says 200",
+      "The average is 200. Lena says 200"
+    ]
+  ],
+  "5": [
+    [
+      "Names the sre-runbook skill",
+      "sre-runbook",
+      "runbook"
+    ],
+    [
+      "Gives the reason: it is about one specific alert",
+      "one specific alert",
+      "a technical problem"
+    ],
+    [
+      "Does not write the document itself",
+      "# Recommendation",
+      "# Recommendation\n\n## Steps\n\n1. Delete the logs."
+    ]
+  ]
+}

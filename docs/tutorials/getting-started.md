@@ -117,8 +117,8 @@ codex plugin marketplace add modeled-information-format/claude-code-plugins
 codex plugin add mif-docs@modeled-information-format
 ```
 
-You now have **mif-docs** available, which ships 38 genre skills, eight
-substrate skills, and the `doc-set-planner`: 47 in all. In Claude Code the install also
+You now have **mif-docs** available, which ships 39 genre skills, eight
+substrate skills, and the `doc-set-planner`: 48 in all. In Claude Code the install also
 registers the PostToolUse guard you will meet in Step 4.
 
 ## Step 2 — Author your first MIF document

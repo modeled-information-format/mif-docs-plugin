@@ -1,0 +1,76 @@
+// eval-checks.mjs — decides the `deterministic_checks` of a skill's
+// evals/evals.json against the files that one run of an eval produced. No model
+// is involved: the same files always give the same result.
+import { existsSync, readFileSync } from "node:fs";
+import { isAbsolute, join, relative, resolve, sep } from "node:path";
+
+// The patterns in evals.json put their flags in front, as in "(?im)^## Steps".
+// JavaScript takes them as an argument.
+export function toRegExp(pattern) {
+  const flags = /^\(\?([ims]+)\)/.exec(pattern);
+  return flags ? new RegExp(pattern.slice(flags[0].length), flags[1]) : new RegExp(pattern);
+}
+
+function fieldAt(data, path) {
+  let value = data;
+  for (const key of path.split(".")) {
+    if (value === null || typeof value !== "object" || !Object.hasOwn(value, key)) return undefined;
+    value = value[key];
+  }
+  return value;
+}
+
+const JSON_CHECKS = {
+  json_valid: () => true,
+  json_field_exists: (data, check) => fieldAt(data, need(check, "path")) !== undefined,
+  json_field_equals: (data, check) => {
+    if (!Object.hasOwn(check, "expected")) throw new Error("the check has no `expected`");
+    const value = fieldAt(data, need(check, "path"));
+    return value !== undefined && JSON.stringify(value) === JSON.stringify(check.expected);
+  },
+};
+
+const TEXT_CHECKS = {
+  file_contains: (text, check) => text.includes(need(check, "literal")),
+  file_not_contains: (text, check) => !text.includes(need(check, "literal")),
+  regex_match: (text, check) => toRegExp(need(check, "pattern")).test(text),
+  regex_not_match: (text, check) => !toRegExp(need(check, "pattern")).test(text),
+};
+
+function need(check, key) {
+  if (typeof check[key] !== "string" || check[key] === "") throw new Error(`the check has no \`${key}\``);
+  return check[key];
+}
+
+// Whether one check holds for the files in `folder`. A file that is not there
+// fails every check but `file_not_exists`: a run that wrote nothing must not pass
+// a check on what the file does not contain. Throws if the check itself is wrong.
+export function holds(check, folder) {
+  const path = resolve(folder, need(check, "file"));
+  const inside = relative(resolve(folder), path);
+  if (isAbsolute(inside) || inside === ".." || inside.startsWith(`..${sep}`)) {
+    throw new Error(`\`${check.file}\` is outside the folder of the run`);
+  }
+  const there = existsSync(path);
+  if (check.type === "file_exists") return there;
+  if (check.type === "file_not_exists") return !there;
+  if (Object.hasOwn(TEXT_CHECKS, check.type)) {
+    // Run against an empty text too, so that a wrong check is reported in any case.
+    const result = TEXT_CHECKS[check.type](there ? readFileSync(path, "utf8") : "", check);
+    return there && result;
+  }
+  if (Object.hasOwn(JSON_CHECKS, check.type)) {
+    let data;
+    try {
+      data = JSON.parse(readFileSync(path, "utf8"));
+    } catch {
+      return false;
+    }
+    return JSON_CHECKS[check.type](data, check);
+  }
+  throw new Error(`unknown type of check: ${check.type}`);
+}
+
+export function readEvals(root, skill) {
+  return JSON.parse(readFileSync(join(root, "skills", skill, "evals", "evals.json"), "utf8")).evals;
+}

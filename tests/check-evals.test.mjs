@@ -1,0 +1,145 @@
+// The script that decides `deterministic_checks`, and the checks of the skill
+// `business-process`: each one passes on a good sample of its eval and fails on
+// one with a realistic mistake.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync, spawnSync } from "node:child_process";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { holds, readEvals, toRegExp } from "../scripts/lib/eval-checks.mjs";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const SAMPLES = join(ROOT, "tests", "fixtures", "business-process-evals");
+const FAULTS = JSON.parse(readFileSync(join(SAMPLES, "faults.json"), "utf8"));
+const TEMPLATES = join(ROOT, "skills", "business-process", "templates");
+
+function folder(t) {
+  const path = mkdtempSync(join(tmpdir(), "check-evals-"));
+  t.after(() => rmSync(path, { recursive: true, force: true }));
+  return path;
+}
+
+for (const one of readEvals(ROOT, "business-process")) {
+  const sample = join(SAMPLES, String(one.id));
+  test(`business-process, eval ${one.id}: every check passes on the good sample`, () => {
+    for (const check of one.deterministic_checks) assert.ok(holds(check, sample), check.description);
+  });
+
+  test(`business-process, eval ${one.id}: every check has a planted fault`, () => {
+    const names = one.deterministic_checks.map((c) => c.description);
+    assert.deepEqual(FAULTS[one.id].map(([name]) => name).sort(), names.sort());
+  });
+
+  for (const [description, from, to] of FAULTS[one.id]) {
+    test(`business-process, eval ${one.id}: a planted fault fails "${description}"`, (t) => {
+      const check = one.deterministic_checks.find((c) => c.description === description);
+      const run = folder(t);
+      cpSync(sample, run, { recursive: true });
+      const path = join(run, check.file);
+      const good = readFileSync(path, "utf8");
+      assert.ok(good.includes(from), `the sample does not contain "${from}"`);
+      writeFileSync(path, good.replaceAll(from, to));
+      assert.equal(holds(check, run), false);
+    });
+  }
+}
+
+test("each kind of check passes and fails as it says", (t) => {
+  const run = folder(t);
+  writeFileSync(join(run, "a.md"), "# Title\n\nOne line.\n");
+  writeFileSync(join(run, "a.json"), '{"a":{"b":[1,2]},"empty":null}');
+  writeFileSync(join(run, "broken.json"), "{");
+  const cases = [
+    [{ type: "file_exists", file: "a.md" }, true],
+    [{ type: "file_exists", file: "b.md" }, false],
+    [{ type: "file_not_exists", file: "b.md" }, true],
+    [{ type: "file_not_exists", file: "a.md" }, false],
+    [{ type: "file_contains", file: "a.md", literal: "One" }, true],
+    [{ type: "file_contains", file: "a.md", literal: "one" }, false],
+    [{ type: "file_not_contains", file: "a.md", literal: "Two" }, true],
+    [{ type: "file_not_contains", file: "a.md", literal: "One" }, false],
+    [{ type: "regex_match", file: "a.md", pattern: "(?im)^one" }, true],
+    [{ type: "regex_match", file: "a.md", pattern: "^One" }, false],
+    [{ type: "regex_not_match", file: "a.md", pattern: "^One" }, true],
+    [{ type: "regex_not_match", file: "a.md", pattern: "(?m)^One" }, false],
+    [{ type: "json_valid", file: "a.json" }, true],
+    [{ type: "json_valid", file: "broken.json" }, false],
+    [{ type: "json_valid", file: "none.json" }, false],
+    [{ type: "json_field_exists", file: "a.json", path: "a.b.1" }, true],
+    [{ type: "json_field_exists", file: "a.json", path: "empty" }, true],
+    [{ type: "json_field_exists", file: "a.json", path: "empty.b" }, false],
+    [{ type: "json_field_equals", file: "a.json", path: "a.b", expected: [1, 2] }, true],
+    [{ type: "json_field_equals", file: "a.json", path: "a.b", expected: [2, 1] }, false],
+    // A run that wrote no file passes no check on what the file does not contain.
+    [{ type: "file_not_contains", file: "b.md", literal: "Two" }, false],
+    [{ type: "regex_not_match", file: "b.md", pattern: "Two" }, false],
+  ];
+  for (const [check, expected] of cases) assert.equal(holds(check, run), expected, JSON.stringify(check));
+});
+
+test("a check that is itself wrong is an error, not a failed check", (t) => {
+  const run = folder(t);
+  for (const check of [
+    { type: "file_containz", file: "a.md", literal: "x" },
+    { type: "file_contains", file: "a.md" },
+    { type: "regex_match", file: "a.md", pattern: "(" },
+    { type: "file_exists" },
+    { type: "file_exists", file: "../a.md" },
+  ]) {
+    assert.throws(() => holds(check, run), undefined, JSON.stringify(check));
+  }
+});
+
+test("the script can read every deterministic check of every skill", (t) => {
+  const run = folder(t);
+  for (const skill of readdirSync(join(ROOT, "skills"))) {
+    for (const one of readEvals(ROOT, skill)) {
+      for (const check of one.deterministic_checks ?? []) assert.doesNotThrow(() => holds(check, run), `${skill} ${one.id}`);
+    }
+  }
+});
+
+test("flags in front of a pattern count for the whole pattern", () => {
+  assert.equal(toRegExp("(?is)a.b").flags, "is");
+  assert.equal(toRegExp("a(?:b)").flags, "");
+});
+
+test("the command says what failed, and tells a failed check from a wrong call", (t) => {
+  const run = (...args) => spawnSync("node", [join(ROOT, "scripts", "check-evals.mjs"), ...args], { encoding: "utf8" });
+  const good = run("business-process", "5", join(SAMPLES, "5"));
+  assert.equal(good.status, 0, good.stderr);
+  assert.match(good.stdout, /3 of 3 checks hold/);
+  const empty = folder(t);
+  const bad = run("business-process", "5", empty, "--json");
+  assert.equal(bad.status, 1);
+  assert.equal(JSON.parse(bad.stdout).failed, 3);
+  for (const args of [[], ["business-process", "5"], ["business-process", "99", empty], ["no-such-skill", "1", empty], ["business-process", "5", join(empty, "none")]]) {
+    assert.equal(run(...args).status, 2, args.join(" "));
+  }
+});
+
+test("each template of business-process validates at the level it claims", () => {
+  const levels = { "good-l1.md": 1, "good.md": 3, "good-sop.md": 3, "bad.md": 1 };
+  assert.deepEqual(readdirSync(TEMPLATES).sort(), Object.keys(levels).sort());
+  for (const [file, level] of Object.entries(levels)) {
+    execFileSync("node", [join(ROOT, "scripts", "mif-validate.mjs"), join(TEMPLATES, file), "--level", String(level)], { stdio: "pipe" });
+  }
+});
+
+test("a template that lost a field of its level does not validate", (t) => {
+  const run = folder(t);
+  mkdirSync(run, { recursive: true });
+  for (const [file, from, to, level] of [
+    ["good.md", /\nprovenance:\n(?:  .*\n)+/, "\n", 3],
+    ["good-sop.md", /\n  validFrom: .*\n/, "\n", 3],
+    ["good-l1.md", /\ntype: procedural\n/, "\n", 1],
+  ]) {
+    const text = readFileSync(join(TEMPLATES, file), "utf8");
+    assert.match(text, from);
+    writeFileSync(join(run, file), text.replace(from, to));
+    const done = spawnSync("node", [join(ROOT, "scripts", "mif-validate.mjs"), join(run, file), "--level", String(level)], { encoding: "utf8" });
+    assert.equal(done.status, 1, `${file}: ${done.stdout}${done.stderr}`);
+  }
+});

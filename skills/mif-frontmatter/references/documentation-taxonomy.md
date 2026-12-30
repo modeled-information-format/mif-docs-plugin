@@ -46,7 +46,8 @@ State preconditions before step one, an expected observable result after
 every step, and the failure branch for when a step doesn't produce that
 result. Its update trigger is that the procedure failed, or its tooling
 changed. Genres in this suite that are procedural: `sre-runbook` (one
-incident, ordered steps), `diataxis-how-to` and `diataxis-tutorial`
+incident, ordered steps), `business-process` (recurring work, across roles or
+for one), `diataxis-how-to` and `diataxis-tutorial`
 (a recipe or a guided lesson).
 
 ### Register at a glance
