@@ -2,7 +2,7 @@
 id: b09eb8b9-b1d0-5e0b-9065-df0c73b2a95c
 type: semantic
 created: '2026-06-30T10:00:00Z'
-modified: '2026-07-28T22:28:58.886Z'
+modified: '2026-12-30T00:00:00.000Z'
 namespace: architecture/mif-docs
 title: mif-docs Plugin — Architecture Document (arc42)
 tags:
@@ -114,8 +114,8 @@ mif-docs is a black box wired to four external parties:
 - **Claude Code host** — loads the plugin's skills and runs its PostToolUse hook.
 - **`mif-spec.dev` schema** — the canonical, authoritative MIF JSON Schema the
   plugin hydrates and validates against.
-- **`modeled-information-format/ontologies` repo** — the sibling ontology source
-  the plugin hydrates at dev time and vendors into the release artifact.
+- **`modeled-information-format/ontologies` repo** — the ontology source
+  the plugin hydrates from a pinned commit, in CI and before a release.
 - **`claude-code-plugins` marketplace** — the org marketplace that distributes
   the plugin and admits releases whose attestation verifies fail-closed.
 
@@ -186,8 +186,8 @@ yield the identical result every time.
 
 - **CI** (`.github/workflows/ci.yml`) runs three job groups: `pin-check` plus
   `actionlint` (thin callers of the org central `.github` reusables
-  `@c72b3fae`); `validate` (validate-plugin, hydrate-schema, mif-validate over
-  every shipped `good.md`, check-exemplars, planner-check, `test:hook`,
+  `@c72b3fae`); `validate` (validate-plugin, hydrate-schema, hydrate-ontology,
+  validate-ontology, mif-validate over every shipped `good.md`, check-exemplars, planner-check, `test:hook`,
   `lint:md`); and `adr-smadr` (the structured-madr action in both smadr and mif
   modes). All green on `main`.
 - **Release** (`.github/workflows/release.yml`) builds a reproducible
@@ -243,7 +243,7 @@ Quality tree (goal → scenario):
 | Risk / debt | Impact | Mitigation |
 | --- | --- | --- |
 | Schema drift between cache and `mif-spec.dev` | Stale conformance verdicts | `hydrate-schema` re-resolves and re-locks `VENDOR.lock` on each CI run. |
-| Ontology lives in a separate repo | A breaking ontology change can fail validation | `validate-ontology` gates the hydrated copy; the release vendors a pinned copy. |
+| Ontology lives in a separate repo | A breaking ontology change can fail validation | `hydrate-ontology` pins a commit and a sha256, and `validate-ontology` gates that copy in CI and before a release. |
 | Offline schema fallback | Validation may use an outdated copy | The fallback emits a warning so the staleness is visible. |
 
 ## 12. Glossary

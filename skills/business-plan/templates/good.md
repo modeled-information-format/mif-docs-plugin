@@ -40,7 +40,7 @@ relationships:
 ontology:
   '@type': OntologyReference
   id: mif-docs
-  version: 1.0.0
+  version: 1.2.0
   uri: https://mif-spec.dev/ontologies/mif-docs
 entity:
   name: 'Business Plan: Meridian Cold-Brew Coffee Co. — Second Location & Wholesale Expansion (2026)'

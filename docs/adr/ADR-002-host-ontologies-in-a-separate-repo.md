@@ -20,7 +20,7 @@ tags:
   - vendoring
 status: accepted
 created: 2026-06-30
-updated: 2026-06-30
+updated: 2026-12-30
 author: modeled-information-format
 project: mif-docs
 temporal:
@@ -194,6 +194,12 @@ into the release artifact.
 
 ## Decision
 
+> **Amended on 2026-12-30.** `validate-ontology` also runs in push CI, against a
+> commit and a sha256 that `ontologies/pin.json` pins. Contrary to the text below,
+> the release artifact holds no copy of the ontology today; whether it has to is
+> open. The audit of that day, below, gives the details.
+> The decision to host the ontology in its own repository stands.
+
 We host the ontology in the separate `modeled-information-format/ontologies`
 repository. The plugin does **not** commit the ontology here. Instead:
 
@@ -276,6 +282,29 @@ ontology stays in the sibling repo, hydrated at dev and vendored at release.
 
 **Action Required:** Keep `validate-ontology` wired as the release gate and out
 of routine push CI.
+
+### 2026-12-30
+
+**Status:** Partial
+
+**Findings:**
+
+| Finding                                                            | Files                          | Lines | Assessment |
+| ------------------------------------------------------------------ | ------------------------------ | ----- | ---------- |
+| No ontology copy committed                                         | -                              | -     | compliant  |
+| No workflow ran `validate-ontology`, and it failed with 60 problems | `.github/workflows/release.yml` | -     | corrected  |
+| The release does not vendor the ontology into its artifact         | `.github/workflows/release.yml` | -     | open       |
+
+**Summary:** The ontology still has one home, and no copy is committed here. The
+release gate that this decision relies on was never wired. `validate-ontology`
+now runs in the release workflow and in push CI. The reasons to keep it out of CI
+no longer hold: the ontology is public, and `hydrate-ontology` reads it from a
+pinned commit with a sha256, so CI needs no sibling checkout and does not follow
+an external change. The release artifact is the tagged source tree and holds no
+ontology; an installed copy gets the pinned one with `hydrate-ontology`.
+
+**Action Required:** Keep both gates. Decide whether the artifact has to hold a
+copy, or whether the pin is enough.
 
 [adr-0001]: https://modeled-information-format.github.io/mif-docs-plugin/adr/adr-001-align-adr-genre-to-structured-madr/
 [adr-0003]: https://modeled-information-format.github.io/mif-docs-plugin/adr/adr-003-attested-delivery-release-pattern/
