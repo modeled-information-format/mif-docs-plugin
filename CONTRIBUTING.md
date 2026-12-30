@@ -12,7 +12,8 @@ issue.
 ## Make the change
 
 1. Fork the repository and create a branch from `main`.
-2. Install the tools: `npm ci`, then `npm run hydrate-schema`.
+2. Install the tools: `npm ci`, then `npm run hydrate-schema` and
+   `npm run hydrate-ontology`.
 3. Make the change. A skill lives in `skills/<name>/`, with its `SKILL.md`,
    its templates and its evals. The suite's own documentation lives in `docs/`,
    and every page there is a MIF document.
@@ -30,6 +31,7 @@ npm run validate-plugin          # manifests, every SKILL.md and its evals
 npm run mif-validate -- path/to/doc.md --level 1
 node scripts/check-exemplars.mjs # every genre's exemplars at their levels
 node scripts/check-doc-links.mjs # internal links in docs/
+npm run validate-ontology        # every type and relationship a document names
 npm run check-skill-references   # copies of docs/ pages inside skills
 npm run test:hook                # the node test suite
 npm run lint:md                  # markdownlint
