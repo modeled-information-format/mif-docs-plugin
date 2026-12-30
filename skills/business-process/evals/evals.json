@@ -101,7 +101,7 @@
         {
           "type": "regex_match",
           "file": "sop.md",
-          "pattern": "(?ims)^##\\s+Steps\\b(?:(?!^##\\s).)*?Z[ -]report(?:(?!^##\\s).)*?\\b150\\b(?:(?!^##\\s|\\bin(to|side)?\\s+(the\\s+)?(\\w+\\s+)?safe\\b).)*?blue\\s+book(?:(?!^##\\s).)*?\\bsafe\\b",
+          "pattern": "(?ims)^##\\s+Steps\\b(?:(?!^##\\s).)*?Z[ -]report(?:(?!^##\\s).)*?\\b150\\b(?:(?!^##\\s|\\bin(to|side)?\\s+(the\\s+)?([\\w-]+[\\s-]+){0,2}\\W{0,2}safe\\b).)*?blue\\s+book(?:(?!^##\\s).)*?\\bsafe\\b",
           "description": "Keeps the order: report, float, blue book, safe"
         },
         {

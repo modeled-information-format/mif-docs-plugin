@@ -59,6 +59,7 @@ test("the checks of business-process judge these texts correctly", (t) => {
     [2, "The Steps section", sop("1. Print it.\n2. Count it."), false],
     [2, "Keeps the order", sop("1. Print the Z report.\n2. Put the bag into the safe.\n3. Leave 150 euros.\n4. Fill in the blue book."), false],
     [2, "Keeps the order", sop("1. Print the Z report.\n2. Leave 150 euros.\n3. Put the bag in the night safe.\n4. Fill in the blue book.\n5. Lock the safe."), false],
+    [2, "Keeps the order", sop("1. Print the Z report.\n2. Leave 150 euros.\n3. Put the bag in the back-office **safe**.\n4. Fill in the blue book.\n5. Lock the safe."), false],
     [3, "Asks who hands out", "Which role hands out the badge?", true],
     [3, "Marks as open who", "**Process owner:** Not yet named", true],
     [1, "States no approval", "**Approved by:** Bruno Smith\n", false],
@@ -140,11 +141,11 @@ test("the command says what failed, and tells a failed check from a wrong call",
   const run = (...args) => spawnSync("node", [join(ROOT, "scripts", "check-evals.mjs"), ...args], { encoding: "utf8" });
   const good = run("business-process", "5", join(SAMPLES, "5"));
   assert.equal(good.status, 0, good.stderr);
-  assert.match(good.stdout, /3 of 3 checks hold/);
+  assert.match(good.stdout, /2 of 2 checks hold/);
   const empty = folder(t);
   const bad = run("business-process", "5", empty, "--json");
   assert.equal(bad.status, 1);
-  assert.equal(JSON.parse(bad.stdout).failed, 3);
+  assert.equal(JSON.parse(bad.stdout).failed, 2);
   for (const args of [[], ["business-process", "5"], ["business-process", "99", empty], ["no-such-skill", "1", empty], ["business-process", "5", join(empty, "none")]]) {
     assert.equal(run(...args).status, 2, args.join(" "));
   }
