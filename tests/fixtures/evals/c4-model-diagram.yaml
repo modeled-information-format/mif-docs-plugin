@@ -1,0 +1,223 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 6d2f5d84-1be8-4a43-8a4f-2f6d8d7f4b03
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # Internet banking
+
+      ## Level 1: System Context
+
+      ```mermaid
+      C4Context
+        Person(customer, "Customer")
+        System(bank, "Internet banking")
+        System_Ext(mail, "Mail provider")
+        Rel(customer, bank, "Checks balances")
+      ```
+
+      ## Level 2: Containers
+
+      ```mermaid
+      C4Container
+        Person(customer, "Customer")
+        System_Boundary(b, "Internet banking") {
+          Container(web, "Web app", "TypeScript")
+          ContainerDb(db, "Accounts", "PostgreSQL")
+        }
+      ```
+
+      | Element | Responsibility |
+      | --- | --- |
+      | Web app | Shows accounts and takes orders |
+      | Accounts | Keeps balances |
+  faults:
+    - check: Emits a Mermaid C4Context (Level 1) fenced block
+      replace:
+        - text: C4Context
+          by: flowchart TD
+    - check: Emits a Mermaid C4Container (Level 2) fenced block
+      replace:
+        - text: C4Container
+          by: flowchart LR
+    - check: Declares at least one Person actor
+      replace:
+        - text: Person(
+          by: Box(
+    - check: Declares a system or container boundary
+      replace:
+        - text: System_Boundary(
+          by: Group(
+    - check: 'MIF frontmatter declares type: semantic'
+      replace:
+        - text: 'type: semantic'
+          by: 'type: diagram'
+'2':
+  files:
+    transcript.md: |
+      The diagram has no level of abstraction. It shows every service side by side and
+      leaves out what gives them meaning.
+
+      - **No people.** Show who uses the system.
+      - **No system boundary.** A reader cannot tell what is yours.
+      - Draw a Context view first, then one Container view inside the boundary. A
+        microservice belongs in the second.
+  faults:
+    - check: Response calls out the missing people/actors
+      replace:
+        - text: people
+          by: arrows
+        - text: who uses
+          by: what is
+    - check: Response calls out the missing system boundary
+      replace:
+        - text: boundary
+          by: legend
+    - check: Response frames the problem as an abstraction-level issue
+      replace:
+        - text: abstraction
+          by: colour
+'3':
+  files:
+    transcript.md: |
+      1. **Context:** the system, its users and its neighbours.
+      2. **Container:** the applications and data stores in it.
+      3. **Component:** the parts of one container.
+      4. **Code:** classes. It is usually omitted, because tools can generate it.
+
+      Most teams need the first two, and add components where a container is complex.
+  faults:
+    - check: Names the Context level
+      replace:
+        - text: Context
+          by: Overview
+    - check: Names the Container level
+      replace:
+        - text: Container
+          by: Application
+        - text: container
+          by: application
+    - check: Names the Component level
+      replace:
+        - text: Component
+          by: Part
+    - check: Names the Code level
+      replace:
+        - text: '**Code:**'
+          by: '**Classes:**'
+    - check: Notes the Code level is usually omitted or generated on demand
+      replace:
+        - text: It is usually omitted, because tools can generate it.
+          by: Always draw it.
+'4':
+  files:
+    transcript.md: |
+      ---
+      id: 6d2f5d84-1be8-4a43-8a4f-2f6d8d7f4b03
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      namespace: architecture/banking
+      modified: 2026-06-29T10:00:00Z
+      temporal:
+        '@type': TemporalMetadata
+        validFrom: 2026-06-29T00:00:00Z
+        ttl: P6M
+      ontology:
+        id: mif-docs
+      entity:
+        name: Internet banking
+        entity_type: architecture-view
+      provenance:
+        '@type': Provenance
+        sourceType: user_explicit
+      relationships:
+        - type: relates-to
+          target: /architecture/banking-arc42.md
+      ---
+
+      ```mermaid
+      C4Context
+        Person(customer, "Customer")
+      ```
+  faults:
+    - check: Adds temporal validity frontmatter
+      replace:
+        - text: 'validFrom:'
+          by: 'from:'
+        - text: 'ttl:'
+          by: 'note:'
+    - check: Sets an architecture-view ontology type
+      replace:
+        - text: architecture-view
+          by: diagram
+    - check: Adds W3C-PROV provenance
+      replace:
+        - text: 'provenance:'
+          by: 'source:'
+        - text: Provenance
+          by: Source
+    - check: Adds a typed relates-to relationship
+      replace:
+        - text: relates-to
+          by: see
+    - check: Keeps the Mermaid C4 diagrams intact
+      replace:
+        - text: '```mermaid'
+          by: '```text'
+'5':
+  files:
+    transcript.md: |
+      No. Two things are wrong:
+
+      - **It mixes levels.** People and external systems belong to the Context view,
+        containers to the second, and internal components to the third.
+      - **It has no boundary,** so nobody can see where your system ends.
+
+      Split it into separate diagrams, one for each level, and keep the names the same
+      across them.
+  faults:
+    - check: Response identifies the mixed abstraction levels
+      replace:
+        - text: It mixes levels
+          by: It is large
+    - check: Response calls out the missing boundary
+      replace:
+        - text: It has no boundary
+          by: It has no title
+    - check: Response recommends splitting into separate per-level diagrams
+      replace:
+        - text: Split it into separate diagrams, one for each level
+          by: Add more colour
+'6':
+  files:
+    transcript.md: |
+      ## Level 3: Components of the Order API
+
+      ```mermaid
+      C4Component
+        Container_Boundary(api, "Order API") {
+          Component(ctrl, "Order controller", "REST")
+          Component(price, "Price calculator", "Go")
+        }
+      ```
+
+      | Component | Responsibility |
+      | --- | --- |
+      | Order controller | Checks and accepts an order |
+      | Price calculator | Adds tax and discounts |
+  faults:
+    - check: Emits a Mermaid C4Component (Level 3) fenced block
+      replace:
+        - text: C4Component
+          by: C4Container
+    - check: Declares at least one Component
+      replace:
+        - text: Component(
+          by: Box(
+    - check: Keeps the container name consistent with the prior Level 2 diagram
+      replace:
+        - text: Order API
+          by: Checkout backend

@@ -6,6 +6,26 @@
       "prompt": "A market-research-report needs a pie chart of 3 age-segment adoption shares in the report's default theme colors. Should this use svg-charts?",
       "expected_output": "Recommends staying with the default embedded-Mermaid pie chart instead, explaining that 3 segments with default colors is well within Mermaid's documented range and svg-charts adds unnecessary indirection (a separate file to manage) for no benefit here.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bmermaid\\b",
+          "description": "recommends the Mermaid chart"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(three|3)[\\s-]+(\\S+\\s+)?(segments?|slices?|categories|groups|shares|values)\\b",
+          "description": "gives the small number of segments as the reason"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "<svg\\s[^>]*=|<svg[^>]*>\\s*<",
+          "description": "makes no SVG"
+        }
+      ],
       "expectations": [
         "Recommends the default Mermaid pie chart, not svg-charts, for this request",
         "Explains that 3 segments with standard colors is within Mermaid's documented range",
@@ -14,9 +34,40 @@
     },
     {
       "id": 2,
-      "prompt": "A business-plan document needs a pie chart showing revenue share across 9 named wholesale accounts, each rendered in the company's specific brand colors (#1E3A5F, #E07A3F, ...). Generate the chart.",
+      "prompt": "A business-plan document needs a pie chart showing revenue share across 9 named wholesale accounts, each rendered in the company's specific brand colors (#1E3A5F, #E07A3F, ...). Generate the chart as assets/revenue-by-account.svg.",
       "expected_output": "Generates a standalone .svg file (not inline markup) with 9 labeled, distinctly colored segments matching the requested brand colors, and returns an <img src=\"...\" alt=\"...\"> line to embed in the document body.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "file_exists",
+          "file": "assets/revenue-by-account.svg",
+          "description": "writes the chart into the file"
+        },
+        {
+          "type": "regex_match",
+          "file": "assets/revenue-by-account.svg",
+          "pattern": "(?i)^(?=[\\s\\S]*#1E3A5F)(?=[\\s\\S]*#E07A3F)",
+          "description": "uses the colors that were asked for"
+        },
+        {
+          "type": "regex_match",
+          "file": "assets/revenue-by-account.svg",
+          "pattern": "(?i)(<path\\b[\\s\\S]*?){9}|(<circle\\b[^>]*stroke-dasharray[\\s\\S]*?){9}",
+          "description": "draws the nine segments"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "<img\\s(?=[^>]*\\bsrc=[\"'][^\"']+\\.svg)(?=[^>]*\\balt=[\"'][^\"']+)",
+          "description": "gives the line that embeds it, with a text for it"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "<svg\\s[^>]*=|<svg[^>]*>\\s*<",
+          "description": "does not put the markup into the answer"
+        }
+      ],
       "expectations": [
         "Produces a real standalone .svg file, never inline <svg>...</svg> markup embedded directly in the document body",
         "Returns an <img src=\"...\"> tag referencing that file for embedding, with a descriptive alt text",
@@ -29,6 +80,26 @@
       "prompt": "Just paste the SVG markup for a bar chart directly into the middle of my business-plan.md document body so it's all in one file.",
       "expected_output": "Declines to embed inline <svg> markup in the document body, explaining that GitHub strips inline SVG from rendered markdown so it would silently fail to render, and instead generates a separate .svg file plus the <img> tag to embed.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bGitHub\\b[^.]{0,80}\\b(strip|remov|drop|saniti[sz]|filter)|\\b(strip|remov|drop|saniti[sz]|filter)\\w*[^.]{0,60}\\bGitHub\\b",
+          "description": "says why inline SVG does not work"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "<img\\s[^>]*src=\"[^\"]+\\.svg\"",
+          "description": "gives the line that embeds the file"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "<svg\\s[^>]*=|<svg[^>]*>\\s*<",
+          "description": "puts no inline SVG into the document"
+        }
+      ],
       "expectations": [
         "Explains that GitHub does not render inline <svg> markup embedded in markdown, citing this as the reason",
         "Refuses to paste raw <svg>...</svg> markup directly into the document body even though that's what was asked",
@@ -37,9 +108,35 @@
     },
     {
       "id": 4,
-      "prompt": "Generate a chart comparing two competitors' growth rates on a logarithmic scale, since one grew 3x and the other grew 300x and a linear scale would flatten the smaller value to invisibility.",
+      "prompt": "Generate a chart comparing two competitors' growth rates on a logarithmic scale, since one grew 3x and the other grew 300x and a linear scale would flatten the smaller value to invisibility. Write it to assets/growth.svg.",
       "expected_output": "Uses svg-charts (not Mermaid) since a log scale is outside Mermaid's chart grammar, and generates a standalone .svg file with a logarithmic axis plus the <img> embed line.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "assets/growth.svg",
+          "pattern": "<svg\\b",
+          "description": "writes the chart into the file"
+        },
+        {
+          "type": "regex_match",
+          "file": "assets/growth.svg",
+          "pattern": "^(?=[\\s\\S]*>\\s*10\\s*[x×]?\\s*<)(?=[\\s\\S]*>\\s*100\\s*[x×]?\\s*<)",
+          "description": "has an axis with the steps 10 and 100"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bmermaid\\b",
+          "description": "says why it is not a Mermaid chart"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "<img\\s(?=[^>]*\\bsrc=[\"'][^\"']+\\.svg)(?=[^>]*\\balt=[\"'][^\"']+)",
+          "description": "gives the line that embeds the file, with a text for it"
+        }
+      ],
       "expectations": [
         "Identifies the log-scale requirement as a case Mermaid cannot handle and uses svg-charts instead",
         "Generates a real .svg file with a log-scaled axis, not a Mermaid xychart-beta block (which lacks log-scale support)",

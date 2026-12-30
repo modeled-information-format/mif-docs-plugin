@@ -1,0 +1,167 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 6e0c7a52-5b0e-4a39-8c5e-0f4f7ad10b71
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      ## Abstract
+
+      Nurse-led programs were reviewed.
+
+      ## Introduction
+
+      Rationale and objectives.
+
+      ## Methods
+
+      Eligibility criteria, information sources (MEDLINE, CENTRAL), search strategy, selection process, data items, risk of
+      bias.
+
+      ## Results
+
+      ```mermaid
+      flowchart TD
+        A["Identified: 2,140"] --> B["Duplicates removed: 412"]
+        B --> C["Screened: 1,728"] --> D["Excluded: 1,520"]
+        C --> E["Sought: 208"] --> F["Not retrieved: 6"]
+        E --> G["Assessed: 202"] --> H["Excluded with reasons: 187"]
+        G --> I["Included: 15"]
+      ```
+
+      ## Discussion
+
+      Limitations of the evidence.
+
+      ## References
+
+      1. Example, 2020.
+  faults:
+    - check: has the sections in their order
+      replace:
+        - text: '## Discussion'
+          by: '## Notes'
+    - check: has the sections in their order
+      replace:
+        - text: |
+            ## Abstract
+          by: |
+            @SWAP@
+        - text: |
+            ## Introduction
+          by: |
+            ## Abstract
+        - text: |
+            @SWAP@
+          by: |
+            ## Introduction
+    - check: draws the flow of the studies
+      replace:
+        - text: flowchart TD
+          by: pie
+    - check: carries every count into the flow
+      replace:
+        - text: '412'
+          by: '400'
+    - check: carries every count into the flow
+      replace:
+        - text: 'Not retrieved: 6'
+          by: Lost
+    - check: describes the parts of the method
+      replace:
+        - text: Eligibility criteria
+          by: Rules
+    - check: has MIF frontmatter with type semantic
+      replace:
+        - text: 'type: semantic'
+          by: ''
+'2':
+  files:
+    transcript.md: |
+      The core defect is the missing PRISMA flow diagram: nobody can see how the search led to 9 studies. The Methods
+      section packs eligibility, sources, search, selection, data items and risk of bias into one sentence. The
+      risk-of-bias table, the Discussion and the References are missing too.
+  faults:
+    - check: names the missing diagram
+      replace:
+        - text: flow diagram
+          by: page
+    - check: names the missing table on bias
+      replace:
+        - text: risk-of-bias table
+          by: summary
+    - check: names the thin Methods section
+      replace:
+        - text: |-
+            The Methods
+            section packs eligibility
+          by: It packs all
+    - check: names the two missing sections
+      replace:
+        - text: the Discussion and the References
+          by: others
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
+'3':
+  files:
+    transcript.md: |
+      No, use `academic`. You have no registered protocol and want no PRISMA flow diagram, and a systematic review needs
+      both.
+  faults:
+    - check: recommends the academic genre
+      replace:
+        - text: academic
+          by: other
+    - check: gives what a systematic review needs as the reason
+      replace:
+        - text: registered protocol and want no PRISMA flow diagram
+          by: time
+    - check: does not agree to a systematic review
+      replace:
+        - text: No, use
+          by: Yes, use
+'4':
+  files:
+    transcript.md: |
+      ## Results
+
+      ```mermaid
+      flowchart TD
+        A["Identified: 3"] --> B["Screened: 3"] --> C["Excluded: 0"]
+        B --> D["Included: 3"]
+      ```
+
+      | Study | Overall risk of bias |
+      |---|---|
+      | A | High |
+      | B | Some concerns |
+      | C | Low |
+
+      ## Discussion
+
+      Study A has a high risk of bias, so we give it less weight and repeat the synthesis without it.
+  accept:
+    - check: reports all three ratings
+      text: |
+        | Study | Risk |
+        |---|---|
+        | C | Low |
+        | B | Some concerns |
+        | A | High |
+  faults:
+    - check: draws the flow with the three studies
+      replace:
+        - text: flowchart TD
+          by: pie
+    - check: reports all three ratings
+      replace:
+        - text: Some concerns
+          by: Medium
+    - check: says what the high risk means for the synthesis
+      replace:
+        - text: ', so we give it less weight and repeat the synthesis without it'
+          by: ''

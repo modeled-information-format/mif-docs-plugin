@@ -1,0 +1,145 @@
+'1':
+  files:
+    validation-report.md: |
+      mif-validate skills/feature-spec/templates/good.md
+        schema: 1.5.0  level: 1  round-trip: lossless
+        RESULT: VALID at MIF L1 (schema-conformant + round-trip lossless)
+  faults:
+    - check: Report shows the VALID-at-L1 verdict
+      replace:
+        - text: 'RESULT: VALID'
+          by: 'RESULT: INVALID'
+    - check: Report shows the round-trip as lossless
+      replace:
+        - text: 'round-trip: lossless'
+          by: 'round-trip: DRIFT'
+    - check: Report names the file that was validated
+      replace:
+        - text: skills/feature-spec/templates/good.md
+          by: the template
+'2':
+  files:
+    arc42-good.jsonld: |
+      {"@context":"https://mif-spec.dev/schema/context.jsonld","@type":"Concept","@id":"urn:mif:c5a6e64c-893c-51eb-b31c-fc7ba37f37d8","conceptType":"semantic","created":"2026-06-29T10:00:00Z","content":"# Architecture"}
+  faults:
+    - check: Output is valid JSON
+      replace:
+        - text: '"@context"'
+          by: '@context'
+    - check: '@type is Concept'
+      replace:
+        - text: '"Concept"'
+          by: '"Document"'
+    - check: '@id matches the canonical id from the source doc''s frontmatter'
+      replace:
+        - text: c5a6e64c
+          by: '00000000'
+    - check: content field is present with the projected body
+      replace:
+        - text: '"content"'
+          by: '"body"'
+'3':
+  files:
+    restored.md: |
+      ---
+      id: urn:mif:404c33f0-3023-5844-868e-335e7326a345
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # API Timeout Note
+
+      The payments API times out after 30s under load.
+  faults:
+    - check: Frontmatter carries the id of the JSON-LD @id
+      replace:
+        - text: 404c33f0-3023-5844-868e-335e7326a345
+          by: api-timeout-note
+    - check: Frontmatter carries the type from conceptType
+      replace:
+        - text: 'type: semantic'
+          by: 'conceptType: semantic'
+    - check: Body content is projected into the markdown
+      replace:
+        - text: |+
+            # API Timeout Note
+
+          by: ''
+'4':
+  files:
+    roundtrip-report.md: |
+      round-trip OK (lossless md<->jsonld): skills/changelog/templates/good.md
+  faults:
+    - check: Report states the round-trip is lossless
+      replace:
+        - text: round-trip OK (lossless md<->jsonld)
+          by: converted
+    - check: Report does not contain a FAILED marker
+      replace:
+        - text: round-trip OK
+          by: round-trip FAILED, then round-trip OK
+'5':
+  files:
+    draft-note.md: |
+      ---
+      type: semantic
+      title: Draft Note
+      ---
+
+      # Draft Note
+
+      Some content without required MIF fields.
+    invalid-report.md: |
+      mif-validate: cannot read/project draft-note.md: frontmatter missing required field: id
+  faults:
+    - check: The stripped-down doc was saved as instructed
+      delete: draft-note.md
+    - check: Report captures the specific missing-field error naming id
+      replace:
+        - text: 'missing required field: id'
+          by: is broken
+    - check: Report does not claim VALID for a doc missing a required field
+      replace:
+        - text: 'mif-validate:'
+          by: 'RESULT: VALID mif-validate:'
+'6':
+  files:
+    level2-gap-report.md: |
+      mif-validate scratch-l1.md
+        RESULT: INVALID at MIF L2
+        missing: namespace, modified, temporal
+  faults:
+    - check: Names the missing namespace field
+      replace:
+        - text: namespace
+          by: one field
+    - check: Names the missing modified field
+      replace:
+        - text: modified
+          by: one field
+    - check: Names the missing temporal field
+      replace:
+        - text: temporal
+          by: one field
+    - check: Does not claim the scratch doc is valid at L2
+      replace:
+        - text: 'RESULT: INVALID'
+          by: 'RESULT: VALID'
+'7':
+  files:
+    hydrate-notes.md: |
+      Run `npm run hydrate-schema`. It gets the schema from mif-spec.dev and puts it into
+      a cache on your computer. The site has the authority; the cache only saves time.
+  faults:
+    - check: Names the exact command to run
+      replace:
+        - text: npm run hydrate-schema
+          by: npm install
+    - check: Names mif-spec.dev as the canonical source
+      replace:
+        - text: mif-spec.dev
+          by: the web
+    - check: Describes the bundled schema as a cache, not the authority
+      replace:
+        - text: cache
+          by: folder

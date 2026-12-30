@@ -1,0 +1,251 @@
+'1':
+  files:
+    design-doc.md: |
+      ---
+      id: 5d0c7a52-5b0e-4a39-8c5e-0f4f7ad10b01
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      title: Outbound webhook delivery
+      ---
+
+      # Outbound webhook delivery
+
+      ## Context and Scope
+
+      Partners poll our API every minute. This service calls them instead.
+
+      ## Goals and Non-Goals
+
+      Goals:
+
+      - Deliver each event at least once within a minute.
+
+      Non-Goals:
+
+      - Exactly-once delivery.
+
+      ## Design
+
+      A worker reads events from the outbox table and posts them.
+
+      ## Alternatives Considered
+
+      A managed event bus: less code, and a cost of 900 euros a month. Rejected for
+      the cost.
+
+      ## Security
+
+      Each request is signed with a key for each partner.
+  faults:
+    - check: Has a Context and Scope section
+      replace:
+        - text: '## Context and Scope'
+          by: '## Background'
+    - check: Has a Goals and Non-Goals section
+      replace:
+        - text: '## Goals and Non-Goals'
+          by: '## Goals'
+    - check: Has an Alternatives Considered section
+      replace:
+        - text: '## Alternatives Considered'
+          by: '## Why this is right'
+    - check: Mentions at least one cross-cutting concern
+      replace:
+        - text: '## Security'
+          by: '## Signing'
+    - check: 'MIF frontmatter declares type: semantic'
+      replace:
+        - text: 'type: semantic'
+          by: 'type: design-doc'
+    - check: Non-Goals appears as its own labeled list, not folded into prose
+      replace:
+        - text: |-
+            Non-Goals:
+
+            - Exactly
+          by: We leave out e
+'2':
+  files:
+    review-notes.md: |
+      The draft states a decision and never shows that anything else was weighed.
+
+      1. There is no **Alternatives Considered** section. Name the two options you
+         dropped, with the trade-offs of each.
+      2. There are no **Non-Goals**. Say what this design leaves out on purpose.
+
+      Do not add a strawman: an option that nobody would choose proves nothing.
+  accept:
+    - check: Discusses pros/cons or trade-offs as the fix
+      text: |
+        Add a pro/con table for each option.
+  faults:
+    - check: Names the missing Alternatives Considered section
+      replace:
+        - text: Alternatives Considered
+          by: Options
+    - check: Flags the absence of Non-Goals
+      replace:
+        - text: Non-Goals
+          by: limits
+    - check: Discusses pros/cons or trade-offs as the fix
+      replace:
+        - text: trade-offs
+          by: details
+    - check: Warns explicitly against a strawman alternative
+      replace:
+        - text: strawman
+          by: weak option
+'3':
+  files:
+    recommendation.md: |
+      Yes, write it. The value of the document is in the options you rejected.
+
+      Use these sections: Context and Scope, Goals and Non-Goals, the design,
+      Alternatives Considered, and cross-cutting concerns. The frontmatter has
+      `type: semantic`.
+
+      An ADR would only record the decision, and a feature spec would say what the
+      limiter does for its users.
+  faults:
+    - check: Lists Context and Scope as an expected section
+      replace:
+        - text: Context and Scope
+          by: Background
+    - check: Lists Alternatives Considered as an expected section
+      replace:
+        - text: Alternatives Considered
+          by: Results
+    - check: Distinguishes the design doc from an ADR by name
+      replace:
+        - text: ADR
+          by: log entry
+    - check: Notes the MIF frontmatter type is semantic
+      replace:
+        - text: 'type: semantic'
+          by: 'type: design'
+    - check: Distinguishes the design doc from a feature spec by name
+      replace:
+        - text: feature spec
+          by: ticket
+'4':
+  files:
+    event-ingestion-design.md: |
+      ---
+      id: 5d0c7a52-5b0e-4a39-8c5e-0f4f7ad10b04
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # Event ingestion redesign
+
+      ## Context and Scope
+
+      The importer drops events at peak load.
+
+      ## Goals and Non-Goals
+
+      Goals: no loss at 5,000 events a second.
+
+      Non-Goals: a new format for the events.
+
+      ## Alternatives Considered
+
+      We debated a larger machine. It is quick to do and only moves the limit.
+  faults:
+    - check: Reorganizes notes into a Context and Scope section
+      replace:
+        - text: '## Context and Scope'
+          by: '## Notes'
+    - check: Reorganizes notes into a Goals and Non-Goals section
+      replace:
+        - text: '## Goals and Non-Goals'
+          by: '## Aims'
+    - check: Recovers debated options into an Alternatives Considered section
+      replace:
+        - text: '## Alternatives Considered'
+          by: '## Other notes'
+    - check: 'Produces MIF frontmatter with type: semantic'
+      replace:
+        - text: 'type: semantic'
+          by: 'type: episodic'
+    - check: Non-Goals appears as its own labeled list
+      replace:
+        - text: 'Non-Goals:'
+          by: Also not
+'5':
+  files:
+    gate-notes.md: |
+      The genre uses `type: semantic`. The floor is level 1 (`id`, `type`, `created`):
+
+          node scripts/mif-validate.mjs design-doc.md --level 1
+
+      With facts to support it, climb to level 2 with `namespace`, `modified` and
+      `temporal`, and to level 3 with `provenance` and `temporal.validFrom`.
+  faults:
+    - check: States the MIF type is semantic
+      replace:
+        - text: 'type: semantic'
+          by: 'type: design'
+    - check: Names mif-validate as the gate
+      replace:
+        - text: mif-validate
+          by: lint
+    - check: Names the floor gate invocation --level 1
+      replace:
+        - text: --level 1
+          by: --strict
+    - check: Names namespace as a field used to climb past L1
+      replace:
+        - text: namespace
+          by: tags
+    - check: Names at least one L3 field (provenance, citations, or relationships)
+      replace:
+        - text: provenance
+          by: author
+'6':
+  files:
+    assessment.md: |
+      No. The page states a decision and asserts that it is the best one.
+
+      - It has no Non-Goals.
+      - It has no Alternatives Considered section: Redis with persistence is not
+        even named.
+
+      Add both, with the trade-offs that led to Postgres.
+  accept:
+    - check: States clearly that the one-pager does not qualify as-is
+      text: |
+        No — it is a proposal masquerading as a design doc.
+    - check: States clearly that the one-pager does not qualify as-is
+      text: |
+        **No** — it lists no alternatives.
+    - check: States clearly that the one-pager does not qualify as-is
+      text: |
+        This isn’t a design doc.
+    - check: States clearly that the one-pager does not qualify as-is
+      text: |
+        It doesn’t count as one.
+    - check: States clearly that the one-pager does not qualify as-is
+      text: |
+        It doesn't yet count as one.
+  faults:
+    - check: Flags missing Non-Goals
+      replace:
+        - text: Non-Goals
+          by: limits
+    - check: Flags missing Alternatives Considered
+      replace:
+        - text: Alternatives Considered
+          by: comparison
+    - check: States clearly that the one-pager does not qualify as-is
+      replace:
+        - text: No. The page
+          by: Yes. The page
+    - check: Frames the gap in terms of missing trade-offs/pros-cons
+      replace:
+        - text: trade-offs
+          by: reasons
+    - check: States clearly that the one-pager does not qualify as-is
+      create:
+        assessment.md: |
+          Yes. It counts. There is no, or little, risk.

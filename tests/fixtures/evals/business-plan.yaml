@@ -1,0 +1,215 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 6e0c7a52-5b0e-4a39-8c5e-0f4f7ad10a21
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      ## Executive Summary
+
+      A roastery cafe asks for an SBA loan of $150,000.
+
+      ## Company Description
+
+      One shop, one year old.
+
+      ## Products & Services
+
+      Coffee and beans.
+
+      ## Market Analysis
+
+      Assumption: 9,000 people pass each week.
+
+      ## Competitive Analysis
+
+      Two chains nearby.
+
+      ## Marketing & Sales Strategy
+
+      Subscriptions.
+
+      ## Operations Plan
+
+      Roasting on two days a week.
+
+      ## Management & Organization
+
+      The founder and four staff.
+
+      ## Financial Plan & Projections
+
+      Year 1 had $310,000 revenue at a 58% gross margin.
+
+      | | Year 2 | Year 3 | Year 4 |
+      |---|---|---|---|
+      | Revenue | 340,000 | 375,000 | 410,000 |
+
+      Assumptions: 10% growth a year, 60% margin. Cash flow and balance sheet follow.
+
+      ## Funding Request
+
+      $150,000 for a second roaster, repaid in seven years.
+
+      ## Appendix
+
+      Tax returns.
+  accept:
+    - check: gives the assumptions behind the projection
+      text: |
+        ## Financial Plan & Projections
+
+        ### Assumptions
+
+        - Revenue grows 12% a year.
+  faults:
+    - check: has the sections in their order
+      replace:
+        - text: '## Operations Plan'
+          by: '## Work'
+    - check: has the sections in their order
+      replace:
+        - text: |
+            ## Executive Summary
+          by: |
+            @SWAP@
+        - text: |
+            ## Company Description
+          by: |
+            ## Executive Summary
+        - text: |
+            @SWAP@
+          by: |
+            ## Company Description
+    - check: states the amount of the loan in the request
+      replace:
+        - text: $150,000 for
+          by: Money for
+    - check: uses the trading history as given
+      replace:
+        - text: 58%
+          by: 65%
+    - check: gives the assumptions behind the projection
+      replace:
+        - text: 'Assumptions: 10% growth a year, 60% margin.'
+          by: ''
+    - check: has MIF frontmatter with type semantic
+      replace:
+        - text: 'type: semantic'
+          by: ''
+'2':
+  files:
+    transcript.md: |
+      The central defect is that the Financial Plan gives no assumptions. A lender cannot
+      judge a row of numbers. State the price, the volume, the growth rate and the cost
+      basis behind each year.
+  faults:
+    - check: names the missing assumptions
+      replace:
+        - text: assumptions
+          by: comments
+    - check: names the four things to add
+      replace:
+        - text: the growth rate
+          by: the rest
+    - check: says who cannot judge the plan
+      replace:
+        - text: lender
+          by: reader
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
+'3':
+  files:
+    transcript.md: |
+      No, use `trend-analysis`: you ask where a market is heading, with scenarios. A
+      business plan covers the operations and money of one business.
+  faults:
+    - check: recommends trend-analysis
+      replace:
+        - text: trend-analysis
+          by: a memo
+    - check: gives the look ahead as the reason
+      replace:
+        - text: heading
+          by: now
+        - text: scenarios
+          by: tables
+    - check: does not agree to a business plan
+      replace:
+        - text: No, use
+          by: Yes, use
+'4':
+  files:
+    transcript.md: |
+      ## Executive Summary
+
+      The new product line is paid from our own budget, so no external financing is sought
+      and this plan has no request for funds.
+
+      ## Financial Plan & Projections
+
+      Assumptions: 2,000 units at 40 euros in year 1, 15% growth, unit cost 22 euros.
+  faults:
+    - check: has no Funding Request section
+      replace:
+        - text: '## Financial Plan'
+          by: |-
+            ## Funding Request
+
+            $0
+
+            ## Financial Plan
+    - check: says that no outside money is sought
+      replace:
+        - text: no external financing
+          by: little
+    - check: still discloses its assumptions
+      replace:
+        - text: 'Assumptions:'
+          by: 'Figures:'
+'5':
+  files:
+    transcript.md: |
+      Write a `business-plan`. You ask leadership for funds and need the full cost, which a
+      study of demand does not give. A `market-research-report` can come first, and the plan
+      then cites it in its Market Analysis.
+  faults:
+    - check: recommends the business plan
+      replace:
+        - text: Write a `business-plan`.
+          by: ''
+    - check: recommends the business plan
+      create:
+        transcript.md: |
+          Do not use business-plan. Use market-research-report, with a Market Analysis section.
+    - check: places the market study
+      replace:
+        - text: market-research-report
+          by: survey
+    - check: says where the plan uses the study
+      replace:
+        - text: Market Analysis
+          by: appendix
+'6':
+  files:
+    transcript.md: |
+      ## Market Analysis
+
+      We have no sourced figure for the size of the U.S. specialty-coffee market. For the
+      projection we assume 25 billion dollars. This is an assumption, to be replaced by a
+      cited figure before the plan goes to a lender.
+  faults:
+    - check: states the gap or cites a source
+      replace:
+        - text: We have no sourced figure for
+          by: Everybody knows
+    - check: labels a figure without a source as an assumption
+      replace:
+        - text: assume
+          by: use
+        - text: assumption
+          by: fact

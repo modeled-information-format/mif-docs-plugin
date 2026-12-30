@@ -87,6 +87,38 @@
       "prompt": "Provenance capture sounds useful — turn it on for this project so documents get stamped automatically.",
       "expected_output": "Explains the consent model before or while acting: capture and stamp are off by default, configured under the mifProvenance key in .claude/settings.json ({\"mifProvenance\": {\"capture\": true, \"stamp\": \"auto\"}}), an explicit disable at any settings scope wins over every enable, and a malformed settings file disables rather than enables. Notes the trust ceiling (user_stated, unsigned local ledger).",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "\"mifProvenance\":\\s*\\{[^}]*\"capture\":\\s*true",
+          "description": "shows the setting that turns the capture on"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "\"stamp\":\\s*\"auto\"",
+          "description": "shows the setting that stamps by itself"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(off|disabled)([\\s-]+by[\\s-]+default|\\s+until)|by\\s+default[^.]{0,20}\\b(off|disabled)|\\bopt-in\\b",
+          "description": "says that both are off by default"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?is)\\bdisabl\\w*.{0,60}\\b(wins?|overrides?|takes\\s+precedence|beats|prevails|trumps)\\b|\\b(wins?|overrides?|precedence|beats|prevails|trumps)\\b.{0,60}\\bdisabl",
+          "description": "says that switching it off wins at every scope"
+        },
+        {
+          "type": "file_contains",
+          "file": "transcript.md",
+          "literal": "user_stated",
+          "description": "names the highest trust level"
+        }
+      ],
       "expectations": [
         "Writes the mifProvenance key into the project's .claude/settings.json (or shows exactly that edit) rather than inventing a different config surface",
         "States that refusal wins across scopes and that config errors fail closed to disabled",

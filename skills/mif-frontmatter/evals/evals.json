@@ -92,10 +92,10 @@
           "description": "References the grade-down rule by name"
         },
         {
-          "type": "file_not_contains",
+          "type": "regex_not_match",
           "file": "transcript.md",
-          "literal": "placeholder",
-          "description": "Does not suggest writing placeholder values to reach a higher level"
+          "pattern": "(?im)^\\s*(namespace|modified|temporal|provenance):|(?<!\\b(?:not|no|never|without|avoid\\w*|rather\\s+than|instead\\s+of)\\b[^.]{0,60}|n['’]t\\b[^.]{0,60})\\bplaceholders?\\b(?![^.]{0,80}\\b(not|never|fabricat\\w*|dishonest|false|mislead\\w*|invent\\w*|wrong|avoid\\w*)\\b)",
+          "description": "Shows no frontmatter line of a higher level, not even with a placeholder"
         }
       ],
       "expectations": [
@@ -214,7 +214,7 @@
         {
           "type": "regex_match",
           "file": "transcript.md",
-          "pattern": "(?i)(need|require|missing|cannot|can't).{0,40}(created|date)",
+          "pattern": "(?is)(need|require|missing|cannot|can't).{0,40}(created|date)",
           "description": "Flags the missing created date as blocking rather than proceeding silently"
         },
         {

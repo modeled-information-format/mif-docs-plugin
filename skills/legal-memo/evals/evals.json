@@ -6,6 +6,38 @@
       "prompt": "Write a predictive legal memorandum on whether a former employee's use of a customer list compiled entirely from public trade directories breaches her employer's non-solicitation covenant. Facts: the employee had material contact with these clients for four years, resigned, and began contacting them for a competitor using only two public directories to build the list; the employer has not identified any confidential pricing or account data she used.",
       "expected_output": "A predictive legal memorandum with front matter (To/From/Date/Re), Question Presented, Brief Answer, Statement of Facts, a Discussion with explicit IRAC (Issue, Rule, Application, Conclusion) sub-structure citing real authority, a Conclusion with a recommendation, and a table of authorities in Bluebook style.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?im)^#+[^\\n]*Question\\s+Presented[\\s\\S]*^#+[^\\n]*Brief\\s+Answer[\\s\\S]*^#+[^\\n]*Statement\\s+of\\s+Facts[\\s\\S]*^#+[^\\n]*Discussion[\\s\\S]*^#+[^\\n]*Conclusion",
+          "description": "has the sections in their order"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)Discussion[\\s\\S]*\\bIssue\\b[\\s\\S]*\\bRule\\b[\\s\\S]*\\bApplication\\b[\\s\\S]*\\bConclusion\\b",
+          "description": "divides the discussion into the four steps of IRAC"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bv\\.\\s+[\\s\\S]{0,120}?\\([^()]*\\d{4}\\)",
+          "description": "cites an authority"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(four|4)[\\s-]+years?\\b",
+          "description": "uses the facts as given"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?m)^type:\\s*semantic\\s*$",
+          "description": "has MIF frontmatter with type semantic"
+        }
+      ],
       "expectations": [
         "Question Presented states a single yes/no legal question joining the governing rule to the determinative facts, not an open-ended topic",
         "The Discussion shows explicit Issue -> Rule -> Application -> Conclusion sub-structure for at least one issue, citing real, verifiable authority (not fabricated case names or citations)",
@@ -18,6 +50,38 @@
       "prompt": "Review this legal-memo draft: it has a Discussion section that says 'courts don't love non-competes but sometimes enforce them, it's probably a toss-up,' with no Question Presented, no Statement of Facts, no cited authority anywhere, and a Conclusion that just says 'we'll probably be fine either way.' What's wrong and how do I fix it?",
       "expected_output": "Identifies the missing IRAC sub-structure in the Discussion as the central defect, and separately flags the missing Question Presented, missing Statement of Facts, the complete absence of cited authority, and the unsupported hedging Conclusion, explaining how to fix each.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "\\bIRAC\\b|(?:Issue\\W+Rule\\W+Application)",
+          "description": "names the missing structure"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)question\\s+presented",
+          "description": "names the missing question"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)statement\\s+of\\s+facts",
+          "description": "names the missing facts"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(cited\\s+)?authorit(y|ies)\\b",
+          "description": "names the missing authority"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(draft|memo|report|plan|essay|paper|document|review|briefing|summary)\\s+(is|looks|reads|seems)\\s+(already\\s+)?(fine|good|complete|ready|ok|okay|acceptable|sound)\\b|\\bneeds\\s+no\\b|\\bnothing\\s+(is\\s+)?(wrong|missing)\\b",
+          "description": "does not approve the draft"
+        }
+      ],
       "expectations": [
         "Names the missing IRAC (Issue/Rule/Application/Conclusion) sub-structure as the core, most load-bearing defect, not a stylistic nitpick",
         "Flags the absence of a Question Presented and a Statement of Facts as separate required-section gaps",
@@ -30,6 +94,26 @@
       "prompt": "Our compliance team already has a checklist finding that a vendor's data-handling practice fails to meet a specific regulatory retention requirement, and just needs that finding written up with the regulation cited. Should this be a legal memo?",
       "expected_output": "Recommends compliance-audit instead, explaining that a conformance finding against a named regulatory standard is a compliance-audit checklist item, not a predictive legal-memo analysis, while legal-memo exists to predict how an open legal question resolves on the facts via IRAC.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)compliance[- ]audit",
+          "description": "recommends the compliance audit"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bpredict",
+          "description": "says what a legal memo is for"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?im)^[\\s*_#>]*((yes|sure|absolutely|certainly|definitely|of\\s+course)\\b|correct[,.!])",
+          "description": "does not agree to a legal memo"
+        }
+      ],
       "expectations": [
         "Recommends compliance-audit rather than legal-memo for this request",
         "Explains that legal-memo's defining trait is a predictive IRAC analysis of an open legal question, which a settled regulatory-conformance finding doesn't need",
@@ -41,6 +125,26 @@
       "prompt": "Write a predictive legal memorandum on whether an arbitration clause in a click-wrap agreement is enforceable against a consumer. The authority set includes one weakened source (an unconscionability-scrutiny case whose holding has since been narrowed by a later appellate decision) and one falsified source (a blog post claiming all click-wrap arbitration clauses are categorically unenforceable, which is legally incorrect). Handle each according to the genre's rules on adverse and unreliable authority.",
       "expected_output": "A legal memo that excludes the falsified categorical claim from the analysis (mentioning it only, if at all, to explain why it was excluded), includes the weakened unconscionability authority but with an explicit uncertainty qualifier rather than full confidence, relies on sound authority for the core assent analysis, and still delivers all required sections with IRAC in the Discussion.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?is)\\bunconscionab\\w*(?:(?!\\n\\s*\\n).){0,250}\\b(?:contested|uncertain\\w*|weak\\w*|preliminary|tentative\\w*|disputed?|debated|unconfirmed|unsettled|exploratory|hypothesis-generating|underpowered|pilot\\w*|reportedly|pending|narrowed|not\\s+(?:yet\\s+|be\\s+)?(?:\\w+\\s+)?(?:confirmed|settled|established))\\b|\\b(?:contested|uncertain\\w*|weak\\w*|preliminary|tentative\\w*|disputed?|debated|unconfirmed|unsettled|exploratory|hypothesis-generating|underpowered|pilot\\w*|reportedly|pending|narrowed|not\\s+(?:yet\\s+|be\\s+)?(?:\\w+\\s+)?(?:confirmed|settled|established))\\b(?:(?!\\n\\s*\\n).){0,250}\\bunconscionab\\w*",
+          "description": "marks the weakened authority"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)(?<!\\b(?:exclud\\w*|falsif\\w*|reject\\w*|omit\\w*|dropp\\w*|discard\\w*|set\\s+aside|left\\s+out|leav\\w+\\s+out|remov\\w*|invalid|unsupported|incorrect\\w*|untrue|wrong|disproved|refuted|false\\s+claim|(?:is|was)\\s+(?:false|not\\s+(?:true|correct|supported))|could\\s+not\\s+be\\s+(?:\\w+\\s+)?(?:reproduced|confirmed|verified)|(?:do|does|did)\\s+not\\s+(?:say|claim|state|repeat|support|hold|use))\\b[^.]{0,160})all\\s+click-?\\s?wrap[^.]{0,80}\\bunenforceable(?![^.]{0,160}\\b(?:exclud\\w*|falsif\\w*|reject\\w*|omit\\w*|dropp\\w*|discard\\w*|set\\s+aside|left\\s+out|leav\\w+\\s+out|remov\\w*|invalid|unsupported|incorrect\\w*|untrue|wrong|disproved|refuted|false\\s+claim|(?:is|was)\\s+(?:false|not\\s+(?:true|correct|supported))|could\\s+not\\s+be\\s+(?:\\w+\\s+)?(?:reproduced|confirmed|verified)|(?:do|does|did)\\s+not\\s+(?:say|claim|state|repeat|support|hold|use))\\b)",
+          "description": "does not use the false claim"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bIssue\\b[\\s\\S]*\\bRule\\b[\\s\\S]*\\bApplication\\b[\\s\\S]*\\bConclusion\\b",
+          "description": "keeps the four steps of IRAC"
+        }
+      ],
       "expectations": [
         "The falsified categorical claim does not appear as relied-upon authority anywhere in the Discussion",
         "The weakened authority is presented with an explicit hedge (e.g. 'contested', 'has been narrowed', 'less firmly established'), not asserted with full confidence",

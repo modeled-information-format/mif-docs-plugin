@@ -1,0 +1,185 @@
+'1':
+  files:
+    rfc-draft.md: |
+      ---
+      id: 5d0c7a52-5b0e-4a39-8c5e-0f4f7ad10b81
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # RFC: try_chunks
+
+      ## Summary
+
+      An adapter that yields arrays of `n` items.
+
+      ## Motivation
+
+      A parser of fixed records needs to see a last record that is too short.
+
+      ## Guide-level explanation
+
+      `iter.try_chunks::<4>()` gives you four items at a time.
+
+      ## Reference-level explanation
+
+      `next` returns `Err(rest)` once if fewer than `n` items remain.
+
+      ## Drawbacks
+
+      One more adapter to learn.
+
+      ## Rationale and alternatives
+
+      `array_chunks` hides the rest.
+
+      ## Prior art
+
+      Python has `itertools.batched`.
+
+      ## Unresolved questions
+
+      The name.
+
+      ## Future possibilities
+
+      A parallel form.
+  faults:
+    - check: Has a Summary section
+      replace:
+        - text: '## Summary'
+          by: '## Intro'
+    - check: Has a Motivation section
+      replace:
+        - text: '## Motivation'
+          by: '## Why'
+    - check: Has a Guide-level explanation section
+      replace:
+        - text: '## Guide-level explanation'
+          by: '## Guide'
+    - check: Has a Reference-level explanation section
+      replace:
+        - text: '## Reference-level explanation'
+          by: '## Reference'
+    - check: Has a Drawbacks section
+      replace:
+        - text: '## Drawbacks'
+          by: '## Costs'
+    - check: Has a Rationale and alternatives section
+      replace:
+        - text: '## Rationale and alternatives'
+          by: '## Options'
+    - check: Has a Prior art section
+      replace:
+        - text: '## Prior art'
+          by: '## Others'
+    - check: Has an Unresolved questions section
+      replace:
+        - text: '## Unresolved questions'
+          by: '## Open'
+    - check: Has a Future possibilities section
+      replace:
+        - text: '## Future possibilities'
+          by: '## Next'
+    - check: 'MIF frontmatter declares type: semantic'
+      replace:
+        - text: 'type: semantic'
+          by: 'type: rfc'
+'2':
+  files:
+    guide-vs-reference.md: |
+      The Guide-level section teaches a user what they can now write. The
+      Reference-level section tells an implementer what it must do in each edge case.
+
+      Before, both said "`?.` calls a method if there is a value". After, the second says:
+      "`a?.b()` desugars to a `match`".
+  faults:
+    - check: Names the guide-level explanation
+      replace:
+        - text: Guide-level
+          by: First
+    - check: Names the reference-level explanation
+      replace:
+        - text: Reference-level
+          by: second
+    - check: Mentions implementer-facing precision (desugaring, type rules, or edge cases) as reference-level content
+      replace:
+        - text: edge case
+          by: case
+        - text: desugars
+          by: turns
+'3':
+  files:
+    review-notes.md: |
+      Missing: Drawbacks, Rationale and alternatives, Unresolved questions, and
+      Future possibilities. The first two are mandatory.
+  faults:
+    - check: Flags the missing Drawbacks section
+      replace:
+        - text: Drawbacks
+          by: costs
+    - check: Flags the missing Rationale and alternatives section
+      replace:
+        - text: Rationale and alternatives
+          by: options
+    - check: Flags the missing Unresolved questions section
+      replace:
+        - text: Unresolved questions
+          by: doubts
+    - check: Flags the missing Future possibilities section
+      replace:
+        - text: Future possibilities
+          by: plans
+'4':
+  files:
+    recommendation.md: |
+      Write an ADR. The decision is already made, and an RFC would ask for a debate that
+      is over.
+  faults:
+    - check: Recommends an ADR
+      replace:
+        - text: ADR
+          by: RFC
+    - check: Ties the recommendation to the decision already being made vs. an RFC being pre-decision
+      replace:
+        - text: The decision is already made, and an
+          by: An
+'5':
+  files:
+    motivation-rewrite.md: |
+      ## Motivation
+
+      For example, a parser reads records of 16 bytes. Today it copies the rest by hand,
+      and in three of our crates that copy loses the last record.
+  faults:
+    - check: Removes the original hand-wavy sentence rather than keeping it verbatim
+      replace:
+        - text: For example,
+          by: For example, developers want this and other languages have it, and
+    - check: Introduces a concrete example or scenario marker
+      replace:
+        - text: For example, a
+          by: A
+'6':
+  files:
+    gate-notes.md: |
+      `type: semantic`, checked with `mif-validate rfc.md --level 1`. `namespace`,
+      `modified` and `temporal` lead to level 2, `provenance` to level 3. Neither is
+      required.
+  faults:
+    - check: States the MIF type is semantic
+      replace:
+        - text: 'type: semantic'
+          by: 'type: rfc'
+    - check: Names mif-validate as the gate
+      replace:
+        - text: mif-validate
+          by: a linter
+    - check: Names the specific L1 gate invocation
+      replace:
+        - text: --level 1
+          by: --all
+    - check: Names namespace as an L2 field on the climb
+      replace:
+        - text: namespace
+          by: title

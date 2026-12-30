@@ -1,0 +1,155 @@
+'1':
+  files:
+    prd.md: |
+      ---
+      id: 5d0c7a52-5b0e-4a39-8c5e-0f4f7ad10b61
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # Saved carts
+
+      ## Problem Statement
+
+      30% of signed-in shoppers leave a cart to compare prices and do not return.
+
+      ## Goals & Success Metrics
+
+      Lower that share to 24% in one quarter.
+
+      ## Requirements
+
+      - WHEN a signed-in shopper returns within 30 days THE SYSTEM SHALL show the cart.
+
+      ## Scope & Non-Goals
+
+      Not for shoppers who are not signed in.
+  faults:
+    - check: Has a Problem Statement section
+      replace:
+        - text: '## Problem Statement'
+          by: '## Solution'
+    - check: Has a Goals & Success Metrics section
+      replace:
+        - text: '## Goals & Success Metrics'
+          by: '## Hopes'
+    - check: At least one requirement is expressed as a testable EARS (WHEN/IF/WHILE ... SHALL) criterion
+      replace:
+        - text: THE SYSTEM SHALL show
+          by: we show
+    - check: Has a Non-Goals section
+      replace:
+        - text: '& Non-Goals'
+          by: ''
+    - check: 'MIF frontmatter declares type: semantic'
+      replace:
+        - text: 'type: semantic'
+          by: 'type: prd'
+'2':
+  files:
+    prd.md: |
+      ## Problem Statement
+
+      Stores sell stock that the warehouse no longer has.
+
+      ## Goals & Success Metrics
+
+      Fewer than 1% of orders cancelled for missing stock.
+
+      ## Non-Goals
+
+      Forecasts of demand.
+  faults:
+    - check: Rewrite has a Problem Statement section
+      replace:
+        - text: '## Problem Statement'
+          by: '## Plan'
+    - check: Rewrite adds a Non-Goals section that the draft lacked
+      replace:
+        - text: '## Non-Goals'
+          by: '## Notes'
+    - check: Rewrite does not keep the original solution-first opening line verbatim
+      replace:
+        - text: Stores sell
+          by: We'll build a Go microservice. Stores sell
+'3':
+  files:
+    requirements.md: |
+      - WHEN a user turns off a kind of notification THE SYSTEM SHALL stop sending it
+        within 60 seconds.
+  faults:
+    - check: At least one requirement uses EARS WHEN/IF/WHILE ... SHALL form
+      replace:
+        - text: THE SYSTEM SHALL
+          by: we
+    - check: Vague subjective phrasing from the original draft is removed
+      replace:
+        - text: within 60 seconds
+          by: reasonably quickly
+'4':
+  files:
+    prd.md: |
+      ## Problem Statement
+
+      The risk team learns about fraud too late.
+
+      ## Goals & Success Metrics
+
+      - Share of cases found within an hour: TBD (risk team)
+
+      ## Open Questions
+
+      - Which alerts matter most?
+  faults:
+    - check: Still produces a Goals & Success Metrics section despite missing data
+      replace:
+        - text: '## Goals & Success Metrics'
+          by: '## Goals'
+    - check: Marks unknown metric values as placeholders rather than fabricating them
+      replace:
+        - text: TBD (risk team)
+          by: 95%
+    - check: Still produces an Open Questions section
+      replace:
+        - text: '## Open Questions'
+          by: '## Notes'
+'5':
+  files:
+    comparison.md: |
+      A PRD starts from the problem and says what we want to reach and why. How it is
+      built belongs in a `feature-spec`, and a design doc weighs the ways to do it.
+  faults:
+    - check: Names feature-spec as the technical-how alternative
+      replace:
+        - text: feature-spec
+          by: ticket
+    - check: Names a design doc as another technical-how alternative
+      replace:
+        - text: design doc
+          by: memo
+    - check: States the PRD answers what/why rather than how
+      replace:
+        - text: starts from the problem and says what we want to reach and why. How it is
+          by: is long. How it is
+'6':
+  files:
+    gate-notes.md: |
+      `type: semantic`, checked with `mif-validate prd.md --level 1`. Level 2 adds
+      `namespace`, `modified` and `temporal`.
+  faults:
+    - check: States the MIF type is semantic
+      replace:
+        - text: 'type: semantic'
+          by: 'type: prd'
+    - check: Names mif-validate as the gate
+      replace:
+        - text: mif-validate
+          by: a linter
+    - check: Names the specific gate invocation --level 1
+      replace:
+        - text: --level 1
+          by: --all
+    - check: Names namespace as an L2 field to climb to
+      replace:
+        - text: namespace
+          by: title

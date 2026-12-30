@@ -52,7 +52,7 @@
         {
           "type": "regex_match",
           "file": "runbook.md",
-          "pattern": "(?i)(SLO|threshold|p99)",
+          "pattern": "(?i)(\\bSLOs?\\b|threshold|p99)",
           "description": "Detection names a measurable threshold/SLO term"
         },
         {

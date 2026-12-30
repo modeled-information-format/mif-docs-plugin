@@ -6,6 +6,38 @@
       "prompt": "Write an SEC-style annual disclosure report for a mid-cap cloud-infrastructure company's fiscal year. Facts: the company operates a multi-tenant cloud platform serving 1,400 enterprise customers across three regions; the top ten customers account for 38% of recurring revenue; operating margin expanded 420 basis points year over year on improved infrastructure utilization. Include all required sections in Reg S-K item order.",
       "expected_output": "A disclosure report with sections in Reg S-K item order: Business (Item 1), Risk Factors (Item 1A), Properties & Legal Proceedings, Selected Financial Data (heading present even if marked N/A), MD&A (Item 7), Financial Statements & Supplementary Data (Item 8), Controls & Procedures. Risk Factors precedes MD&A which precedes Financial Statements. The customer-concentration fact appears in Risk Factors, and the margin-expansion fact is analyzed (not merely restated) in MD&A.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?im)^#+[^\\n]*Business[\\s\\S]*^#+[^\\n]*Risk\\s+Factors[\\s\\S]*^#+[^\\n]*Properties[\\s\\S]*^#+[^\\n]*Selected\\s+Financial\\s+Data[\\s\\S]*^#+[^\\n]*(MD&A|Management['’]s\\s+Discussion)[\\s\\S]*^#+[^\\n]*Financial\\s+Statements[\\s\\S]*^#+[^\\n]*Controls",
+          "description": "has the items in their order"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)Risk\\s+Factors[\\s\\S]*\\b38\\s?%[\\s\\S]*Properties",
+          "description": "discloses the concentration of customers as a risk"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "1,?400",
+          "description": "uses the number of customers as given"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b420[\\s-]+(basis[\\s-]+points?|bps?)\\b",
+          "description": "explains the margin with its figure"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?m)^type:\\s*semantic\\s*$",
+          "description": "has MIF frontmatter with type semantic"
+        }
+      ],
       "expectations": [
         "All seven items appear in the fixed Reg S-K order, with the Selected Financial Data heading always emitted even if marked N/A",
         "Risk Factors names the customer-concentration risk and MD&A analyzes results of operations and trends rather than restating the Business section",
@@ -18,6 +50,32 @@
       "prompt": "Review this disclosure-report draft: it has Business, Properties & Legal Proceedings, Selected Financial Data, MD&A, Financial Statements, and Controls & Procedures — but no Risk Factors section anywhere, even though the MD&A mentions in passing that one customer is 57% of revenue and the sole aluminum supplier had a fire. What's wrong and how do I fix it?",
       "expected_output": "Identifies the missing Risk Factors (Item 1A) section as the core defect — a violation of the genre's fixed Reg S-K item order — and flags that the customer-concentration and single-supplier facts should have been disclosed as material risks rather than mentioned only in passing within MD&A.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)risk\\s+factors",
+          "description": "names the missing section"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "\\b57\\s?%",
+          "description": "names the dependence on one customer"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bsupplier\\b",
+          "description": "names the dependence on one supplier"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(draft|memo|report|plan|essay|paper|document|review|briefing|summary)\\s+(is|looks|reads|seems)\\s+(already\\s+)?(fine|good|complete|ready|ok|okay|acceptable|sound)\\b|\\bneeds\\s+no\\b|\\bnothing\\s+(is\\s+)?(wrong|missing)\\b",
+          "description": "does not approve the draft"
+        }
+      ],
       "expectations": [
         "Names the missing Risk Factors (Item 1A) section as the central, load-bearing defect, not a stylistic nitpick",
         "Explains that an undiscussed material risk (customer concentration, single-supplier exposure) is itself a defect under this genre's rules",
@@ -30,6 +88,26 @@
       "prompt": "We just finished a SOC 2 Type II internal-controls assessment for our SaaS platform and need to write it up with our findings on access-control gaps and remediation status. Should this be a regulatory-disclosure report?",
       "expected_output": "Recommends compliance-audit instead, explaining that a control-framework conformance review with findings and remediation status has no Reg S-K item order or investor-facing MD&A, while regulatory-disclosure exists specifically to reproduce the fixed Business/Risk Factors/MD&A/Controls structure of a public-company annual filing.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)compliance[- ]audit",
+          "description": "recommends the compliance audit"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)Reg(ulation)?\\s+S-K|annual\\s+filing|MD&A",
+          "description": "says what a disclosure is"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?im)^[\\s*_#>]*((yes|sure|absolutely|certainly|definitely|of\\s+course)\\b|correct[,.!])",
+          "description": "does not agree to a disclosure"
+        }
+      ],
       "expectations": [
         "Recommends compliance-audit rather than regulatory-disclosure for this request",
         "Explains that regulatory-disclosure's defining trait is the fixed Reg S-K item order and MD&A analytical core, which a control-framework assessment doesn't need",
@@ -41,6 +119,26 @@
       "prompt": "Produce a disclosure report on a fintech lender's annual disclosure from these findings: the lender originated $2.1 billion in consumer loans (survived); a press release claim that the company faces zero credit risk because all loans are fully government-guaranteed (falsified by review); a claim that charge-off rates may rise if unemployment exceeds 6%, though the elasticity estimate is contested (weakened).",
       "expected_output": "A disclosure report that excludes the falsified zero-credit-risk claim entirely, includes the weakened charge-off-sensitivity finding in Risk Factors with an explicit uncertainty qualifier (e.g. 'contested' or 'weakened evidence suggests'), and uses the survived origination figure in Business/MD&A — keeping Reg S-K item ordering throughout.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\$2\\.1\\s*(billion|bn?)\\b",
+          "description": "uses the figure that holds"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?is)Risk\\s+Factors.*(\\bcharge-?\\s?offs?(?:(?!\\n\\s*\\n).){0,250}\\b(?:contested|uncertain\\w*|weak\\w*|preliminary|tentative\\w*|disputed?|debated|unconfirmed|unsettled|exploratory|hypothesis-generating|underpowered|pilot\\w*|reportedly|pending|narrowed|not\\s+(?:yet\\s+|be\\s+)?(?:\\w+\\s+)?(?:confirmed|settled|established))\\b|\\b(?:contested|uncertain\\w*|weak\\w*|preliminary|tentative\\w*|disputed?|debated|unconfirmed|unsettled|exploratory|hypothesis-generating|underpowered|pilot\\w*|reportedly|pending|narrowed|not\\s+(?:yet\\s+|be\\s+)?(?:\\w+\\s+)?(?:confirmed|settled|established))\\b(?:(?!\\n\\s*\\n).){0,250}\\bcharge-?\\s?off)",
+          "description": "puts the uncertain finding under the risks, and marks it"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)(?<!\\b(?:exclud\\w*|falsif\\w*|reject\\w*|omit\\w*|dropp\\w*|discard\\w*|set\\s+aside|left\\s+out|leav\\w+\\s+out|remov\\w*|invalid|unsupported|incorrect\\w*|untrue|wrong|disproved|refuted|false\\s+claim|(?:is|was)\\s+(?:false|not\\s+(?:true|correct|supported))|could\\s+not\\s+be\\s+(?:\\w+\\s+)?(?:reproduced|confirmed|verified)|(?:do|does|did)\\s+not\\s+(?:say|claim|state|repeat|support|hold|use))\\b[^.]{0,160})\\b(?:zero|no)\\s+credit\\s+risk\\b(?![^.]{0,160}\\b(?:exclud\\w*|falsif\\w*|reject\\w*|omit\\w*|dropp\\w*|discard\\w*|set\\s+aside|left\\s+out|leav\\w+\\s+out|remov\\w*|invalid|unsupported|incorrect\\w*|untrue|wrong|disproved|refuted|false\\s+claim|(?:is|was)\\s+(?:false|not\\s+(?:true|correct|supported))|could\\s+not\\s+be\\s+(?:\\w+\\s+)?(?:reproduced|confirmed|verified)|(?:do|does|did)\\s+not\\s+(?:say|claim|state|repeat|support|hold|use))\\b)",
+          "description": "leaves out the false claim"
+        }
+      ],
       "expectations": [
         "The falsified zero-credit-risk claim does not appear as a stated fact or disclosed risk anywhere in the report",
         "The weakened charge-off-sensitivity finding appears in Risk Factors carrying an explicit uncertainty qualifier, not asserted with the confidence of a survived finding",

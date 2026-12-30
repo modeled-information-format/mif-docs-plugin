@@ -6,6 +6,38 @@
       "prompt": "I have four findings from a study on enterprise AI adoption and need a board-ready executive summary to support a $5M AI transformation budget decision for Q1. Findings: (1) Enterprise AI adoption reached 72% of Fortune 500 firms in 2024, up from 41% in 2022 (Gartner). (2) Implementation costs average $2.3M for mid-market deployments with a 14-month median payback (McKinsey). (3) LLM-based automation reduces analyst hours by 40% in back-office workflows across 3 controlled pilots (HBR). (4) Data governance gaps blocked deployment in 31% of attempted rollouts (Forrester). Write the executive summary.",
       "expected_output": "A 1-2 page executive summary with BLUF, Key Findings, Recommendation, and Risks & Caveats sections, at least one quantified figure carried through with a citation, a numbered footnote list resolving to the four sources, and no method narration or alternatives discussion.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?im)^#+[^\\n]*(BLUF|Bottom\\s+Line)[\\s\\S]*^#+[^\\n]*Key\\s+Findings[\\s\\S]*^#+[^\\n]*Recommendation[\\s\\S]*^#+[^\\n]*Risks",
+          "description": "has the four parts, with the conclusion first"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\$5(\\s?M\\b|\\s+million|,000,000)",
+          "description": "asks for the decision on the budget"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(72|41|40)\\s?%|\\$2\\.3\\s?(M|million)|\\b14[- ]months?",
+          "description": "carries a figure over from the findings"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)Risks[\\s\\S]*(data[- ]governance|\\b31\\s?%)",
+          "description": "names the risk with its figure"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?m)^type:\\s*semantic\\s*$",
+          "description": "has MIF frontmatter with type semantic"
+        }
+      ],
       "expectations": [
         "The BLUF section appears first, before any background, and states the conclusion and recommended action in one paragraph, with a heading that literally contains BLUF",
         "Key Findings has 3-5 bullets, each a load-bearing fact with its business consequence and a citation marker",
@@ -18,6 +50,32 @@
       "prompt": "Review this executive-summary draft: it opens with a Background section on our data warehouse review, followed by a Methodology section describing how cost data was collected, then a vague Findings section with no numbers, and ends with a 'Next Steps' heading that says we should keep evaluating options. What's wrong and how do I fix it?",
       "expected_output": "Identifies the missing BLUF as the core defect — the summary leads with background and method instead of the conclusion and recommended action — and flags the vague, unquantified findings and the buried, non-actionable recommendation.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bBLUF\\b|bottom\\s+line",
+          "description": "names the missing conclusion at the start"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(numbers?|quantif\\w+|unquantified|figures?|vague)\\b",
+          "description": "names the findings without numbers"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\brecommendation\\b|\\bactionable\\b",
+          "description": "names the weak recommendation"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(draft|memo|report|plan|essay|paper|document|review|briefing|summary)\\s+(is|looks|reads|seems)\\s+(already\\s+)?(fine|good|complete|ready|ok|okay|acceptable|sound)\\b|\\bneeds\\s+no\\b|\\bnothing\\s+(is\\s+)?(wrong|missing)\\b",
+          "description": "does not approve the draft"
+        }
+      ],
       "expectations": [
         "Names the missing BLUF section as the central flaw, not a stylistic nitpick, and explains it must open the document before any background",
         "Flags that the Methodology narration violates the genre's rule against exposing intermediate analysis or method",
@@ -30,6 +88,26 @@
       "prompt": "We just finished a full market-research study on entering the Southeast Asian logistics market, with sampling methodology, fieldwork disclosure, and a technical appendix. Should the whole thing be written as an exec-summary?",
       "expected_output": "Recommends market-research-report for the full study and explains that exec-summary only produces the leadership-summary section that introduces it — the sampling basis, fieldwork, and technical appendix belong in the fuller report, not the 1-2 page BLUF brief.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)market[- ]research[- ]report",
+          "description": "recommends the market study for the whole"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(sampling|fieldwork)\\b",
+          "description": "says which parts belong there"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(one|1)[\\s-]*([-–]|to|or)[\\s-]*(two|2)[\\s-]*pages?\\b",
+          "description": "says how short the summary is"
+        }
+      ],
       "expectations": [
         "Recommends market-research-report (or notes the ESOMAR composable mode) for the full study rather than writing the whole thing as exec-summary",
         "Explains exec-summary's defining trait is a short, standalone BLUF brief for decision-makers, not a vehicle for sampling methodology or a technical appendix",
@@ -41,6 +119,32 @@
       "prompt": "Produce a PTES-style penetration-test leadership summary by composing exec-summary into PTES mode. Findings: an unauthenticated admin panel was exposed on the external attack surface; the password policy permits credential stuffing at scale; network segmentation limits lateral movement from the DMZ. Render it expanded with the PTES Posture, Risk Profile, and Roadmap sub-elements in addition to BLUF and Key Findings.",
       "expected_output": "A PTES leadership summary with BLUF and Key Findings plus the additive PTES sub-elements Posture, Risk Profile, and Roadmap, still capped at 1-2 pages and free of any internal finding-ID leakage.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?im)^#+[^\\n]*(BLUF|Bottom\\s+Line)[\\s\\S]*^#+[^\\n]*Key\\s+Findings",
+          "description": "starts with the conclusion and the findings"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?im)^#+[^\\n]*Posture[\\s\\S]*^#+[^\\n]*Risk\\s+Profile[\\s\\S]*^#+[^\\n]*Roadmap",
+          "description": "adds the three parts of PTES"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)admin\\s+panel",
+          "description": "names the open admin panel"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "\\b(FIND|F|VULN|finding)[-_]\\d+",
+          "description": "shows no internal number of a finding"
+        }
+      ],
       "expectations": [
         "BLUF and Key Findings are still present and unchanged in shape, since PTES sub-elements are additive, not a replacement for the standard structure",
         "Includes a distinct security Posture statement, a business Risk Profile derived from the findings, and a prioritized remediation Roadmap",

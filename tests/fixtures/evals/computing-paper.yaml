@@ -1,0 +1,187 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 6e0c7a52-5b0e-4a39-8c5e-0f4f7ad10a61
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # Adaptive batching on mixed GPU clusters
+
+      **CCS Concepts:** Computer systems organization. **Keywords:** batching, GPU
+
+      ## Abstract
+
+      A scheduler that sets the batch size from the queue.
+
+      ## 1 Introduction
+
+      Fixed batches waste an H100 [1].
+
+      ## 2 Related Work
+
+      Continuous batching is known [2].
+
+      ## 3 System Design
+
+      The router sends long sequences to the H100.
+
+      ## 4 Evaluation
+
+      Setup: a trace of one day, fixed batches of 16 as the baseline, p99 latency as metric.
+
+      | Scheduler | p99 |
+      |---|---|
+      | Fixed | 900 ms |
+      | Adaptive | 610 ms |
+
+      ## 5 Discussion
+
+      One trace only.
+
+      ## 6 Conclusion and Future Work
+
+      More traces.
+
+      ## References
+
+      [1] A. Example, 2025.
+      [2] B. Example, 2024.
+  accept:
+    - check: numbers the references
+      text: |
+        ## References
+
+        - [1] A. B.
+    - check: numbers the references
+      text: |
+        ## References
+
+        **[1]** A. B.
+    - check: numbers the references
+      text: |
+        ## References
+
+        1. T. Dao, FlashAttention-2, 2023.
+  faults:
+    - check: has the sections in their order
+      replace:
+        - text: 2 Related Work
+          by: 2 Notes
+    - check: has the sections in their order
+      replace:
+        - text: |
+            ## Abstract
+          by: |
+            @SWAP@
+        - text: |
+            ## 1 Introduction
+          by: |
+            ## Abstract
+        - text: |
+            @SWAP@
+          by: |
+            ## 1 Introduction
+    - check: has concepts or keywords in front
+      replace:
+        - text: |+
+            **CCS Concepts:** Computer systems organization. **Keywords:** batching, GPU
+
+          by: ''
+    - check: compares with a baseline in the evaluation
+      replace:
+        - text: baseline
+          by: habit
+    - check: numbers the references
+      replace:
+        - text: '[1] A. Example, 2025.'
+          by: Example 2025.
+    - check: has MIF frontmatter with type semantic
+      replace:
+        - text: 'type: semantic'
+          by: ''
+'2':
+  files:
+    transcript.md: |
+      Core defects: there is no Evaluation section, only a paragraph with results, and there
+      is no citation. "40% faster" needs a setup, a baseline and a table. Related Work is
+      missing too; add it after the Introduction.
+  faults:
+    - check: names the missing Evaluation section
+      replace:
+        - text: Evaluation
+          by: last
+    - check: names the missing citations
+      replace:
+        - text: citation
+          by: link
+    - check: names the missing Related Work section
+      replace:
+        - text: Related Work
+          by: More
+    - check: says what an evaluation needs
+      replace:
+        - text: a setup, a baseline
+          by: care
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
+'3':
+  files:
+    transcript.md: |
+      No, use `academic`. Your venue expects author-date citations, and that decides it: a
+      computing paper has numbered IEEE citations.
+  faults:
+    - check: recommends the academic genre
+      replace:
+        - text: academic
+          by: other
+    - check: gives the citation style as the reason
+      replace:
+        - text: author-date
+          by: good
+    - check: does not agree to a computing paper
+      replace:
+        - text: No, use
+          by: Yes, use
+'4':
+  files:
+    transcript.md: |
+      ## Evaluation
+
+      Prompt injection succeeds against 67% of the tested agents [1].
+
+      The rate of failed tool calls roughly triples above 80% of the context. This result
+      is contested by a later study [2].
+
+      ## References
+
+      [1] A. Example, 2026.
+      [2] B. Example, 2026.
+  accept:
+    - check: states the finding that holds, with a citation
+      text: |
+        Prompt injection succeeds against 67% of agents [3].
+    - check: numbers the references
+      text: |
+        ## References
+
+        1. A. Example, 2026.
+        2. B. Example, 2026.
+  faults:
+    - check: states the finding that holds, with a citation
+      replace:
+        - text: 67%
+          by: many
+    - check: marks the other finding as contested
+      replace:
+        - text: |-
+            This result
+            is contested by a later study
+          by: See
+    - check: numbers the references
+      replace:
+        - text: '[2] B. Example, 2026.'
+          by: B. Example, 2026.

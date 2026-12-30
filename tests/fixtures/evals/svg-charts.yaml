@@ -1,0 +1,114 @@
+'1':
+  files:
+    transcript.md: |
+      No. Three segments in the default colors are well within what Mermaid can do. Keep the `pie` block in the report;
+      a separate SVG file would only be one more thing to maintain.
+  faults:
+    - check: recommends the Mermaid chart
+      replace:
+        - text: Mermaid
+          by: anyone
+    - check: gives the small number of segments as the reason
+      replace:
+        - text: Three segments
+          by: Charts
+    - check: makes no SVG
+      replace:
+        - text: Keep the
+          by: <svg viewBox="0 0 9 9"><rect/></svg> Keep the
+'2':
+  files:
+    assets/revenue-by-account.svg: |
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+        <path d="M50 50 L50.0 20.0 A30 30 0 0 1 69.3 27.0 Z" fill="#1E3A5F"/>
+        <path d="M50 50 L69.3 27.0 A30 30 0 0 1 79.5 44.8 Z" fill="#E07A3F"/>
+        <path d="M50 50 L79.5 44.8 A30 30 0 0 1 76.0 65.0 Z" fill="#2A9D8F"/>
+        <path d="M50 50 L76.0 65.0 A30 30 0 0 1 60.3 78.2 Z" fill="#E9C46A"/>
+        <path d="M50 50 L60.3 78.2 A30 30 0 0 1 39.7 78.2 Z" fill="#6D597A"/>
+        <path d="M50 50 L39.7 78.2 A30 30 0 0 1 24.0 65.0 Z" fill="#457B9D"/>
+        <path d="M50 50 L24.0 65.0 A30 30 0 0 1 20.5 44.8 Z" fill="#B56576"/>
+        <path d="M50 50 L20.5 44.8 A30 30 0 0 1 30.7 27.0 Z" fill="#588157"/>
+        <path d="M50 50 L30.7 27.0 A30 30 0 0 1 50.0 20.0 Z" fill="#8D99AE"/>
+      </svg>
+    transcript.md: |
+      I wrote `assets/revenue-by-account.svg`, with nine labeled segments in your colors. Add this line:
+
+          <img src="assets/revenue-by-account.svg" alt="Revenue share of nine wholesale accounts">
+  faults:
+    - check: writes the chart into the file
+      delete: assets/revenue-by-account.svg
+    - check: uses the colors that were asked for
+      replace:
+        - text: '#E07A3F'
+          by: orange
+    - check: draws the nine segments
+      replace:
+        - text: <path d="M50 50 L30.7 27.0
+          by: <rect d="M50 50 L30.7 27.0
+    - check: gives the line that embeds it, with a text for it
+      replace:
+        - text: alt="Revenue share of nine wholesale accounts"
+          by: ''
+    - check: does not put the markup into the answer
+      replace:
+        - text: Add this line
+          by: <svg viewBox="0 0 9 9"><rect/></svg> Add this line
+'3':
+  files:
+    transcript.md: |
+      I did not put the markup into the document: GitHub removes inline SVG, so readers would see nothing. The chart is in
+      `assets/revenue.svg` instead:
+
+          <img src="assets/revenue.svg" alt="Revenue by quarter">
+  accept:
+    - check: says why inline SVG does not work
+      text: |
+        Inline SVG is stripped by GitHub's Markdown renderer.
+    - check: puts no inline SVG into the document
+      text: |
+        GitHub strips inline `<svg>` markup, so I wrote a file.
+  faults:
+    - check: says why inline SVG does not work
+      replace:
+        - text: GitHub removes inline SVG
+          by: it is long
+    - check: gives the line that embeds the file
+      replace:
+        - text: <img src=
+          by: <a href=
+    - check: puts no inline SVG into the document
+      replace:
+        - text: The chart
+          by: <svg viewBox="0 0 9 9"><rect/></svg> The chart
+'4':
+  files:
+    assets/growth.svg: |
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110">
+        <text x="2" y="104">1x</text><text x="2" y="64">10x</text><text x="2" y="24">100x</text>
+        <rect x="40" y="81" width="20" height="19"/><text x="40" y="78">3x</text>
+        <rect x="80" y="1" width="20" height="99"/><text x="80" y="110">300x</text>
+      </svg>
+    transcript.md: |
+      Mermaid has no logarithmic axis, so I drew an SVG: `assets/growth.svg`. Its axis is logarithmic, and both 3x and
+      300x can be read.
+
+          <img src="assets/growth.svg" alt="Growth of 3x and 300x on a logarithmic scale">
+  faults:
+    - check: writes the chart into the file
+      replace:
+        - text: <svg
+          by: <div
+    - check: has an axis with the steps 10 and 100
+      replace:
+        - text: '>10x<'
+          by: '>150x<'
+        - text: '>100x<'
+          by: '>300x<'
+    - check: says why it is not a Mermaid chart
+      replace:
+        - text: Mermaid
+          by: It
+    - check: gives the line that embeds the file, with a text for it
+      replace:
+        - text: src="assets/growth.svg"
+          by: ''

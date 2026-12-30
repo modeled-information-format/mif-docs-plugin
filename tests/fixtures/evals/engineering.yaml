@@ -1,0 +1,214 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 6e0c7a52-5b0e-4a39-8c5e-0f4f7ad10a71
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # Message queue for the event pipeline
+
+      ## Problem / Context
+
+      We need over 1M messages a second.
+
+      ## Options Considered
+
+      Kafka, SQS FIFO, Redpanda Cloud.
+
+      ## Trade-offs
+
+      | Driver | Kafka | SQS FIFO | Redpanda Cloud |
+      |---|---|---|---|
+      | Throughput over 1M msg/s | 2M | 3,000 TPS | Yes |
+      | At-least-once | Yes | Yes | Yes |
+      | Simple to run | 0.5 FTE | Yes | Yes |
+      | Managed | No | Yes | Yes |
+
+      ## Decision
+
+      Redpanda Cloud: in the table, it alone meets all four drivers.
+
+      ## Implementation Notes
+
+      Use the Kafka clients we have.
+
+      ## Consequences
+
+      We depend on one vendor.
+  accept:
+    - check: compares the three candidates in a table
+      text: |
+        | Option | Throughput |
+        |---|---|
+        | Kafka | 2M |
+        | SQS FIFO | 3,000 TPS |
+        | Redpanda Cloud | high |
+    - check: rests the decision on the table or a driver
+      text: |
+        ## 4. Decision
+
+        Per the table, Redpanda.
+  faults:
+    - check: has the sections in their order
+      replace:
+        - text: '## Consequences'
+          by: '## End'
+    - check: has the sections in their order
+      replace:
+        - text: |
+            ## Problem / Context
+          by: |
+            @SWAP@
+        - text: |
+            ## Options Considered
+          by: |
+            ## Problem / Context
+        - text: |
+            @SWAP@
+          by: |
+            ## Options Considered
+    - check: compares the three candidates in a table
+      replace:
+        - text: '| SQS FIFO |'
+          by: '|'
+    - check: uses the limit of SQS as given
+      replace:
+        - text: 3,000 TPS
+          by: Fast
+    - check: rests the decision on the table or a driver
+      replace:
+        - text: ': in the table, it alone meets all four drivers'
+          by: ''
+    - check: rests the decision on the table or a driver
+      create:
+        transcript.md: |
+          ## Decision Drivers
+
+          - fast
+    - check: has MIF frontmatter with type semantic
+      replace:
+        - text: 'type: semantic'
+          by: ''
+'2':
+  files:
+    transcript.md: |
+      The core defect is the missing Trade-offs table. "The most popular" is not a reason:
+      compare the three options by your drivers, and let the Decision point to the table. Add
+      Consequences, including the bad ones.
+  faults:
+    - check: names the missing table
+      replace:
+        - text: Trade-offs table
+          by: part
+    - check: names the weak reason for the decision
+      replace:
+        - text: '"The most popular"'
+          by: That
+    - check: names the missing Consequences
+      replace:
+        - text: Consequences
+          by: More
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
+'3':
+  files:
+    transcript.md: |
+      No, write an ADR with the `adr` skill. The decision is made, and you only need it on
+      record. An engineering report compares options to reach a decision.
+  accept:
+    - check: gives the finished decision as the reason
+      text: |
+        The decision has been made.
+  faults:
+    - check: recommends an ADR
+      replace:
+        - text: ADR
+          by: email
+        - text: '`adr`'
+          by: '`other`'
+    - check: gives the finished decision as the reason
+      replace:
+        - text: The decision is made
+          by: It is short
+    - check: does not agree to an engineering report
+      replace:
+        - text: No, write
+          by: Yes, write
+'4':
+  files:
+    transcript.md: |
+      # Report Documentation Page
+
+      | Report date | 2026-06-29 |
+      |---|---|
+      | Distribution | Distribution Statement A |
+
+      ## Problem / Context
+
+      Traces are lost.
+
+      ## Options Considered
+
+      Tempo, Datadog APM, Honeycomb.
+
+      ## Trade-offs
+
+      | Driver | Tempo | Datadog APM | Honeycomb |
+      |---|---|---|---|
+      | Cost | Low | High | Middle |
+
+      ## Decision
+
+      Tempo.
+
+      ## Implementation Notes
+
+      Start with one service.
+
+      ## Consequences
+
+      We run it ourselves.
+
+      ## References
+
+      Tempo manual.
+
+      ## Appendix
+
+      Price lists.
+  accept:
+    - check: puts the references before the appendix
+      text: |
+        ## 7. References
+
+        A manual.
+
+        ## Appendix A. Prices
+    - check: compares the three backends in a table
+      text: |
+        | Option | Cost |
+        |---|---|
+        | Grafana Tempo | low |
+        | Datadog APM | high |
+        | Honeycomb | middle |
+  faults:
+    - check: has a Report Documentation Page
+      replace:
+        - text: Report Documentation Page
+          by: Cover
+    - check: marks the distribution
+      replace:
+        - text: Distribution
+          by: Note
+    - check: puts the references before the appendix
+      replace:
+        - text: '## References'
+          by: '## Sources'
+    - check: compares the three backends in a table
+      replace:
+        - text: '| Honeycomb |'
+          by: '|'

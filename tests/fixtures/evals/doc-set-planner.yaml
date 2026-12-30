@@ -1,0 +1,201 @@
+'1':
+  files:
+    transcript.md: |
+      Recipe: `diataxis`. Subject: the authentication system.
+
+      | Skill | Scope |
+      | --- | --- |
+      | `diataxis-tutorial` | Sign in for the first time |
+      | `diataxis-how-to` | Add single sign-on, reset a password |
+      | `diataxis-reference` | Endpoints, tokens, settings |
+      | `diataxis-explanation` | Why sessions are short |
+
+      Each document links to the others with `relates-to`.
+  faults:
+    - check: names the diataxis-tutorial member
+      replace:
+        - text: '`diataxis-tutorial`'
+          by: '`lesson`'
+    - check: names the diataxis-how-to member
+      replace:
+        - text: '`diataxis-how-to`'
+          by: '`guide`'
+    - check: names the diataxis-reference member
+      replace:
+        - text: '`diataxis-reference`'
+          by: '`list`'
+    - check: names the diataxis-explanation member
+      replace:
+        - text: '`diataxis-explanation`'
+          by: '`essay`'
+'2':
+  files:
+    transcript.md: |
+      Recipe: `kiro`, in this order:
+
+      1. `kiro-requirements` writes requirements.md.
+      2. `kiro-design` writes design.md, `derived-from` the requirements.
+      3. `kiro-tasks` writes tasks.md, `derived-from` the design.
+  faults:
+    - check: names the kiro-requirements member
+      replace:
+        - text: kiro-requirements
+          by: prd
+    - check: names the kiro-design member
+      replace:
+        - text: kiro-design
+          by: adr
+    - check: names the kiro-tasks member
+      replace:
+        - text: kiro-tasks
+          by: plan
+    - check: uses the recipe's derived-from cross-link type
+      replace:
+        - text: derived-from
+          by: after
+'3':
+  files:
+    transcript.md: |
+      No. An ADR is a singleton: one document, with nothing to split or link. Use the
+      `adr` skill directly.
+  faults:
+    - check: recommends the adr skill by name
+      replace:
+        - text: '`adr`'
+          by: right
+    - check: names it a singleton, not a doc-set
+      replace:
+        - text: singleton
+          by: small thing
+    - check: recommends invoking the skill directly
+      replace:
+        - text: directly
+          by: later
+    - check: does not describe fanning out to member skills for a singleton
+      replace:
+        - text: No. An ADR
+          by: The planner fans out. An ADR
+'4':
+  files:
+    transcript.md: |
+      Recipe: `ai-spec`.
+
+      - `prd`: the problem, `realized-by` the feature spec.
+      - `feature-spec`: the solution, `depends-on` the architecture.
+      - `ai-architecture-doc`: the structure, with testable quality requirements.
+  faults:
+    - check: names the prd member
+      replace:
+        - text: '`prd`'
+          by: '`brief`'
+    - check: names the feature-spec member
+      replace:
+        - text: '`feature-spec`'
+          by: '`spec`'
+    - check: names the ai-architecture-doc member
+      replace:
+        - text: ai-architecture-doc
+          by: arc42
+    - check: uses the recipe's realized-by cross-link type
+      replace:
+        - text: realized-by
+          by: near
+'5':
+  files:
+    transcript.md: |
+      Recipe: `architecture`.
+
+      - `arc42-arch-doc` is the narrative.
+      - `c4-model-diagram` holds the diagrams.
+
+      Each has a `relates-to` link to the other, so a change in one points at the
+      second.
+  faults:
+    - check: names the arc42-arch-doc member
+      replace:
+        - text: '`arc42-arch-doc`'
+          by: '`one`'
+    - check: names the c4-model-diagram member
+      replace:
+        - text: c4-model-diagram
+          by: drawing
+    - check: uses the recipe's relates-to cross-link type
+      replace:
+        - text: relates-to
+          by: see
+    - check: describes the arc42 doc as the narrative half of the pair
+      replace:
+        - text: narrative
+          by: text
+'6':
+  files:
+    transcript.md: |
+      Yes. The set is not link-complete: tasks.md points at design section 4.2, which
+      does not exist. Run `kiro-design` again to write that section, or correct the
+      reference if the task belongs to section 3.
+  faults:
+    - check: names the failure as a link-completeness problem
+      replace:
+        - text: link-complete
+          by: ready
+    - check: does not dismiss the dangling reference
+      replace:
+        - text: Yes.
+          by: That is not a problem.
+    - check: addresses the specific dangling section reference
+      replace:
+        - text: section 4.2
+          by: something
+    - check: identifies the design document as the source of the gap
+      replace:
+        - text: kiro-design
+          by: the skill
+'7':
+  files:
+    transcript.md: |
+      Recipe: `diataxis`. I searched the corpus for each member before planning.
+
+      | Member | Found | Cosine | Decision |
+      | --- | --- | --- | --- |
+      | Tutorial | nothing close | 0.31 | create |
+      | Reference | `urn:mif:0f1e2d3c-1111-4222-8333-444455556666` | 0.71 | extend that page |
+
+      Shall I extend the reference that exists, or write a new one and link it?
+  faults:
+    - check: reports a cosine similarity score for at least one corpus hit
+      replace:
+        - text: '0.31'
+          by: low
+        - text: '0.71'
+          by: high
+    - check: names the found document by its urn:mif id
+      replace:
+        - text: 'urn:mif:'
+          by: id-
+    - check: surfaces the extend-or-create decision for a strong hit
+      replace:
+        - text: extend
+          by: skip
+'8':
+  files:
+    transcript.md: |
+      Wired as the recipe says:
+
+      - The PRD is `realized-by` the feature spec.
+      - The feature spec `depends-on` the architecture document.
+
+      The corpus tool is not installed here, so I cannot suggest further links from
+      similar documents. `planner-check` reports the set as complete.
+  faults:
+    - check: wires the PRD realized-by feature-spec contract link
+      replace:
+        - text: realized-by
+          by: near
+    - check: wires the feature-spec depends-on ai-architecture-doc contract link
+      replace:
+        - text: depends-on
+          by: sees
+    - check: states the corpus tooling is absent instead of fabricating candidates
+      replace:
+        - text: is not installed here, so I cannot suggest
+          by: suggests

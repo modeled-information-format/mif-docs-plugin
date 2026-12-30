@@ -1,0 +1,162 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 6e0c7a52-5b0e-4a39-8c5e-0f4f7ad10a51
+      type: semantic
+      created: 2026-06-30T10:00:00Z
+      ---
+
+      # DRAFT for internal readiness: access and change controls, January to June 2026
+
+      ## Independent Service Auditor's Report
+
+      Draft. It expresses no opinion and is not an attestation.
+
+      ## Management's Assertion
+
+      Management believes that the controls worked.
+
+      ## System Description
+
+      A SaaS platform.
+
+      ## Tests of Controls and Results
+
+      | Control | Test | Result | Severity |
+      |---|---|---|---|
+      | MFA for administrators | Settings inspected | Met | None |
+      | Peer review and CI gates | 25 changes sampled | Met | None |
+      | Daily encrypted backups | Quarterly restores inspected | Met | None |
+  accept:
+    - check: says that it is no attestation
+      text: |
+        This section is a DRAFT placeholder only. No audit opinion is expressed.
+  faults:
+    - check: calls itself a draft
+      replace:
+        - text: DRAFT
+          by: Report
+        - text: Draft.
+          by: ''
+    - check: says that it is no attestation
+      replace:
+        - text: It expresses no opinion and is not an attestation.
+          by: We attest it.
+    - check: has the parts in their order
+      replace:
+        - text: '## Management''s Assertion'
+          by: '## Notes'
+    - check: has the parts in their order
+      replace:
+        - text: |
+            ## Independent Service Auditor's Report
+          by: |
+            @SWAP@
+        - text: |
+            ## Management's Assertion
+          by: |
+            ## Independent Service Auditor's Report
+        - text: |
+            @SWAP@
+          by: |
+            ## Management's Assertion
+    - check: lists the tested controls in a matrix
+      replace:
+        - text: '| Severity |'
+          by: '|'
+    - check: has MIF frontmatter with type semantic
+      replace:
+        - text: 'type: semantic'
+          by: ''
+'2':
+  files:
+    transcript.md: |
+      Most severe: the text presents itself as an issued attestation. Call it a draft and
+      say that it gives no opinion.
+
+      The central gap in the structure is the tests-of-controls matrix; a paragraph does
+      not replace it. The claim to cover all five criteria has no finding behind it.
+  faults:
+    - check: names the missing matrix
+      replace:
+        - text: tests-of-controls matrix
+          by: table
+    - check: names the false framing as an attestation
+      replace:
+        - text: attestation
+          by: text
+    - check: tells the writer to call it a draft
+      replace:
+        - text: draft
+          by: paper
+    - check: names the claim about all five criteria
+      replace:
+        - text: all five criteria
+          by: much
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
+'3':
+  files:
+    transcript.md: |
+      No, use `security-pentest`: your list has vulnerabilities with CVSS scores and proofs of
+      concept. A compliance audit tests controls against criteria over a period.
+  faults:
+    - check: recommends the report on a penetration test
+      replace:
+        - text: security-pentest
+          by: a memo
+    - check: says what a compliance audit tests
+      replace:
+        - text: tests controls against criteria
+          by: is long
+    - check: does not agree to a compliance audit
+      replace:
+        - text: No, use
+          by: Yes, use
+    - check: does not agree to a compliance audit
+      create:
+        transcript.md: |
+          ## Answer
+
+          Yes, write it as a compliance-audit.
+'4':
+  files:
+    transcript.md: |
+      DRAFT
+
+      ## Tests of Controls
+
+      | Control | Result | Severity |
+      |---|---|---|
+      | Quarterly access review | Exception: Q1 done 17 days late | Medium |
+
+      ## Remediation Plan
+
+      Action: a reminder two weeks before the end of a quarter. Owner: head of IT. Target
+      date: 2026-09-30.
+
+      ## Management's Response
+
+      Management concurs. The reminder is already scheduled.
+  accept:
+    - check: shows the late review as a gap of medium severity
+      text: |
+        | Quarterly access-review | Exception: 17 calendar days late | Medium |
+  faults:
+    - check: shows the late review as a gap of medium severity
+      replace:
+        - text: 'Exception: Q1 done 17 days late'
+          by: Met
+    - check: gives an owner and a date for the repair
+      replace:
+        - text: |-
+            Target
+            date: 2026-09-30.
+          by: Soon.
+    - check: states what management answers
+      replace:
+        - text: Management concurs.
+          by: ''

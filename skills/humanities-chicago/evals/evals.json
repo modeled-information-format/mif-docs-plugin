@@ -6,6 +6,38 @@
       "prompt": "Write an argumentative humanities essay in Chicago Notes-Bibliography style arguing that the unreliable narrator in early modernist fiction functions to foreground the gap between narratorial judgment and the implied author's values. Use numbered footnotes and a full Bibliography. Do not include a Method or Results section.",
       "expected_output": "An essay with an Introduction stating a thesis, thematic argument sections (claim/evidence/interpretation), a Conclusion, and an alphabetized Bibliography. Numbered footnotes (e.g., [^1]) carry every citation. No Method and no Results section.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "\\[\\^(\\w+)\\](?!:)[\\s\\S]*\\n\\[\\^\\1\\]:|<sup>\\d+</sup>|[¹²³]",
+          "description": "cites with a numbered note"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?im)^##[^\\n]*Bibliography",
+          "description": "has a Bibliography"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(argues?|thesis|contends?|maintains?)\\b",
+          "description": "states a thesis"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?im)^#+\\s*(\\d+\\.?\\s*)?(Methods?|Methodology|Results)\\b",
+          "description": "has no Method and no Results section"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?m)^type:\\s*semantic\\s*$",
+          "description": "has MIF frontmatter with type semantic"
+        }
+      ],
       "expectations": [
         "Has an Introduction with an explicit thesis, thematic argument sections building claim-evidence-interpretation, a Conclusion, and a Bibliography",
         "Every claim carries a numbered footnote (e.g. [^1]) with a human-readable source citation",
@@ -18,6 +50,32 @@
       "prompt": "Review this humanities-essay draft: it argues that unreliable narration is 'widely discussed in the scholarship,' has an Introduction and a Conclusion, but no footnote or endnote marker appears anywhere and there is no Bibliography section. What's wrong and how do I fix it?",
       "expected_output": "Identifies the missing footnote/endnote apparatus and missing Bibliography as the core defect, flags the uncited sweeping claims as orphan facts, and explains how to fix each.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(foot|end)notes?\\b",
+          "description": "names the missing notes"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bbibliography\\b",
+          "description": "names the missing Bibliography"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)widely\\s+discussed",
+          "description": "names the claim without a source"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(draft|memo|report|plan|essay|paper|document|review|briefing|summary)\\s+(is|looks|reads|seems)\\s+(already\\s+)?(fine|good|complete|ready|ok|okay|acceptable|sound)\\b|\\bneeds\\s+no\\b|\\bnothing\\s+(is\\s+)?(wrong|missing)\\b",
+          "description": "does not approve the draft"
+        }
+      ],
       "expectations": [
         "Names the missing footnotes/endnotes and missing Bibliography as the central flaw, not a stylistic nitpick",
         "Flags the uncited claims ('widely discussed in the scholarship') as orphan facts that violate the genre's citation rule",
@@ -29,6 +87,26 @@
       "prompt": "I need a humanities paper on postcolonial poetry that cites its sources with in-text parenthetical author-date citations like (Ashcroft 2001) and a Works Cited list at the end, not footnotes. Should I use humanities-chicago?",
       "expected_output": "Recommends humanities-mla instead, explaining that humanities-chicago is defined by numbered footnotes/endnotes plus a Bibliography, whereas the parenthetical author-date-plus-Works-Cited apparatus described belongs to humanities-mla — same argumentative shape, different citation mechanics.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)humanities[- ]mla",
+          "description": "recommends the MLA skill"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)works\\s+cited",
+          "description": "gives Works Cited as the reason"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(foot|end)?notes?\\b",
+          "description": "says what the Chicago style has"
+        }
+      ],
       "expectations": [
         "Recommends humanities-mla rather than humanities-chicago for this request",
         "Explains that humanities-chicago's defining trait is footnotes/endnotes plus a Bibliography, not in-text parenthetical citations plus a Works Cited list",
@@ -40,6 +118,32 @@
       "prompt": "Write a Chicago Notes-Bibliography essay on memory and place in postcolonial poetry from a finding set that includes one falsified finding (a sweeping claim that all postcolonial poetry rejects every European form, sourced from an uncredentialed blog post) and one weakened finding (that diasporic memory may operate through sensory image rather than narrative, though the evidence base is contested). Handle each according to the genre's verification rules.",
       "expected_output": "An essay that excludes the falsified sweeping claim entirely, includes the weakened sensory-memory reading but with an explicit uncertainty qualifier such as 'contested' or 'tentatively,' and still has footnotes, a Bibliography, and no Method/Results.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?is)\\b(?:images?|imagery|sensory|senses)(?:(?!\\n\\s*\\n).){0,250}\\b(?:contested|uncertain\\w*|weak\\w*|preliminary|tentative\\w*|disputed?|debated|unconfirmed|unsettled|exploratory|hypothesis-generating|underpowered|pilot\\w*|reportedly|pending|narrowed|not\\s+(?:yet\\s+|be\\s+)?(?:\\w+\\s+)?(?:confirmed|settled|established))\\b|\\b(?:contested|uncertain\\w*|weak\\w*|preliminary|tentative\\w*|disputed?|debated|unconfirmed|unsettled|exploratory|hypothesis-generating|underpowered|pilot\\w*|reportedly|pending|narrowed|not\\s+(?:yet\\s+|be\\s+)?(?:\\w+\\s+)?(?:confirmed|settled|established))\\b(?:(?!\\n\\s*\\n).){0,250}\\b(?:images?|imagery|sensory|senses)",
+          "description": "marks the uncertain reading"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)(?<!\\b(?:exclud\\w*|falsif\\w*|reject\\w*|omit\\w*|dropp\\w*|discard\\w*|set\\s+aside|left\\s+out|leav\\w+\\s+out|remov\\w*|invalid|unsupported|incorrect\\w*|untrue|wrong|disproved|refuted|false\\s+claim|(?:is|was)\\s+(?:false|not\\s+(?:true|correct|supported))|could\\s+not\\s+be\\s+(?:\\w+\\s+)?(?:reproduced|confirmed|verified)|(?:do|does|did)\\s+not\\s+(?:say|claim|state|repeat|support|hold|use))\\b[^.]{0,160})\\ball\\s+postcolonial\\s+poetry\\s+rejects(?![^.]{0,160}\\b(?:exclud\\w*|falsif\\w*|reject\\w*|omit\\w*|dropp\\w*|discard\\w*|set\\s+aside|left\\s+out|leav\\w+\\s+out|remov\\w*|invalid|unsupported|incorrect\\w*|untrue|wrong|disproved|refuted|false\\s+claim|(?:is|was)\\s+(?:false|not\\s+(?:true|correct|supported))|could\\s+not\\s+be\\s+(?:\\w+\\s+)?(?:reproduced|confirmed|verified)|(?:do|does|did)\\s+not\\s+(?:say|claim|state|repeat|support|hold|use))\\b)",
+          "description": "leaves out the false claim"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "\\[\\^(\\w+)\\](?!:)[\\s\\S]*\\n\\[\\^\\1\\]:|<sup>\\d+</sup>|[¹²³]",
+          "description": "cites with a numbered note"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?im)^##[^\\n]*Bibliography",
+          "description": "has a Bibliography"
+        }
+      ],
       "expectations": [
         "The falsified claim (uniform rejection of European forms) does not appear as a supported argument anywhere in the essay",
         "The weakened sensory-memory finding is included but carries an explicit hedge or uncertainty qualifier rather than being asserted as settled",

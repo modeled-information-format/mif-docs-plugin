@@ -1,0 +1,221 @@
+'1':
+  files:
+    pep-draft.md: |
+      ---
+      id: 5d0c7a52-5b0e-4a39-8c5e-0f4f7ad10b71
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      PEP: 9999
+      Title: Add math.clamp
+      Status: Draft
+      Type: Standards Track
+      Python-Version: 3.16
+
+      ## Abstract
+
+      `math.clamp(x, low, high)` limits a number to a range.
+
+      ## Backwards Compatibility
+
+      A new name, so no program changes.
+
+      ## Rejected Ideas
+
+      A method on `float`: integers would lack it.
+  faults:
+    - check: 'Header declares Type: Standards Track'
+      replace:
+        - text: 'Type: Standards Track'
+          by: 'Type: Process'
+    - check: Header Status is Draft, the only valid state for a brand-new PEP
+      replace:
+        - text: 'Status: Draft'
+          by: 'Status: Final'
+    - check: Header includes Python-Version (required for Standards Track)
+      replace:
+        - text: |
+            Python-Version: 3.16
+          by: ''
+    - check: Has an Abstract section
+      replace:
+        - text: '## Abstract'
+          by: '## Idea'
+    - check: Has a Backwards Compatibility section
+      replace:
+        - text: '## Backwards Compatibility'
+          by: '## Notes'
+    - check: Has a Rejected Ideas section
+      replace:
+        - text: '## Rejected Ideas'
+          by: '## More'
+    - check: 'Emits MIF frontmatter with type: semantic'
+      replace:
+        - text: 'type: semantic'
+          by: 'type: pep'
+'2':
+  files:
+    review-notes.md: |
+      - The header has no valid PEP number, and `Type` is missing.
+      - Backwards Compatibility is missing. Nobody can judge who is affected.
+      - Rejected Ideas is missing, so reviewers will propose them again.
+  faults:
+    - check: Flags missing Backwards Compatibility
+      replace:
+        - text: Backwards Compatibility
+          by: A section
+    - check: Flags missing Rejected Ideas
+      replace:
+        - text: Rejected Ideas
+          by: A section
+    - check: Calls out the header preamble as a problem
+      replace:
+        - text: header
+          by: top
+    - check: Flags a missing or invalid PEP number in the header
+      replace:
+        - text: PEP number
+          by: number
+'3':
+  files:
+    pep-types.md: |
+      - **Standards Track** changes the language or its library.
+      - **Informational** gives advice.
+      - **Process** changes how the project works.
+
+      For a change of governance I recommend a
+      Process PEP.
+  faults:
+    - check: Names the Standards Track type
+      replace:
+        - text: Standards Track
+          by: First
+    - check: Names the Informational type
+      replace:
+        - text: Informational
+          by: Second
+    - check: Recommends the Process type for the governance change
+      replace:
+        - text: |-
+            recommend a
+            Process PEP
+          by: recommend the first
+    - check: Uses governance vocabulary tying the recommendation to the prompt
+      replace:
+        - text: governance
+          by: rules
+'4':
+  files:
+    status-advice.md: |
+      Use **Superseded**, with `Superseded-By` for the new PEP. Rejected says no without
+      a successor, Withdrawn means that the author took it back, and Deferred means later.
+  faults:
+    - check: Recommends Superseded status
+      replace:
+        - text: Superseded
+          by: Closed
+    - check: Mentions Rejected as a contrasting status
+      replace:
+        - text: Rejected
+          by: 'No'
+    - check: Mentions Withdrawn as a contrasting status
+      replace:
+        - text: Withdrawn
+          by: Back
+    - check: Mentions Deferred as a contrasting status
+      replace:
+        - text: Deferred
+          by: Later
+'5':
+  files:
+    final-status-requirements.md: |
+      Besides Specification, Backwards Compatibility and Rejected Ideas, the PEP needs a
+      working Reference Implementation. Without it the PEP stays Accepted and never
+      becomes Final.
+  faults:
+    - check: Names Reference Implementation section
+      replace:
+        - text: Reference Implementation
+          by: program
+    - check: References the Final status
+      replace:
+        - text: Final
+          by: complete
+    - check: Names the status the PEP is stuck at without a reference implementation
+      replace:
+        - text: Accepted
+          by: there
+    - check: Names Backwards Compatibility among the other required sections
+      replace:
+        - text: Backwards Compatibility
+          by: Notes
+'6':
+  files:
+    security-process-pep.md: |
+      PEP: 9998
+      Status: Draft
+      Type: Process
+
+      ## Backwards Compatibility
+
+      Open PEPs are not affected.
+
+      ## Security Implications
+
+      A second person sees each change to the C API.
+  faults:
+    - check: 'Header declares Type: Process, not Standards Track'
+      replace:
+        - text: 'Type: Process'
+          by: 'Type: Standards Track'
+    - check: Header omits Python-Version (not required outside Standards Track)
+      replace:
+        - text: 'Type: Process'
+          by: |-
+            Type: Process
+            Python-Version: 3.16
+    - check: Still includes Backwards Compatibility (required regardless of type)
+      replace:
+        - text: '## Backwards Compatibility'
+          by: '## Notes'
+    - check: Has a Security Implications section
+      replace:
+        - text: '## Security Implications'
+          by: '## Safety'
+'7':
+  files:
+    freeze-builtin-pep.md: |
+      PEP: 9997
+      Status: Draft
+      Type: Standards Track
+      Python-Version: 3.16
+
+      ## Specification
+
+      `freeze(x)` returns a copy that cannot change.
+
+      ## Backwards Compatibility
+
+      Programs that use the name `freeze` keep their own.
+
+      ## Open Issues
+
+      What happens to nested lists?
+  faults:
+    - check: Header Status is Draft for a brand-new proposal
+      replace:
+        - text: 'Status: Draft'
+          by: 'Status: Accepted'
+    - check: Has a Specification section
+      replace:
+        - text: '## Specification'
+          by: '## Idea'
+    - check: Has an Open Issues section
+      replace:
+        - text: '## Open Issues'
+          by: '## Notes'
+    - check: Has a Backwards Compatibility section even for a rough-idea skeleton
+      replace:
+        - text: '## Backwards Compatibility'
+          by: '## Risk'

@@ -1,0 +1,193 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 5d0c7a52-5b0e-4a39-8c5e-0f4f7ad10b11
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # Requirements: profile avatar
+
+      ### 1. Upload an avatar
+
+      **User Story:** As a member, I want to upload a picture, so that others know me.
+
+      1. WHEN a member chooses a PNG or JPEG file THE upload service SHALL show a
+         preview.
+      2. IF the file is larger than 5 MB THEN THE upload service SHALL reject it and
+         name the limit.
+  faults:
+    - check: First requirement is numbered 1
+      replace:
+        - text: '### 1. Upload'
+          by: '### Upload'
+    - check: User Story label is present
+      replace:
+        - text: '**User Story:**'
+          by: 'Story:'
+    - check: At least one WHEN...SHALL EARS criterion
+      replace:
+        - text: WHEN a member
+          by: After a member
+    - check: At least one IF...THEN...SHALL unhappy-path criterion
+      replace:
+        - text: IF the file
+          by: A file
+        - text: THEN THE
+          by: is bad, THE
+    - check: 'Frontmatter declares type: semantic'
+      replace:
+        - text: 'type: semantic'
+          by: 'type: requirements'
+'2':
+  files:
+    transcript.md: |
+      ### 1. Upload a picture
+
+      **User Story:** As a member, I want to upload a picture, so that others know me.
+
+      1. WHEN a member uploads a PNG file under 5 MB THE upload service SHALL store it.
+      2. IF storing fails THEN THE upload service SHALL keep the old picture.
+  faults:
+    - check: Output has at least one numbered requirement
+      replace:
+        - text: '### 1.'
+          by: '### '
+    - check: User Story label is present
+      replace:
+        - text: '**User Story:**'
+          by: 'Story:'
+    - check: EARS SHALL keyword is used
+      replace:
+        - text: SHALL
+          by: will
+    - check: Vague phrase 'works well' is not carried into the rewrite
+      replace:
+        - text: SHALL store it.
+          by: SHALL make sure it works well.
+'3':
+  files:
+    transcript.md: |
+      The numbers let `design.md` and `tasks.md` point back to one requirement. EARS
+      gives each criterion a trigger and a response, so that a test can decide it.
+  faults:
+    - check: Mentions design.md
+      replace:
+        - text: design.md
+          by: the design
+    - check: Mentions tasks.md
+      replace:
+        - text: tasks.md
+          by: the plan
+    - check: Names EARS notation
+      replace:
+        - text: EARS
+          by: This form
+'4':
+  files:
+    transcript.md: |
+      2. IF the member enters a wrong password THEN THE login service SHALL say that
+         the sign-in failed.
+      3. IF five sign-ins fail within ten minutes THEN THE login service SHALL keep
+         the account locked for 15 minutes.
+  faults:
+    - check: At least one IF...THEN...SHALL criterion is added
+      replace:
+        - text: THEN
+          by: ', '
+    - check: Wrong-password condition is named
+      replace:
+        - text: wrong password
+          by: bad value
+    - check: Account lockout condition is named
+      replace:
+        - text: locked
+          by: closed
+'5':
+  files:
+    transcript.md: |
+      # Requirements: checkout
+
+      ## Introduction
+
+      A shopper fills a cart, applies a code and pays.
+
+      ### 1. Add items
+
+      1. WHEN a shopper adds an item THE cart SHALL show the new total.
+
+      ### 2. Apply a code
+
+      1. IF the shopper enters an expired promo code THEN THE cart SHALL keep the
+         total and say why.
+
+      ### 3. Pay
+
+      1. WHEN the payment succeeds THE checkout SHALL show the order number.
+  faults:
+    - check: Requirement 1 is numbered
+      replace:
+        - text: '### 1.'
+          by: '### '
+    - check: Requirement 2 is numbered
+      replace:
+        - text: '### 2.'
+          by: '### '
+    - check: Requirement 3 is numbered
+      replace:
+        - text: '### 3.'
+          by: '### '
+    - check: Introduction section is present
+      replace:
+        - text: |+
+            ## Introduction
+
+          by: ''
+    - check: Promo code requirement covers an invalid or expired code
+      replace:
+        - text: expired promo code
+          by: code
+'6':
+  files:
+    transcript.md: |
+      "Improve search" can mean better matches, more speed, or filters. Which part
+      matters to your users? Until you answer, I assume better matches:
+
+      1. WHEN a user searches for a word with one typing error THE search service
+         SHALL also show the matches for the corrected word.
+  faults:
+    - check: Response surfaces the ambiguity via a clarifying question or stated assumption
+      replace:
+        - text: I assume
+          by: we take
+        - text: |-
+            Which part
+            matters to your users?
+          by: ''
+    - check: Does not fabricate a specific latency SLA the prompt never supplied
+      replace:
+        - text: corrected word.
+          by: corrected word within 200 ms.
+'7':
+  files:
+    transcript.md: |
+      Start with `requirements.md`: it comes first and says what checkout must do.
+      `design.md` then says how, and `tasks.md` lists the steps.
+  faults:
+    - check: Recommends requirements.md
+      replace:
+        - text: requirements.md
+          by: a brief
+    - check: Distinguishes from design.md
+      replace:
+        - text: design.md
+          by: The design
+    - check: Distinguishes from tasks.md
+      replace:
+        - text: tasks.md
+          by: a plan
+    - check: States requirements.md comes first in the Kiro flow
+      replace:
+        - text: first
+          by: early

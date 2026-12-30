@@ -1,0 +1,128 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 6e0c7a52-5b0e-4a39-8c5e-0f4f7ad10b01
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # Dickinson's dash
+
+      ## Introduction
+
+      This essay argues that the dash withholds meaning.
+
+      ## Hesitation
+
+      The dash makes the voice stop (Cameron 31).
+
+      ## Conclusion
+
+      It is no accident of the printer.
+
+      ## Works Cited
+
+      Cameron, Sharon. *Lyric Time*. Johns Hopkins UP, 1979.
+  faults:
+    - check: cites author and page in the text
+      replace:
+        - text: (Cameron 31)
+          by: '[1]'
+    - check: has a Works Cited list
+      replace:
+        - text: '## Works Cited'
+          by: '## Bibliography'
+    - check: states a thesis
+      replace:
+        - text: argues
+          by: says
+    - check: has no Method and no Results section
+      replace:
+        - text: '## Conclusion'
+          by: |-
+            ## Results
+
+            Many dashes.
+
+            ## Conclusion
+    - check: has MIF frontmatter with type semantic
+      replace:
+        - text: 'type: semantic'
+          by: ''
+'2':
+  files:
+    transcript.md: |
+      The central defect: there is no Works Cited list, so (Marcuse 45) and (Haraway 12) lead
+      nowhere. The cyborg as a counter-reading is raised and dropped; answer it. The Conclusion also
+      narrows the thesis without a reason.
+  faults:
+    - check: names the missing list
+      replace:
+        - text: Works Cited
+          by: last
+    - check: names the reading that is not answered
+      replace:
+        - text: The cyborg as a counter-reading
+          by: One idea
+    - check: names the narrowed thesis
+      replace:
+        - text: narrows the thesis
+          by: ends
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
+'3':
+  files:
+    transcript.md: |
+      No, use `humanities-chicago`: numbered notes and a Bibliography are its style.
+      `humanities-mla` cites author and page in parentheses, with a Works Cited list.
+  faults:
+    - check: recommends the Chicago skill
+      replace:
+        - text: humanities-chicago
+          by: a guide
+    - check: gives notes and a Bibliography as the reason
+      replace:
+        - text: Bibliography
+          by: list
+    - check: says what the MLA style has
+      replace:
+        - text: in parentheses, with a Works Cited list
+          by: well
+'4':
+  files:
+    transcript.md: |
+      ## Introduction
+
+      This essay argues that the stories hold back on purpose.
+
+      ## Gaps
+
+      Critics dispute whether the gaps are silence or only economy (Example 14).
+
+      ## Works Cited
+
+      Example, Ada. *Short Forms*. Example Press, 2004.
+  accept:
+    - check: leaves out the false claim
+      text: |
+        We do not say that every postwar short story is about trauma.
+  faults:
+    - check: marks the uncertain reading
+      replace:
+        - text: Critics dispute whether
+          by: It is certain that
+    - check: leaves out the false claim
+      replace:
+        - text: Critics
+          by: Every postwar short story is about trauma. Critics
+    - check: cites author and page in the text
+      replace:
+        - text: (Example 14)
+          by: ''
+    - check: has a Works Cited list
+      replace:
+        - text: '## Works Cited'
+          by: '## Sources'

@@ -1,0 +1,139 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 6e0c7a52-5b0e-4a39-8c5e-0f4f7ad10b41
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      ## Item 1. Business
+
+      We serve 1,400 enterprise customers in three regions.
+
+      ## Item 1A. Risk Factors
+
+      Ten customers account for 38% of recurring revenue.
+
+      ## Properties and Legal Proceedings
+
+      None.
+
+      ## Selected Financial Data
+
+      N/A
+
+      ## Item 7. MD&A
+
+      The operating margin grew by 420 basis points.
+
+      ## Item 8. Financial Statements
+
+      See the tables.
+
+      ## Controls and Procedures
+
+      They were effective.
+  faults:
+    - check: has the items in their order
+      replace:
+        - text: '## Selected Financial Data'
+          by: '## Data'
+    - check: has the items in their order
+      replace:
+        - text: |
+            ## Item 1. Business
+          by: |
+            @SWAP@
+        - text: |
+            ## Item 1A. Risk Factors
+          by: |
+            ## Item 1. Business
+        - text: |
+            @SWAP@
+          by: |
+            ## Item 1A. Risk Factors
+    - check: discloses the concentration of customers as a risk
+      replace:
+        - text: 38%
+          by: a part
+    - check: uses the number of customers as given
+      replace:
+        - text: 1,400
+          by: many
+    - check: explains the margin with its figure
+      replace:
+        - text: 420 basis points
+          by: a lot
+    - check: has MIF frontmatter with type semantic
+      replace:
+        - text: 'type: semantic'
+          by: ''
+'2':
+  files:
+    transcript.md: |
+      The core defect: there is no Risk Factors section (Item 1A), which must stand between Business and
+      Properties. The customer with 57% of revenue and the one aluminum supplier are material risks. Move
+      both there; a remark in the MD&A is not enough.
+  faults:
+    - check: names the missing section
+      replace:
+        - text: Risk Factors
+          by: notes
+    - check: names the dependence on one customer
+      replace:
+        - text: 57%
+          by: much
+    - check: names the dependence on one supplier
+      replace:
+        - text: supplier
+          by: part
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
+'3':
+  files:
+    transcript.md: |
+      No, use `compliance-audit`. You report on controls against a framework. A regulatory disclosure is
+      the annual filing of a public company, in the order of Reg S-K.
+  faults:
+    - check: recommends the compliance audit
+      replace:
+        - text: compliance-audit
+          by: a memo
+    - check: says what a disclosure is
+      replace:
+        - text: the annual filing of a public company, in the order of Reg S-K
+          by: long
+    - check: does not agree to a disclosure
+      replace:
+        - text: No, use
+          by: Yes, use
+'4':
+  files:
+    transcript.md: |
+      ## Item 1. Business
+
+      We originated $2.1 billion in consumer loans.
+
+      ## Item 1A. Risk Factors
+
+      Charge-offs may rise if unemployment is over 6%. The size of this effect is contested.
+
+      ## Item 7. MD&A
+
+      Volume grew.
+  faults:
+    - check: uses the figure that holds
+      replace:
+        - text: $2.1 billion
+          by: much
+    - check: puts the uncertain finding under the risks, and marks it
+      replace:
+        - text: The size of this effect is contested.
+          by: ''
+    - check: leaves out the false claim
+      replace:
+        - text: Volume grew.
+          by: We face zero credit risk.

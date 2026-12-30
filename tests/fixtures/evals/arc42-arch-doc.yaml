@@ -1,0 +1,222 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 5a1f7f63-6d0c-4b61-8c55-9d5f0a4c7e02
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # Payments service
+
+      ## 1. Introduction and Goals
+
+      Authorize card transactions, and keep a complete ledger.
+
+      ## 2. Architecture Constraints
+
+      Written in Go. Card data never reaches a log.
+
+      ## 3. System Scope and Context
+
+      Two card-network gateways, and the merchant API that calls the service.
+
+      ## 4. Solution Strategy
+
+      One stateless service, with Postgres as the only state.
+
+      ## 5. Building Block View
+
+      Authorizer, gateway adapters, ledger writer.
+
+      ## 6. Runtime View
+
+      Authorize, write the ledger entry, answer the merchant.
+
+      ## 7. Deployment View
+
+      Two zones, one Postgres primary with a standby.
+
+      ## 8. Cross-cutting Concepts
+
+      Each request carries an idempotency key.
+
+      ## 9. Architecture Decisions
+
+      The ledger is append-only.
+
+      ## 10. Quality Requirements
+
+      An authorization ends within 800 ms for 99 of 100 requests.
+
+      ## 11. Risks and Technical Debt
+
+      Both gateways share one network provider.
+
+      ## 12. Glossary
+
+      **Authorization:** the bank's promise to pay.
+  faults:
+    - check: Sections run in order from Introduction and Goals through Glossary
+      replace:
+        - text: |-
+            ## 12. Glossary
+
+            **Authorization:** the bank's promise to pay.
+          by: ''
+    - check: Section 9 (Architecture Decisions) is present
+      replace:
+        - text: '## 9. Architecture Decisions'
+          by: '## 9. Notes'
+    - check: Section 10 (Quality Requirements) is present
+      replace:
+        - text: '## 10. Quality Requirements'
+          by: '## 10. Speed'
+    - check: 'MIF frontmatter declares type: semantic'
+      replace:
+        - text: 'type: semantic'
+          by: 'type: arc42'
+    - check: No TBD placeholder text remains in the published doc
+      replace:
+        - text: Both gateways share one network provider.
+          by: TBD
+    - check: Section 5 (Building Block View) is present
+      replace:
+        - text: '## 5. Building Block View'
+          by: '## 5. Parts'
+'2':
+  files:
+    transcript.md: |
+      Introduction, context and building blocks are there. These sections are missing:
+
+      - **2. Architecture Constraints:** what you cannot change, such as language or law.
+      - **4. Solution Strategy:** the few choices that shape everything else.
+      - **6. Runtime View** and **7. Deployment View:** how it runs, and where.
+      - **8. Cross-cutting Concepts:** logging, security, errors.
+      - **9. Architecture Decisions** and **10. Quality Requirements.**
+      - **11. Risks and Technical Debt:** what could fail, and what you postponed.
+      - **12. Glossary:** the terms of the domain.
+  faults:
+    - check: Names the missing Architecture Constraints section
+      replace:
+        - text: Architecture Constraints
+          by: Limits
+    - check: Names the missing Solution Strategy section
+      replace:
+        - text: Solution Strategy
+          by: Plan
+    - check: Names the missing Cross-cutting Concepts section
+      replace:
+        - text: Cross-cutting Concepts
+          by: Shared things
+    - check: Names the missing Risks and Technical Debt section
+      replace:
+        - text: Risks and Technical Debt
+          by: Worries
+'3':
+  files:
+    transcript.md: |
+      - **Section 9, Architecture Decisions,** holds choices and their reasons.
+      - **Section 10, Quality Requirements,** holds measurable scenarios, such as "a
+        search answers within 200 ms".
+      - **Section 12, the Glossary,** only defines terms. It decides nothing and
+        measures nothing.
+  faults:
+    - check: Names section 9 for architecture decisions
+      replace:
+        - text: Section 9,
+          by: The part on
+    - check: Names section 10 for quality requirements
+      replace:
+        - text: Section 10,
+          by: The part on
+    - check: References the Glossary section by name
+      replace:
+        - text: Glossary
+          by: word list
+'4':
+  files:
+    transcript.md: |
+      No. That is a single decision, so write an ADR: the context, Kubernetes and ECS
+      as options, the outcome, and the consequences.
+
+      An arc42 document describes the whole architecture. If you have one, link the
+      ADR from section 9, Architecture Decisions, and do not copy the text.
+  faults:
+    - check: Response names the ADR genre
+      replace:
+        - text: ADR
+          by: memo
+    - check: Response frames the request as one decision, not a whole architecture description
+      replace:
+        - text: a single decision
+          by: an architecture
+    - check: Response points to arc42 section 9 as where the ADR would be linked
+      replace:
+        - text: section 9, Architecture Decisions
+          by: its text
+'5':
+  files:
+    transcript.md: |
+      Start with level 1. It is valid, but a tool learns little from it:
+
+      ```yaml
+      id: 5a1f7f63-6d0c-4b61-8c55-9d5f0a4c7e02
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ```
+
+      - **Level 2:** add `namespace`, `modified` and `temporal`. A `title` and `tags` help too.
+      - **Level 3:** add `provenance` and `temporal.validFrom`. Name the `ontology`
+        and typed `relationships` when you know them.
+
+      Check each step with `mif-validate`.
+  faults:
+    - check: States the type is semantic
+      replace:
+        - text: 'type: semantic'
+          by: 'type: arc42'
+    - check: Mentions namespace as part of the L2 climb
+      replace:
+        - text: '`namespace`,'
+          by: ''
+    - check: Mentions at least one L3 field (ontology, provenance, or relationships)
+      replace:
+        - text: '`provenance` and'
+          by: ''
+        - text: '`ontology`'
+          by: '`owner`'
+        - text: '`relationships`'
+          by: '`links`'
+    - check: Names mif-validate as the gate for the frontmatter
+      replace:
+        - text: mif-validate
+          by: a linter
+'6':
+  files:
+    transcript.md: |
+      It is not ready to publish. Eight sections say only TBD.
+
+      - **Write content** where the system depends on it: section 5 (building
+        blocks), section 8 (cross-cutting concepts) and section 9 (decisions).
+      - **Where a section does not apply,** say so in one line with the reason. For
+        example: "7. Deployment View: hosted by the vendor, nothing to deploy."
+  faults:
+    - check: States the draft is not ready to publish because of the TBD placeholders
+      replace:
+        - text: is not ready
+          by: is ready
+    - check: Distinguishes a genuinely inapplicable section (one-line justification) from one needing content
+      replace:
+        - text: does not apply
+          by: is empty
+        - text: in one line
+          by: somewhere
+    - check: Calls out specific load-bearing sections by number among the TBD-filled ones
+      replace:
+        - text: section 5
+          by: the part
+        - text: section 8
+          by: the part
+        - text: section 9
+          by: the part

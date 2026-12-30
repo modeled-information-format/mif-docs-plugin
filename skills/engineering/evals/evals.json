@@ -6,6 +6,38 @@
       "prompt": "Write an engineering report deciding which message-queue technology to adopt for our event pipeline. Decision drivers: throughput above 1M msg/s, at-least-once delivery, operational simplicity, a cloud-managed option available. Candidates: Apache Kafka (self-managed, benchmarks at 2M msg/s on a 3-broker cluster but needs ~0.5 FTE/cluster to operate), AWS SQS FIFO (managed, but capped at 3,000 TPS per queue), and Redpanda Cloud (managed, Kafka-API compatible, no ZooKeeper dependency).",
       "expected_output": "An engineering report with Problem/Context, Options Considered, a required Trade-offs comparison table mapping the three candidates against the four decision drivers, a Decision naming one option and citing the table, Implementation Notes, and Consequences.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?im)^#+[^\\n]*(Problem|Context)[\\s\\S]*^#+[^\\n]*Options\\s+Considered[\\s\\S]*^#+[^\\n]*Trade-?offs[\\s\\S]*^#+[^\\n]*Decision[\\s\\S]*^#+[^\\n]*Implementation[\\s\\S]*^#+[^\\n]*Consequences",
+          "description": "has the sections in their order"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?im)^(?=[\\s\\S]*^\\s*\\|[^\\n]*Kafka)(?=[\\s\\S]*^\\s*\\|[^\\n]*SQS)(?=[\\s\\S]*^\\s*\\|[^\\n]*Redpanda)",
+          "description": "compares the three candidates in a table"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)3(,?000|K)\\s*(TPS|msg|messages|transactions)",
+          "description": "uses the limit of SQS as given"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?im)^#+\\s*(\\d+[.)]?\\s*)?(Decision|Recommendation)\\b(?!\\s+(drivers|criteria))[^\\n]*\\n(?:(?!#)[^\\n]*\\n)*?[^\\n#]*\\b(table|matrix|drivers?|trade-?offs?|throughput|at-least-once|operational\\w*)\\b",
+          "description": "rests the decision on the table or a driver"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?m)^type:\\s*semantic\\s*$",
+          "description": "has MIF frontmatter with type semantic"
+        }
+      ],
       "expectations": [
         "Has a Problem/Context section stating the decision drivers",
         "Options Considered describes all three candidates neutrally before judging them",
@@ -20,6 +52,32 @@
       "prompt": "Review this engineering-report draft: it names three caching options and picks Redis 'because it's the most popular choice,' with no comparison table and no Consequences section. What's wrong and how do I fix it?",
       "expected_output": "Identifies the missing mandatory Trade-offs comparison table as the core defect, flags the ungrounded Decision and missing Consequences, and explains how to fix each.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)(trade-?offs?|comparison)\\b[\\s\\S]{0,30}\\b(table|matrix)",
+          "description": "names the missing table"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bpopular",
+          "description": "names the weak reason for the decision"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bconsequences\\b",
+          "description": "names the missing Consequences"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(draft|memo|report|plan|essay|paper|document|review|briefing|summary)\\s+(is|looks|reads|seems)\\s+(already\\s+)?(fine|good|complete|ready|ok|okay|acceptable|sound)\\b|\\bneeds\\s+no\\b|\\bnothing\\s+(is\\s+)?(wrong|missing)\\b",
+          "description": "does not approve the draft"
+        }
+      ],
       "expectations": [
         "Names the missing Trade-offs comparison table as the central flaw, not a stylistic nitpick",
         "Flags that the Decision is a bare preference rather than grounded in comparison-table evidence",
@@ -32,6 +90,26 @@
       "prompt": "We already picked Postgres over MySQL for our new service and just need that decision on record with its drivers. Should this be an engineering report?",
       "expected_output": "Recommends an ADR instead, explaining that a single already-made, immutable decision with a driver-and-outcome shape belongs in adr (Structured MADR), while an engineering report exists to show a comparison table across options as part of reaching the decision.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bADR\\b",
+          "description": "recommends an ADR"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\balready\\s+(\\w+\\s+)?(made|taken|decided|picked|chosen|settled)|decision\\s+(is|was|has\\s+been|has\\s+already\\s+been)\\s+(already\\s+)?(made|taken|final)",
+          "description": "gives the finished decision as the reason"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?im)^[\\s*_#>]*((yes|sure|absolutely|certainly|definitely|of\\s+course)\\b|correct[,.!])",
+          "description": "does not agree to an engineering report"
+        }
+      ],
       "expectations": [
         "Recommends adr rather than the engineering genre for this request",
         "Explains the engineering genre's defining trait is a mandatory options-vs-criteria comparison table, which a settled single-decision record doesn't need",
@@ -43,6 +121,32 @@
       "prompt": "Write an engineering report evaluating observability backends (Grafana Tempo vs Datadog APM vs Honeycomb) for our microservices platform, formatted to formal ANSI/NISO Z39.18 technical-report conformance with a Report Documentation Page, distribution/STINFO marking, and Z39.18-ordered back matter (References before Appendix).",
       "expected_output": "An engineering report retaining the default structure (Problem/Context, Options Considered, required Trade-offs table, Decision, Implementation Notes, Consequences) plus the additive Z39.18 elements: a Report Documentation Page, a distribution/STINFO marking, and back matter ordered References-then-Appendix.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)Report\\s+Documentation\\s+Page",
+          "description": "has a Report Documentation Page"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(distribution|STINFO)\\b",
+          "description": "marks the distribution"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?im)^#+\\s*([\\dA-Z]+[.)]?\\s+)?References\\b[\\s\\S]*^#+\\s*([\\dA-Z]+[.)]?\\s+)?Appendi",
+          "description": "puts the references before the appendix"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?im)^(?=[\\s\\S]*^\\s*\\|[^\\n]*Tempo)(?=[\\s\\S]*^\\s*\\|[^\\n]*Datadog)(?=[\\s\\S]*^\\s*\\|[^\\n]*Honeycomb)",
+          "description": "compares the three backends in a table"
+        }
+      ],
       "expectations": [
         "Retains all default sections including the required Trade-offs comparison table — Z39.18 elements are additive, not a replacement",
         "Includes a Report Documentation Page as front matter",

@@ -1,0 +1,195 @@
+'1':
+  files:
+    architecture.md: |
+      ---
+      id: 0b0c33b0-7a5a-4c55-8f0b-1c1f6d1a2b01
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # Notification Service: architecture
+
+      ## Context
+
+      Internal services ask for email, SMS and push. Each channel has two providers.
+
+      ## Building blocks
+
+      - **Dispatcher** picks a provider for the channel.
+      - **Delivery log** keeps one record for each attempt.
+
+      ## Non-Functional Requirements
+
+      - WHEN a provider answers with an error twice, the Dispatcher SHALL send
+        through the second provider within 5 seconds.
+      - WHEN an attempt ends, the Delivery log SHALL store its result.
+
+      ## Decision Log
+
+      ### D1: One dispatcher for all channels
+
+      Status: accepted. One failover rule is easier to test than three. Consequence:
+      a fault in it touches every channel.
+  faults:
+    - check: Has a Context section
+      replace:
+        - text: '## Context'
+          by: '## Diagram'
+    - check: Has a Non-Functional Requirements section
+      replace:
+        - text: '## Non-Functional Requirements'
+          by: '## Goals'
+    - check: At least one NFR is expressed as a testable EARS-style (WHEN/IF/WHILE ... SHALL) requirement
+      replace:
+        - text: SHALL
+          by: should
+    - check: Has a Decision Log section
+      replace:
+        - text: '## Decision Log'
+          by: '## Notes'
+'2':
+  files:
+    gap-analysis.md: |
+      # What the reconciliation doc still needs
+
+      The diagram shows components, but not how well they must work or why they exist.
+
+      1. **Non-functional requirements.** State each as a testable sentence, for
+         example "WHEN a payout file arrives, the matcher SHALL finish within 10
+         minutes."
+      2. **A decision log.** Record why matching runs in batches, and what was
+         rejected.
+
+      Add both together with a short context section. An agent can then build and test
+      from one document.
+  faults:
+    - check: Flags the missing Non-Functional Requirements
+      replace:
+        - text: Non-functional requirements
+          by: More detail
+    - check: Flags the missing Decision Log
+      replace:
+        - text: decision log
+          by: list of tasks
+    - check: Recommends testable/EARS-style requirements
+      replace:
+        - text: testable sentence
+          by: short sentence
+'3':
+  files:
+    comparison.md: |
+      # Which architecture document?
+
+      - `arc42-arch-doc` describes the whole structure in twelve sections.
+      - `adr` records one decision.
+      - `ai-architecture-doc` is a composite: the structure, testable requirements and
+        the decision log in one artifact, so that an agent can build from it.
+  faults:
+    - check: Names arc42-arch-doc as the standalone structural alternative
+      replace:
+        - text: '`arc42-arch-doc`'
+          by: A template
+    - check: Names ADR as the standalone decision-record alternative
+      replace:
+        - text: '`adr`'
+          by: A note
+    - check: Describes itself as a composite/spec-channel artifact
+      replace:
+        - text: a composite
+          by: a longer text
+        - text: one artifact
+          by: a file
+'4':
+  files:
+    architecture.md: |
+      # Rate Limiter: architecture
+
+      ## Context
+
+      Every public API calls the limiter before it does work.
+
+      ## Building blocks
+
+      - **Counter store** holds one count for each client and window.
+
+      ## Non-Functional Requirements
+
+      - WHEN a request arrives, the limiter SHALL answer within [TBD: latency from
+        the product team].
+      - WHILE the counter store is down, the limiter SHALL allow requests.
+
+      ## Decision Log
+
+      ### D1: Where counts are kept
+
+      Status: proposed.
+  faults:
+    - check: Still produces a Context section despite missing data
+      replace:
+        - text: '## Context'
+          by: '## Start'
+    - check: Marks unknown NFR values as placeholders rather than fabricating them
+      replace:
+        - text: |-
+            [TBD: latency from
+              the product team]
+          by: 5 ms
+    - check: Still expresses NFRs in EARS form even with placeholder values
+      replace:
+        - text: SHALL
+          by: will
+'5':
+  files:
+    gate-notes.md: |
+      # Before the Feature Flag spec is done
+
+      - The frontmatter needs `id`, `type: semantic` and `created`. That is level 1.
+      - Add `namespace`, `modified` and `temporal` for level 2, and `title` and
+        `tags` as you know them.
+      - Run the gate, which must pass:
+
+      ```bash
+      mif-validate architecture.md --level 1
+      ```
+  faults:
+    - check: States the MIF type is semantic
+      replace:
+        - text: 'type: semantic'
+          by: 'type: spec'
+    - check: Names mif-validate as the gate
+      replace:
+        - text: mif-validate
+          by: markdownlint
+    - check: Names the specific gate invocation --level 1
+      replace:
+        - text: --level 1
+          by: --strict
+    - check: Names namespace as an L2 field to climb to
+      replace:
+        - text: '`namespace`,'
+          by: ''
+'6':
+  files:
+    decision-log.md: |
+      ### D3: LaunchDarkly for flag evaluation
+
+      - **Status:** accepted
+      - **Rationale:** targeting rules and an audit trail exist on day one. Building
+        them in-house would take a team one quarter.
+      - **Consequences:** a yearly fee, and flags must have a safe default when
+        LaunchDarkly cannot be reached.
+
+      This entry belongs in the Decision Log of the full architecture document.
+  faults:
+    - check: Decision entry carries a status from the ADR lifecycle
+      replace:
+        - text: accepted
+          by: final
+    - check: Decision entry states at least one consequence
+      replace:
+        - text: Consequences
+          by: Remarks
+    - check: Names the chosen option
+      replace:
+        - text: LaunchDarkly
+          by: a vendor

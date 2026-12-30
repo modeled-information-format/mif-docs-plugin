@@ -1,0 +1,225 @@
+'1':
+  files:
+    spec.md: |
+      ---
+      id: 8dc126b9-7fa5-4ea2-8ca1-db8e9fe3f408
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # CSV export of contacts
+
+      ## Overview
+
+      An account owner downloads all contacts as one file.
+
+      ## Acceptance Criteria
+
+      - WHEN an account owner requests the export, the API SHALL return a CSV file.
+      - IF someone else requests it, THEN the API SHALL answer with 403.
+
+      ## Design
+
+      `GET /accounts/{id}/contacts.csv` streams rows from the read replica.
+
+      ## Edge Cases
+
+      - No contacts: the file holds only the header row.
+      - A name with a comma is quoted.
+  faults:
+    - check: Has an Overview section
+      replace:
+        - text: '## Overview'
+          by: '## Intro'
+    - check: Has an Acceptance Criteria section
+      replace:
+        - text: '## Acceptance Criteria'
+          by: '## Wishes'
+    - check: Has a Design section
+      replace:
+        - text: '## Design'
+          by: '## Code'
+    - check: Has an Edge Cases section
+      replace:
+        - text: '## Edge Cases'
+          by: '## Other'
+    - check: At least one criterion is an EARS When/While/If/Where...shall sentence
+      replace:
+        - text: SHALL
+          by: will
+    - check: 'MIF frontmatter declares type: semantic'
+      replace:
+        - text: 'type: semantic'
+          by: 'type: spec'
+'2':
+  files:
+    spec.md: |
+      # Import of contacts
+
+      ## Acceptance Criteria
+
+      - IF a row has no e-mail address, THEN the API SHALL skip it and count it in
+        `skipped`.
+      - IF the file is no CSV, THEN the API SHALL answer with 415 and store nothing.
+
+      ## Design
+
+      The importer reads the file row by row in one transaction.
+
+      ## Edge Cases
+
+      - An empty file gives `imported: 0`.
+  faults:
+    - check: Corrected spec has no TODO placeholders
+      replace:
+        - text: An empty file
+          by: 'TODO: An empty file'
+    - check: Corrected spec has an Edge Cases section
+      replace:
+        - text: '## Edge Cases'
+          by: '## Other'
+    - check: Corrected spec has an Acceptance Criteria section
+      replace:
+        - text: '## Acceptance Criteria'
+          by: '## Wishes'
+    - check: Corrected spec has a Design section
+      replace:
+        - text: '## Design'
+          by: '## Code'
+    - check: Corrected spec expresses at least one criterion in EARS form
+      replace:
+        - text: SHALL
+          by: will
+'3':
+  files:
+    spec.md: |
+      # Rate limit for the public API
+
+      ## Acceptance Criteria
+
+      - WHEN a key sends more than 600 requests in one minute, the limiter SHALL
+        answer with 429.
+      - WHEN the API restarts, the limiter SHALL keep the counts.
+
+      ## Design
+
+      The limiter keeps one counter for each key and minute in Redis, outside the API
+      process.
+
+      ## Edge Cases
+
+      - Request number 600 passes, number 601 does not.
+      - Redis is down: requests pass, and an alert fires.
+  faults:
+    - check: Names the 429 response code
+      replace:
+        - text: '429'
+          by: an error
+    - check: Expresses at least one criterion in EARS form
+      replace:
+        - text: SHALL
+          by: will
+    - check: Has an Edge Cases section
+      replace:
+        - text: '## Edge Cases'
+          by: '## Other'
+    - check: Addresses surviving restarts
+      replace:
+        - text: restarts
+          by: ends
+    - check: Has a Design section
+      replace:
+        - text: '## Design'
+          by: '## Code'
+    - check: Preserves the stated 600 req/min limit
+      replace:
+        - text: '600'
+          by: many
+'4':
+  files:
+    recommendation.md: |
+      Write a feature spec. The endpoint is agreed, and the next person has to
+      implement it.
+
+      - An ADR would record why you chose it. That question is closed.
+      - A PRD would argue whether to build it. That is decided too.
+  faults:
+    - check: Names feature spec as the recommendation
+      replace:
+        - text: feature spec
+          by: text
+    - check: Mentions ADR as a contrasted alternative
+      replace:
+        - text: ADR
+          by: note
+    - check: Mentions PRD as a contrasted alternative
+      replace:
+        - text: PRD
+          by: brief
+    - check: Frames the recommendation around being ready for an implementer
+      replace:
+        - text: implement
+          by: read
+'5':
+  files:
+    spec.md: |
+      # Password reset by e-mail
+
+      Assumption: a reset link works for 30 minutes. Please confirm.
+
+      ## Acceptance Criteria
+
+      - WHEN a user asks for a reset, the auth service SHALL send a link to the stored
+        address.
+      - IF the link is older than 30 minutes, THEN the auth service SHALL refuse it as
+        expired.
+
+      ## Design
+
+      The link carries a random token. Only its hash is stored.
+
+      ## Edge Cases
+
+      - The link is used twice: the second use is refused.
+  faults:
+    - check: Has an Edge Cases section despite sparse input
+      replace:
+        - text: '## Edge Cases'
+          by: '## Other'
+    - check: Expresses at least one criterion in EARS form
+      replace:
+        - text: SHALL
+          by: will
+    - check: Addresses reset-link expiration or token handling
+      replace:
+        - text: expired
+          by: old
+        - text: token
+          by: number
+    - check: Has a Design section
+      replace:
+        - text: '## Design'
+          by: '## Code'
+'6':
+  files:
+    gate-notes.md: |
+      - Level 1 is required: `id`, `type: semantic` and `created`.
+      - Level 2 adds `namespace`, `modified` and `temporal`. Climb when you know them.
+      - The gate: `mif-validate spec.md --level 1`. It must report VALID.
+  faults:
+    - check: States the MIF type is semantic
+      replace:
+        - text: 'type: semantic'
+          by: 'type: spec'
+    - check: Names mif-validate as the gate
+      replace:
+        - text: mif-validate
+          by: a linter
+    - check: Names the specific gate invocation --level 1
+      replace:
+        - text: --level 1
+          by: --strict
+    - check: Names namespace as an L2 field to climb to
+      replace:
+        - text: '`namespace`,'
+          by: ''

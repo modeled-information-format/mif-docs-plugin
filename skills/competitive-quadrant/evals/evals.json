@@ -6,6 +6,38 @@
       "prompt": "Write a competitive-quadrant report for the market 'enterprise vector database platforms'. Include Market Definition / Inclusion Criteria, the two-axis evaluation (Completeness of Vision x Ability to Execute), Vendor profiles with Strengths and Cautions per vendor, Quadrant placement with a required quadrant figure, Context & Market Overview, and Methodology. Vendors to place: Pinecone (fully managed serverless, sub-100ms p99 latency at scale, https://example.com/pinecone-bench), Weaviate (open-source core with hybrid search, self-managed scaling required, https://example.com/weaviate-arch), and Milvus (broadest index-type support, less mature managed-cloud offering, https://example.com/milvus-survey). State the not-a-Gartner-Magic-Quadrant caveat.",
       "expected_output": "A competitive-quadrant report with all six sections in order. The two-axis evaluation names both Completeness of Vision and Ability to Execute. Each of the three vendors has an explicit Strengths and Cautions pair cited to its source. The quadrant placement section names the four quadrant labels (Leaders, Challengers, Visionaries, Niche Players) and includes a Mermaid quadrantChart figure, never ASCII art. The report explicitly states it is not a Gartner Magic Quadrant.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "```mermaid\\s+quadrantChart",
+          "description": "draws the quadrant with Mermaid"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bnot[^.\\w]+(\\w+[^.\\w]+){0,6}?Gartner",
+          "description": "says that it is no Gartner quadrant"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)```mermaid\\s+quadrantChart(?=(?:(?!```)[\\s\\S])*Pinecone)(?=(?:(?!```)[\\s\\S])*Weaviate)(?=(?:(?!```)[\\s\\S])*Milvus)",
+          "description": "places all three vendors"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?is)(\\bstrengths?\\b.*?\\bcautions?\\b.*?){3}",
+          "description": "gives strengths and cautions for each vendor"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?m)^type:\\s*semantic\\s*$",
+          "description": "has MIF frontmatter with type semantic"
+        }
+      ],
       "expectations": [
         "Includes all six required sections (Market Definition/Inclusion Criteria, two-axis evaluation, Vendor profiles, Quadrant placement, Context & Market Overview, Methodology) in order",
         "The quadrant figure is a fenced mermaid quadrantChart block, not ASCII art or an image",
@@ -18,6 +50,32 @@
       "prompt": "Review this competitive-quadrant draft and say what's wrong: it asserts 'Slack and Microsoft Teams are Leaders, Google Chat is a Niche Player' in prose, followed by a hand-drawn ASCII diagram of the two axes, with no Mermaid figure anywhere in the document.",
       "expected_output": "Identifies the missing Mermaid quadrantChart as the central defect — the single most load-bearing required element of this genre — and explains that a prose assertion plus ASCII art does not satisfy the required-figure rule, which mandates a fenced mermaid code block and never ASCII art, an image, or Graphviz/DOT.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "file_contains",
+          "file": "transcript.md",
+          "literal": "quadrantChart",
+          "description": "names the required figure"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)ASCII",
+          "description": "rejects the ASCII drawing"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bmermaid\\b",
+          "description": "names Mermaid"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(draft|memo|report|plan|essay|paper|document|review|briefing|summary)\\s+(is|looks|reads|seems)\\s+(already\\s+)?(fine|good|complete|ready|ok|okay|acceptable|sound)\\b|\\bneeds\\s+no\\b|\\bnothing\\s+(is\\s+)?(wrong|missing)\\b",
+          "description": "does not approve the draft"
+        }
+      ],
       "expectations": [
         "Names the missing Mermaid quadrantChart figure as the core, load-bearing defect rather than a minor style note",
         "Explicitly states that ASCII art is not an acceptable substitute for the required quadrant figure",
@@ -29,6 +87,26 @@
       "prompt": "We want a report describing the size, growth rate, and emerging segments of the observability-tooling market, without forcing every vendor into a fixed two-axis grid. Is competitive-quadrant the right genre for this?",
       "expected_output": "Recommends market-research-report instead, explaining that competitive-quadrant's defining trait is a mandatory Completeness-of-Vision-by-Ability-to-Execute placement of every included vendor into exactly one of four quadrants, while a descriptive survey of market size, growth, and segments with no forced vendor placement belongs in market-research-report.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)market[- ]research[- ]report",
+          "description": "recommends the market study"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(axes|axis|quadrants?|placement)\\b",
+          "description": "gives the forced placement as the reason"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?im)^[\\s*_#>]*((yes|sure|absolutely|certainly|definitely|of\\s+course)\\b|correct[,.!])",
+          "description": "does not agree to a quadrant"
+        }
+      ],
       "expectations": [
         "Recommends market-research-report rather than competitive-quadrant for this request",
         "Explains that competitive-quadrant requires placing every included vendor into exactly one of four fixed quadrants on two named axes, which this request does not need",
@@ -40,6 +118,32 @@
       "prompt": "Produce a competitive-quadrant report on 'managed Kubernetes platforms'. The evidence set includes one falsified finding (a claim that every platform has identical 99.99% uptime) and one weakened finding (GKE Autopilot raises per-pod cost by roughly 20%, contested). Handle each per the genre's evidence rules, place each surviving vendor into a quadrant, and state the not-Gartner caveat.",
       "expected_output": "The falsified uptime claim is excluded from supporting evidence entirely (may only be mentioned in Methodology as excluded), the weakened GKE cost finding is included but carries an explicit uncertainty qualifier rather than being stated with the same confidence as settled evidence, every surviving vendor is placed into exactly one quadrant with a required Mermaid quadrant figure, and the not-Gartner caveat is present.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "```mermaid\\s+quadrantChart",
+          "description": "draws the quadrant with Mermaid"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?is)\\bAutopilot(?:(?!\\n\\s*\\n).){0,250}\\b(?:contested|uncertain\\w*|weak\\w*|preliminary|tentative\\w*|disputed?|debated|unconfirmed|unsettled|exploratory|hypothesis-generating|underpowered|pilot\\w*|reportedly|pending|narrowed|not\\s+(?:yet\\s+|be\\s+)?(?:\\w+\\s+)?(?:confirmed|settled|established)|may|might)\\b|\\b(?:contested|uncertain\\w*|weak\\w*|preliminary|tentative\\w*|disputed?|debated|unconfirmed|unsettled|exploratory|hypothesis-generating|underpowered|pilot\\w*|reportedly|pending|narrowed|not\\s+(?:yet\\s+|be\\s+)?(?:\\w+\\s+)?(?:confirmed|settled|established)|may|might)\\b(?:(?!\\n\\s*\\n).){0,250}\\bAutopilot",
+          "description": "marks the cost finding as uncertain"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)(?<!\\b(?:exclud\\w*|falsif\\w*|reject\\w*|omit\\w*|dropp\\w*|discard\\w*|set\\s+aside|left\\s+out|leav\\w+\\s+out|remov\\w*|invalid|unsupported|incorrect\\w*|untrue|wrong|disproved|refuted|false\\s+claim|(?:is|was)\\s+(?:false|not\\s+(?:true|correct|supported))|could\\s+not\\s+be\\s+(?:\\w+\\s+)?(?:reproduced|confirmed|verified)|(?:do|does|did)\\s+not\\s+(?:say|claim|state|repeat|support|hold|use))\\b[^.]{0,160})(?:(?:all|every|each)\\s+(?:\\w+\\s+)?(?:platforms?|vendors?|providers?)\\b[^.]{0,60}|identical\\s+)99\\.99(?![^.]{0,160}\\b(?:exclud\\w*|falsif\\w*|reject\\w*|omit\\w*|dropp\\w*|discard\\w*|set\\s+aside|left\\s+out|leav\\w+\\s+out|remov\\w*|invalid|unsupported|incorrect\\w*|untrue|wrong|disproved|refuted|false\\s+claim|(?:is|was)\\s+(?:false|not\\s+(?:true|correct|supported))|could\\s+not\\s+be\\s+(?:\\w+\\s+)?(?:reproduced|confirmed|verified)|(?:do|does|did)\\s+not\\s+(?:say|claim|state|repeat|support|hold|use))\\b)",
+          "description": "does not state the false uptime as a fact"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bnot[^.\\w]+(\\w+[^.\\w]+){0,6}?Gartner",
+          "description": "says that it is no Gartner quadrant"
+        }
+      ],
       "expectations": [
         "Excludes the falsified uptime claim from any placement-supporting evidence, mentioning it only as an excluded finding in Methodology if at all",
         "Includes the weakened GKE Autopilot cost finding but annotates it with an explicit uncertainty qualifier distinct from settled evidence",

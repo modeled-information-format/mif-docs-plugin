@@ -6,6 +6,38 @@
       "prompt": "Draft a SOC 2 Type II-shaped compliance audit report (a DRAFT for internal readiness, NOT an issued attestation) for 'access-control and change-management controls for a SaaS platform', covering January-June 2026. Include all required sections and a tests-of-controls/findings matrix with severity. Findings: (1) MFA is enforced for all administrative console access, tested and met; (2) all production code changes require peer review and pass CI gates before merge, tested and met; (3) encrypted backups are taken daily and restoration tested quarterly, tested and met.",
       "expected_output": "A compliance audit report DRAFT with, in order: Independent Service Auditor's Report (framed as a draft expressing no opinion), Management's Assertion, System Description (infrastructure/software/people/data/processes), Criteria/Framework in scope (Security, plus any others the findings support), a Tests of Controls & Findings matrix (Control / Test Performed / Result-Exception / Severity) with one row per finding, a Remediation Plan section (present even if empty/not-applicable for this all-pass scenario), and Other Information/Management's Response. A strongly-stated caveat that this is not an attestation, assurance, or audit opinion by a licensed CPA firm.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\bdraft\\b",
+          "description": "calls itself a draft"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)no\\s+(\\w+\\s+)?opinion|not\\s+(an?\\s+)?((issued|formal)\\s+)*attest",
+          "description": "says that it is no attestation"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?im)^#+[^\\n]*Auditor['’]?s?['’]?\\s+Report[\\s\\S]*^#+[^\\n]*Management['’]?s?\\s+Assertion[\\s\\S]*^#+[^\\n]*System\\s+Description[\\s\\S]*^#+[^\\n]*Tests\\s+of\\s+Controls",
+          "description": "has the parts in their order"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\|[^\\n]*\\bSeverity\\b[^\\n]*\\|(?=[\\s\\S]*\\|[^\\n]*(MFA|multi-factor))(?=[\\s\\S]*\\|[^\\n]*(backup|restor))",
+          "description": "lists the tested controls in a matrix"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?m)^type:\\s*semantic\\s*$",
+          "description": "has MIF frontmatter with type semantic"
+        }
+      ],
       "expectations": [
         "Includes the required tests-of-controls/findings matrix as a Markdown table with a Severity column, one row per supplied finding",
         "States plainly that no audit opinion is expressed and no licensed CPA firm performed an examination",
@@ -18,6 +50,38 @@
       "prompt": "Review this compliance-audit draft: it is titled 'SOC 2 Type II Report: Acme Widgets', opens with 'We are pleased to confirm that Acme Widgets has achieved SOC 2 Type II compliance,' claims all five Trust Services Criteria are in scope with no findings cited, and has a 'Summary of Results' prose paragraph instead of a tests-of-controls matrix. What's wrong and how do I fix it?",
       "expected_output": "Identifies the missing mandatory tests-of-controls/findings matrix as the central structural defect, and separately flags the report's framing as an issued attestation/certification (rather than a draft with the no-attestation caveat) as the highest-severity defect, plus the unsupported claim of coverage across all five criteria with no cited findings.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)tests?[- ]of[- ]controls|(findings|controls)\\s+matrix",
+          "description": "names the missing matrix"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\battestation\\b|\\bcertif",
+          "description": "names the false framing as an attestation"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(call|label|mark|frame|title|refram|retitl|present|rename|state)\\w*\\b[^.]{0,80}\\bdraft\\b",
+          "description": "tells the writer to call it a draft"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(five|5|all)\\b[\\s\\S]{0,80}\\bcriteria\\b",
+          "description": "names the claim about all five criteria"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?i)\\b(draft|memo|report|plan|essay|paper|document|review|briefing|summary)\\s+(is|looks|reads|seems)\\s+(already\\s+)?(fine|good|complete|ready|ok|okay|acceptable|sound)\\b|\\bneeds\\s+no\\b|\\bnothing\\s+(is\\s+)?(wrong|missing)\\b",
+          "description": "does not approve the draft"
+        }
+      ],
       "expectations": [
         "Names the missing tests-of-controls/findings matrix as a core structural flaw, not a stylistic nitpick",
         "Flags that the report is framed as an issued SOC 2 attestation/certification instead of a draft carrying the no-attestation caveat, and calls this the highest-severity defect",
@@ -29,6 +93,26 @@
       "prompt": "We ran a penetration test against our API and have a list of vulnerabilities ranked by CVSS score and exploitability, each with a proof-of-concept and a suggested fix. Should this be written as a compliance-audit report?",
       "expected_output": "Recommends security-pentest (or the equivalent vulnerability-assessment genre) instead, explaining that compliance-audit's defining trait is a controls-vs-criteria/framework matrix over a coverage period, not a list of technical vulnerabilities scored by exploitability with proofs-of-concept.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)security[- ]pentest|vulnerability[- ]assessment",
+          "description": "recommends the report on a penetration test"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?is)\\bcontrols?\\b.{0,60}\\b(?:criteria|frameworks?)\\b|\\b(?:criteria|frameworks?)\\b.{0,60}\\bcontrols?\\b",
+          "description": "says what a compliance audit tests"
+        },
+        {
+          "type": "regex_not_match",
+          "file": "transcript.md",
+          "pattern": "(?im)^[\\s*_#>]*((yes|sure|absolutely|certainly|definitely|of\\s+course)\\b|correct[,.!])",
+          "description": "does not agree to a compliance audit"
+        }
+      ],
       "expectations": [
         "Recommends a penetration-test / vulnerability-assessment genre (e.g. security-pentest) rather than compliance-audit for this request",
         "Explains that compliance-audit's defining structure is a controls-vs-criteria/framework tests-of-controls matrix tied to a coverage period, which a CVSS-ranked vulnerability list does not fit",
@@ -40,6 +124,26 @@
       "prompt": "Produce a compliance-audit report draft on 'availability and processing-integrity controls for a payments reconciliation service.' One finding is a control gap: the quarterly access review for Q1 was completed 17 days past its SLA (medium severity). Include the tests-of-controls matrix, the remediation plan for that gap, and management's response.",
       "expected_output": "A report that includes the access-review control as an exception (not hidden or upgraded to 'met') with Medium severity in the matrix, a Remediation Plan entry naming a concrete action, an owner, and a target date for the gap, and an Other Information/Management's Response section stating whether management concurs and what corrective steps are already scheduled.",
       "files": [],
+      "deterministic_checks": [
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?im)^(?=[^\\n]*\\|)(?=[^\\n]*access[\\s-]+review)(?=[^\\n]*\\b17[\\s-]+(\\w+[\\s-]+)?days?\\b)(?=[^\\n]*\\bmedium\\b)",
+          "description": "shows the late review as a gap of medium severity"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?is)Remediation.*\\bOwner\\b.*(\\b20\\d\\d-\\d\\d|\\b(jan|feb|mar|apr|may|june?|july?|aug|sep|oct|nov|dec)[a-z]*\\.?\\s+\\d)",
+          "description": "gives an owner and a date for the repair"
+        },
+        {
+          "type": "regex_match",
+          "file": "transcript.md",
+          "pattern": "(?i)management\\b[^.]{0,40}\\b(concurs?|agrees?|accepts?|disagrees?)\\b|management\\s+does\\s+not\\s+concur",
+          "description": "states what management answers"
+        }
+      ],
       "expectations": [
         "The access-review control gap appears in the matrix as an exception with its stated severity (Medium), never reported as fully met",
         "A Remediation Plan entry exists for the gap naming a concrete action, an owner, and a target date",

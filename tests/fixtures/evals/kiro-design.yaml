@@ -1,0 +1,177 @@
+'1':
+  files:
+    design.md: |
+      # Design: live cursors
+
+      ## Overview
+
+      Cursors of other users appear in the open document.
+
+      ## Architecture
+
+      Each client holds a WebSocket to the cursor gateway.
+
+      ## Components and Interfaces
+
+      - `CursorBroadcaster` sends a position to the room (Requirement 1.1).
+      - `PresenceTracker` removes a cursor after a disconnect (Requirement 2.1).
+
+      ## Data Models
+
+      `Cursor { userId, x, y, seenAt }`
+
+      ## Error Handling
+
+      A lost connection is retried with a growing pause.
+
+      ## Testing Strategy
+
+      A test with two clients measures the delay.
+  faults:
+    - check: Has an Overview section
+      replace:
+        - text: '## Overview'
+          by: '## Intro'
+    - check: Has an Architecture section
+      replace:
+        - text: '## Architecture'
+          by: '## Parts'
+    - check: Has a Components and Interfaces section
+      replace:
+        - text: '## Components and Interfaces'
+          by: '## Classes'
+    - check: Has a Data Models section
+      replace:
+        - text: '## Data Models'
+          by: '## Types'
+    - check: Has an Error Handling section
+      replace:
+        - text: '## Error Handling'
+          by: '## Failures'
+    - check: Has a Testing Strategy section
+      replace:
+        - text: '## Testing Strategy'
+          by: '## Checks'
+    - check: At least one design element cites Requirement 1.1 or 2.1 by number
+      replace:
+        - text: (Requirement 1.1)
+          by: ''
+        - text: (Requirement 2.1)
+          by: ''
+'2':
+  files:
+    design.md: |
+      ## Overview
+
+      Live cursors.
+
+      ## Architecture
+
+      A gateway holds the sockets.
+
+      ## Components and Interfaces
+
+      `CursorBroadcaster` implements Requirement 1.1.
+
+      ## Data Models
+
+      `Cursor { userId, x, y }`
+
+      ## Error Handling
+
+      Retry with a growing pause.
+
+      ## Testing Strategy
+
+      A test with two clients.
+  faults:
+    - check: Adds the missing Data Models section
+      replace:
+        - text: '## Data Models'
+          by: '## Notes'
+    - check: Adds the missing Testing Strategy section
+      replace:
+        - text: '## Testing Strategy'
+          by: '## Later'
+    - check: Adds at least one requirement-number citation
+      replace:
+        - text: Requirement 1.1
+          by: the broadcast
+    - check: Retains the pre-existing Error Handling section rather than dropping it
+      replace:
+        - text: |+
+            ## Error Handling
+
+            Retry with a growing pause.
+
+          by: ''
+'3':
+  files:
+    kiro-flow.md: |
+      `design.md` is the second of three documents. It answers the numbered
+      requirements in `requirements.md`, and `tasks.md` turns it into steps.
+  faults:
+    - check: Names requirements.md as the upstream document
+      replace:
+        - text: requirements.md
+          by: the brief
+    - check: Names tasks.md as the downstream document
+      replace:
+        - text: tasks.md
+          by: the plan
+    - check: States design.md is the second document in the sequence
+      replace:
+        - text: second
+          by: last
+'4':
+  files:
+    design-review.md: |
+      The **Analytics Dashboard** traces to no requirement. This is scope creep:
+      remove it, or add a requirement for it to `requirements.md` first.
+  faults:
+    - check: Names the specific untraceable component
+      replace:
+        - text: Analytics Dashboard
+          by: last component
+    - check: Labels the untraceable component as scope creep
+      replace:
+        - text: scope creep
+          by: fine for now
+'5':
+  files:
+    design.md: |
+      ## Components and Interfaces
+
+      - `ExportService.create(userId)` writes the user's data as a CSV file and
+        returns its address within 10 seconds (Requirement 3.1).
+  faults:
+    - check: New coverage cites Requirement 3.1
+      replace:
+        - text: (Requirement 3.1)
+          by: (new)
+    - check: New coverage is specific to the CSV export requirement
+      replace:
+        - text: CSV
+          by: data
+'6':
+  files:
+    gate-notes.md: |
+      `type: semantic`. The gate is `mif-validate design.md --level 1`. For level 2,
+      add `namespace`, `modified` and `temporal`.
+  faults:
+    - check: States the MIF type is semantic
+      replace:
+        - text: 'type: semantic'
+          by: 'type: design'
+    - check: Names mif-validate as the gate
+      replace:
+        - text: mif-validate
+          by: a linter
+    - check: Names the specific gate invocation --level 1
+      replace:
+        - text: --level 1
+          by: --all
+    - check: Names namespace as an L2 field to climb to
+      replace:
+        - text: namespace
+          by: title

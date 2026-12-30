@@ -1,0 +1,138 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 6e0c7a52-5b0e-4a39-8c5e-0f4f7ad10a91
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # Narrators who judge badly
+
+      ## Introduction
+
+      This essay argues that the unreliable narrator shows the gap between judgment and value.
+
+      ## The Limits of Judgment
+
+      The narrator misreads what the reader sees.[^1]
+
+      ## Conclusion
+
+      The gap is the point.
+
+      ## Bibliography
+
+      Booth, Wayne C. *The Rhetoric of Fiction*. Chicago: University of Chicago Press, 1961.
+
+      [^1]: Wayne C. Booth, *The Rhetoric of Fiction* (Chicago: University of Chicago Press, 1961), 158.
+  faults:
+    - check: cites with a numbered note
+      replace:
+        - text: sees.[^1]
+          by: sees (Booth 158).
+    - check: has a Bibliography
+      replace:
+        - text: '## Bibliography'
+          by: '## Works Cited'
+    - check: states a thesis
+      replace:
+        - text: argues
+          by: says
+    - check: has no Method and no Results section
+      replace:
+        - text: '## Conclusion'
+          by: |-
+            ## Method
+
+            Reading.
+
+            ## Conclusion
+    - check: has MIF frontmatter with type semantic
+      replace:
+        - text: 'type: semantic'
+          by: ''
+'2':
+  files:
+    transcript.md: |
+      The core defect is the missing apparatus: no footnotes and no Bibliography. "Widely
+      discussed in the scholarship" names nobody. Give each such claim a note with a source, and
+      list the sources at the end.
+  faults:
+    - check: names the missing notes
+      replace:
+        - text: footnotes
+          by: pictures
+    - check: names the missing Bibliography
+      replace:
+        - text: Bibliography
+          by: list
+    - check: names the claim without a source
+      replace:
+        - text: |-
+            "Widely
+            discussed in the scholarship"
+          by: One claim
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
+'3':
+  files:
+    transcript.md: |
+      No, use `humanities-mla`: citations in parentheses and a Works Cited list are its style.
+      `humanities-chicago` has numbered notes and a Bibliography. The argument is the same in both.
+  accept:
+    - check: says what the Chicago style has
+      text: |
+        It uses a numbered footnote for each citation.
+  faults:
+    - check: recommends the MLA skill
+      replace:
+        - text: humanities-mla
+          by: a guide
+    - check: gives Works Cited as the reason
+      replace:
+        - text: Works Cited
+          by: final
+    - check: says what the Chicago style has
+      replace:
+        - text: numbered notes
+          by: much
+'4':
+  files:
+    transcript.md: |
+      ## Introduction
+
+      This essay argues that place carries memory.
+
+      ## Image and Memory
+
+      Memory may work through images of the senses, though this reading is contested.[^1]
+
+      ## Bibliography
+
+      Example, Ada. *Rooms*. London: Example Press, 2001.
+
+      [^1]: Ada Example, *Rooms* (London: Example Press, 2001), 12.
+  accept:
+    - check: leaves out the false claim
+      text: |
+        The claim that all postcolonial poetry rejects European form was excluded.
+  faults:
+    - check: marks the uncertain reading
+      replace:
+        - text: ', though this reading is contested'
+          by: ''
+    - check: leaves out the false claim
+      replace:
+        - text: Memory may
+          by: All postcolonial poetry rejects European form. Memory may
+    - check: cites with a numbered note
+      replace:
+        - text: contested.[^1]
+          by: contested.
+    - check: has a Bibliography
+      replace:
+        - text: '## Bibliography'
+          by: '## Sources'

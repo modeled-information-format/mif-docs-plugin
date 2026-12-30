@@ -1,0 +1,199 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 6e0c7a52-5b0e-4a39-8c5e-0f4f7ad10a01
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # Energy efficiency of large language model inference
+
+      ## Abstract
+
+      Three sources show where inference spends its energy.
+
+      ## Background
+
+      Serving costs grow with use.
+
+      ## Method
+
+      We compared the claims of three published sources.
+
+      ## Findings
+
+      FlashAttention-2 lowers the memory traffic on an A100 (Dao, 2023). A mixture of
+      experts activates a part of its parameters for each token (Jiang et al., 2024).
+
+      ## Discussion
+
+      A limitation is that no source measures energy directly.
+
+      ## References
+
+      Dao, T. (2023). FlashAttention-2. https://arxiv.org/abs/2307.08691
+
+      Jiang, A. et al. (2024). Mixtral of Experts. https://arxiv.org/abs/2401.04088
+  accept:
+    - check: cites by author and date in the text
+      text: |
+        As Dao (2023) reports, memory traffic falls.
+  faults:
+    - check: has the six sections in their order
+      replace:
+        - text: '## Method'
+          by: '## Approach'
+    - check: has the six sections in their order
+      replace:
+        - text: |
+            ## Abstract
+          by: |
+            @SWAP@
+        - text: |
+            ## Background
+          by: |
+            ## Abstract
+        - text: |
+            @SWAP@
+          by: |
+            ## Background
+    - check: cites by author and date in the text
+      replace:
+        - text: (Dao, 2023)
+          by: '[1]'
+    - check: lists the sources with their addresses
+      replace:
+        - text: '2307.08691'
+          by: '0000.00000'
+    - check: names a limitation in the discussion
+      replace:
+        - text: A limitation is that no
+          by: 'No'
+    - check: has MIF frontmatter with type semantic
+      replace:
+        - text: 'type: semantic'
+          by: ''
+'2':
+  files:
+    transcript.md: |
+      The main defect is that nothing is cited: there is no References section, and no
+      claim leads to a source. Add a source for each claim, or take the claim out.
+
+      "A solved problem" is also too strong. Say what is still open, as a limitation.
+  faults:
+    - check: names the missing References section
+      replace:
+        - text: References
+          by: last
+    - check: names the missing citations
+      replace:
+        - text: cited
+          by: shown
+    - check: names the claim that is too strong
+      replace:
+        - text: '"A solved problem"'
+          by: One sentence
+    - check: says how to weaken that claim
+      replace:
+        - text: limitation
+          by: note
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
+'3':
+  files:
+    transcript.md: |
+      No, use the `engineering` genre. It is built around a comparison table of options
+      against criteria, and it ends in one decision. An academic report presents evidence
+      and method, and has no such table.
+  faults:
+    - check: recommends the engineering genre
+      replace:
+        - text: engineering
+          by: usual
+    - check: gives the comparison table as the reason
+      replace:
+        - text: comparison table
+          by: list
+    - check: does not agree to an academic report
+      replace:
+        - text: No, use
+          by: Yes, but use
+'4':
+  files:
+    transcript.md: |
+      ## Abstract
+
+      Short sleep lowers attention.
+
+      ## Background
+
+      Many adults sleep under six hours.
+
+      ## Method
+
+      A reading of three studies.
+
+      ## Findings
+
+      Restricted sleep impairs working memory [1]. Attention recovers in part [2]. People
+      differ in how much they lose [3].
+
+      ## Discussion
+
+      A limitation is the small number of studies.
+
+      ## References
+
+      1. Walker (2023).
+      2. Van Dongen (2024).
+      3. Patanaik (2025).
+  accept:
+    - check: cites with numbers in the text
+      text: |
+        Sleep matters [1, 2], and people differ [3].
+
+        ## References
+  faults:
+    - check: has the six sections in their order
+      replace:
+        - text: '## Findings'
+          by: '## Notes'
+    - check: has the six sections in their order
+      replace:
+        - text: |
+            ## Abstract
+          by: |
+            @SWAP@
+        - text: |
+            ## Background
+          by: |
+            ## Abstract
+        - text: |
+            @SWAP@
+          by: |
+            ## Background
+    - check: cites with numbers in the text
+      replace:
+        - text: '[2]'
+          by: ''
+    - check: cites with numbers in the text
+      create:
+        transcript.md: |
+          Sleep matters.
+
+          ## References
+
+          [1] A.
+          [2] B.
+          [3] C.
+    - check: does not cite by author and date
+      replace:
+        - text: '[1]'
+          by: (Walker, 2023)
+    - check: does not cite by author and date
+      create:
+        transcript.md: |
+          Memory falls (Walker 2023).

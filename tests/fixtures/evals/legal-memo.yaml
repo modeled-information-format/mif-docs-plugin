@@ -1,0 +1,158 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 6e0c7a52-5b0e-4a39-8c5e-0f4f7ad10b11
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      **To:** Partner **From:** Associate **Re:** Non-solicitation
+
+      ## Question Presented
+
+      Does the use of public directories breach a covenant not to solicit clients?
+
+      ## Brief Answer
+
+      Probably yes.
+
+      ## Statement of Facts
+
+      She had contact with the clients for four years.
+
+      ## Discussion
+
+      **Issue.** Is contact from a public list solicitation?
+
+      **Rule.** A covenant is enforced as far as it is reasonable. *BDO Seidman v. Hirshberg*, 93 N.Y.2d 382 (1999).
+
+      **Application.** The clients knew her from her work.
+
+      **Conclusion.** A court would probably find a breach.
+
+      ## Conclusion
+
+      Offer a narrow agreement.
+
+      ## Table of Authorities
+
+      *BDO Seidman v. Hirshberg*, 93 N.Y.2d 382 (1999).
+  accept:
+    - check: cites an authority
+      text: |
+        Smith v. Jones, 123 F.3d 456 (9th Cir. 2001)
+  faults:
+    - check: has the sections in their order
+      replace:
+        - text: '## Brief Answer'
+          by: '## Note'
+    - check: has the sections in their order
+      replace:
+        - text: |
+            ## Question Presented
+          by: |
+            @SWAP@
+        - text: |
+            ## Brief Answer
+          by: |
+            ## Question Presented
+        - text: |
+            @SWAP@
+          by: |
+            ## Brief Answer
+    - check: divides the discussion into the four steps of IRAC
+      replace:
+        - text: '**Rule.**'
+          by: ''
+    - check: cites an authority
+      replace:
+        - text: ', 93 N.Y.2d 382 (1999)'
+          by: ''
+    - check: uses the facts as given
+      replace:
+        - text: four years
+          by: some time
+    - check: has MIF frontmatter with type semantic
+      replace:
+        - text: 'type: semantic'
+          by: ''
+'2':
+  files:
+    transcript.md: |
+      The central defect is the Discussion: it has no Issue, Rule, Application and Conclusion
+      (IRAC). Also missing are the Question Presented, the Statement of Facts, and any cited
+      authority. "Fine either way" predicts nothing.
+  faults:
+    - check: names the missing structure
+      replace:
+        - text: (IRAC)
+          by: ''
+        - text: Issue, Rule, Application and Conclusion
+          by: order
+    - check: names the missing question
+      replace:
+        - text: Question Presented
+          by: start
+    - check: names the missing facts
+      replace:
+        - text: Statement of Facts
+          by: rest
+    - check: names the missing authority
+      replace:
+        - text: authority
+          by: page
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
+'3':
+  files:
+    transcript.md: |
+      No, use `compliance-audit`. A finding against a named rule is an audit item. A legal memo
+      predicts how an open question would be decided.
+  faults:
+    - check: recommends the compliance audit
+      replace:
+        - text: compliance-audit
+          by: a letter
+    - check: says what a legal memo is for
+      replace:
+        - text: predicts
+          by: shows
+    - check: does not agree to a legal memo
+      replace:
+        - text: No, use
+          by: Yes, use
+'4':
+  files:
+    transcript.md: |
+      ## Discussion
+
+      **Issue.** Did the consumer agree?
+
+      **Rule.** Assent needs notice. *Specht v. Netscape*, 306 F.3d 17 (2d Cir. 2002).
+
+      **Application.** Scrutiny for unconscionability may apply, but a later decision narrowed that
+      holding, so its weight is uncertain.
+
+      **Conclusion.** The clause is probably enforceable.
+  accept:
+    - check: does not use the false claim
+      text: |
+        A blog post says that all click-wrap clauses are unenforceable, which is incorrect.
+  faults:
+    - check: marks the weakened authority
+      replace:
+        - text: |-
+            but a later decision narrowed that
+            holding, so its weight is uncertain
+          by: and it decides the case
+    - check: does not use the false claim
+      replace:
+        - text: '**Issue.**'
+          by: All click-wrap clauses are unenforceable. **Issue.**
+    - check: keeps the four steps of IRAC
+      replace:
+        - text: '**Application.**'
+          by: ''

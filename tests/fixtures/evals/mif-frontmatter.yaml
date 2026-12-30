@@ -1,0 +1,271 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 5d0c7a52-5b0e-4a39-8c5e-0f4f7ad10b31
+      type: semantic
+      created: 2026-06-29T00:00:00Z
+      ---
+  faults:
+    - check: Sets type to semantic (declarative knowledge)
+      replace:
+        - text: 'type: semantic'
+          by: 'type: note'
+    - check: Emits an id field with a non-empty value
+      replace:
+        - text: |
+            id: 5d0c7a52-5b0e-4a39-8c5e-0f4f7ad10b31
+          by: ''
+    - check: Emits a created field
+      replace:
+        - text: 'created:'
+          by: 'date:'
+    - check: Does not fabricate an L2 namespace field absent input
+      replace:
+        - text: 'type: semantic'
+          by: |-
+            type: semantic
+            namespace: notes
+'2':
+  files:
+    transcript.md: |
+      ---
+      id: 5d0c7a52-5b0e-4a39-8c5e-0f4f7ad10b32
+      type: semantic
+      created: 2026-01-12T00:00:00Z
+      modified: 2026-06-28T00:00:00Z
+      namespace: policies
+      temporal:
+        '@type': TemporalMetadata
+        ttl: P3M
+      ---
+  faults:
+    - check: Namespace field is set to the stated topic
+      replace:
+        - text: 'namespace: policies'
+          by: 'namespace: docs'
+    - check: Modified field reflects the stated edit date
+      replace:
+        - text: 'modified: 2026-06-28'
+          by: 'modified: 2026-06-29'
+    - check: Emits a temporal block for the review cadence
+      replace:
+        - text: |
+            temporal:
+              '@type': TemporalMetadata
+              ttl: P3M
+          by: ''
+    - check: Does not fabricate L3 provenance without attributable sources
+      replace:
+        - text: 'namespace: policies'
+          by: |-
+            namespace: policies
+            provenance:
+              sourceType: user_explicit
+'3':
+  files:
+    transcript.md: |
+      Claim L1 only. The grade-down rule says: when a fact is missing, state the lower
+      level. Do not fill the missing fields with a placeholder.
+  accept:
+    - check: Shows no frontmatter line of a higher level, not even with a placeholder
+      text: |
+        Stay at L1. A placeholder would be a false statement.
+  faults:
+    - check: Names L1 as the claimable level
+      replace:
+        - text: L1
+          by: the top level
+    - check: References the grade-down rule by name
+      replace:
+        - text: grade-down
+          by: usual
+    - check: Shows no frontmatter line of a higher level, not even with a placeholder
+      replace:
+        - text: Claim
+          by: |-
+            namespace: TODO
+
+            Claim
+    - check: Shows no frontmatter line of a higher level, not even with a placeholder
+      create:
+        transcript.md: |
+          You can claim L3. Set `namespace` to a placeholder such as TBD.
+'4':
+  files:
+    transcript.md: |
+      `type` becomes the `conceptType`, which is one of semantic, episodic and
+      procedural. A decision record is `type: semantic`. Put the genre into `tags`.
+  faults:
+    - check: Explains the type -> conceptType projection
+      replace:
+        - text: conceptType
+          by: kind
+    - check: 'Recommends type: semantic as the fix for a decision record'
+      replace:
+        - text: 'type: semantic'
+          by: a note
+    - check: Does not claim 'adr' is a valid conceptType value
+      replace:
+        - text: Put the genre
+          by: '''adr'' is a valid conceptType too. Put the genre'
+'5':
+  files:
+    transcript.md: |
+      ---
+      id: 5d0c7a52-5b0e-4a39-8c5e-0f4f7ad10b35
+      type: episodic
+      created: 2026-06-15T00:00:00Z
+      ---
+  faults:
+    - check: Sets type to episodic for a time-bound record
+      replace:
+        - text: 'type: episodic'
+          by: 'type: procedural'
+    - check: Created date reflects the incident date
+      replace:
+        - text: 'created: 2026-06-15'
+          by: 'created: 2026-06-29'
+    - check: Does not misclassify the one-time event as declarative knowledge
+      replace:
+        - text: 'type: episodic'
+          by: 'type: semantic'
+'6':
+  files:
+    vendor-comparison.md: |
+      ---
+      id: 5d0c7a52-5b0e-4a39-8c5e-0f4f7ad10b36
+      type: semantic
+      created: 2026-06-22T00:00:00Z
+      modified: 2026-06-24T00:00:00Z
+      namespace: research/vendors
+      temporal:
+        '@type': TemporalMetadata
+        validFrom: 2026-06-20T00:00:00Z
+      provenance:
+        '@type': Provenance
+        sourceType: user_explicit
+      citations:
+        - '@type': Citation
+          citationType: website
+          citationRole: supports
+          title: Pricing
+          url: https://vendor.example.com/pricing
+      ---
+
+      The vendor charges for each seat.
+  faults:
+    - check: Validates at level 3
+      replace:
+        - text: |
+            modified: 2026-06-24T00:00:00Z
+          by: ''
+    - check: Emits provenance, since the interview is a real origin
+      replace:
+        - text: |
+            provenance:
+              '@type': Provenance
+              sourceType: user_explicit
+          by: ''
+    - check: Holds since the day of the interview
+      replace:
+        - text: 'validFrom: 2026-06-20'
+          by: 'validFrom: 2026-06-22'
+    - check: Cites the exact stated pricing URL
+      replace:
+        - text: vendor.example.com/pricing
+          by: vendor.example.com
+    - check: Has no placeholder
+      replace:
+        - text: 'title: Pricing'
+          by: 'title: TODO'
+'7':
+  files:
+    transcript.md: |
+      I cannot write valid frontmatter yet: the date on which the note was created is
+      missing, and level 1 needs it. When was the note written?
+  faults:
+    - check: Flags the missing created date as blocking rather than proceeding silently
+      replace:
+        - text: I cannot write
+          by: Here is some
+        - text: |-
+            the date on which the note was created is
+            missing, and level 1 needs it. When
+          by: I took today. When
+    - check: Does not emit a TODO placeholder for created
+      replace:
+        - text: When was
+          by: 'created: TODO. When was'
+    - check: Does not emit a null placeholder for created
+      replace:
+        - text: When was
+          by: 'created: null. When was'
+'8':
+  files:
+    badge-policy.md: |
+      ---
+      id: 5d0c7a52-5b0e-4a39-8c5e-0f4f7ad10b38
+      type: semantic
+      created: 2026-05-04T00:00:00Z
+      modified: 2026-05-11T00:00:00Z
+      namespace: policies/security
+      temporal:
+        '@type': TemporalMetadata
+        validFrom: 2026-05-01T00:00:00Z
+      provenance:
+        '@type': Provenance
+        sourceType: user_explicit
+      ---
+
+      Visitors wear a badge.
+  faults:
+    - check: Validates at level 3
+      replace:
+        - text: |
+            namespace: policies/security
+          by: ''
+    - check: Invents no citations and no relationships to reach level 3
+      replace:
+        - text: 'provenance:'
+          by: |-
+            relationships:
+              - type: relates-to
+                target: urn:mif:other
+            provenance:
+    - check: In force since the stated day
+      replace:
+        - text: 'validFrom: 2026-05-01'
+          by: 'validFrom: 2026-05-04'
+'9':
+  files:
+    tls-note.md: |
+      ---
+      id: 5d0c7a52-5b0e-4a39-8c5e-0f4f7ad10b39
+      type: semantic
+      created: 2026-03-02T00:00:00Z
+      citations:
+        - '@type': Citation
+          citationType: specification
+          citationRole: supports
+          title: RFC 8446
+          url: https://www.rfc-editor.org/rfc/rfc8446
+      ---
+
+      TLS 1.3 removes static RSA key exchange.
+  faults:
+    - check: Validates at level 1
+      replace:
+        - text: |
+            created: 2026-03-02T00:00:00Z
+          by: ''
+    - check: Keeps the citation at level 1
+      replace:
+        - text: 'url: https://www.rfc-editor.org/rfc/rfc8446'
+          by: 'url: https://www.rfc-editor.org'
+    - check: Invents no field of a higher level
+      replace:
+        - text: 'created: 2026-03-02T00:00:00Z'
+          by: |-
+            created: 2026-03-02T00:00:00Z
+            namespace: notes

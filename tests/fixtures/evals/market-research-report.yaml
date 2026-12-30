@@ -1,0 +1,155 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 6e0c7a52-5b0e-4a39-8c5e-0f4f7ad10b21
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # AI bookkeeping in small firms
+
+      This report follows the ESOMAR/ICC convention, which is not a standard.
+
+      ## Background & Objectives
+
+      Who buys, and why?
+
+      ## Methodology
+
+      A stratified random sample of n=620 finance owners, online, 2026-04-02 to 2026-04-19.
+
+      ## Findings
+
+      Cost was the main reason for 58% of adopters. Others do not trust automated ledgers.
+
+      ## Conclusions & Recommendations
+
+      Show the savings first.
+
+      ## Technical Appendix
+
+      The questionnaire.
+  accept:
+    - check: discloses the dates of the fieldwork
+      text: |
+        Fieldwork ran online from April 2 to 19, 2026.
+    - check: discloses the dates of the fieldwork
+      text: |
+        from 2 to 19 April 2026
+    - check: discloses the dates of the fieldwork
+      text: |
+        Online fieldwork, April 2–19, 2026
+  faults:
+    - check: has the sections in their order
+      replace:
+        - text: '## Technical Appendix'
+          by: '## End'
+    - check: has the sections in their order
+      replace:
+        - text: |
+            ## Background & Objectives
+          by: |
+            @SWAP@
+        - text: |
+            ## Methodology
+          by: |
+            ## Background & Objectives
+        - text: |
+            @SWAP@
+          by: |
+            ## Methodology
+    - check: discloses the sample
+      replace:
+        - text: n=620
+          by: many
+    - check: discloses the dates of the fieldwork
+      replace:
+        - text: 2026-04-02 to 2026-04-19
+          by: in spring
+    - check: gives the main finding with its figure
+      replace:
+        - text: 58%
+          by: most
+    - check: has MIF frontmatter with type semantic
+      replace:
+        - text: 'type: semantic'
+          by: ''
+'2':
+  files:
+    transcript.md: |
+      The central defect: there is no Methodology, so nobody knows the sample or when the
+      fieldwork took place. A percentage without them cannot be verified. Add both, and a
+      Technical Appendix.
+  faults:
+    - check: names the missing Methodology
+      replace:
+        - text: Methodology
+          by: intro
+    - check: names the sample and the fieldwork
+      replace:
+        - text: |-
+            sample or when the
+            fieldwork took place
+          by: source
+    - check: names the missing appendix
+      replace:
+        - text: Technical Appendix
+          by: end
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
+'3':
+  files:
+    transcript.md: |
+      No, use `trend-analysis`: you ask for signals, forces and scenarios over three years. A
+      market research report describes one point in time, from a disclosed sample.
+  faults:
+    - check: recommends trend-analysis
+      replace:
+        - text: trend-analysis
+          by: a memo
+    - check: gives the scenarios as the reason
+      replace:
+        - text: scenarios
+          by: facts
+    - check: says what a market study is
+      replace:
+        - text: one point in time, from a disclosed sample
+          by: a market
+'4':
+  files:
+    transcript.md: |
+      ## Methodology
+
+      One claim about future penetration was excluded.
+
+      ## Findings
+
+      41% of the consumers asked bought a plant-based dairy product in the last 30 days.
+
+      The price may decide whether people switch; the evidence for this is weak.
+  accept:
+    - check: leaves the false claim out of the findings
+      text: |
+        ## Findings
+
+        41%.
+
+        ## Methodology
+
+        Excluded: a claim of 100% household penetration.
+  faults:
+    - check: states the finding that holds
+      replace:
+        - text: 41%
+          by: Some
+    - check: marks the price finding as uncertain
+      replace:
+        - text: The price may decide whether people switch; the evidence for this is weak.
+          by: The price decides.
+    - check: leaves the false claim out of the findings
+      replace:
+        - text: 41%
+          by: Dairy will reach 100% household penetration. 41%

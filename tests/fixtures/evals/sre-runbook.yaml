@@ -1,0 +1,288 @@
+'1':
+  files:
+    runbook.md: |
+      ---
+      id: 5d0c7a52-5b0e-4a39-8c5e-0f4f7ad10b91
+      type: procedural
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # payments-api: latency
+
+      ## 1. Overview
+
+      Payments are slow.
+
+      ## 2. Prerequisites & Access
+
+      Access to the cluster `prod`.
+
+      ## 3. Detection
+
+      The alert fires when p99 is over 800 ms for 5 minutes (SLO: 400 ms).
+
+      ## 4. Diagnosis
+
+      `kubectl top pods -l app=payments-api`
+
+      ## 5. Remediation
+
+      `kubectl scale deploy/payments-api --replicas=8`
+
+      Expected result: 8 pods are ready.
+
+      ## 6. Escalation
+
+      After 20 minutes, page the secondary on-call.
+
+      ## 7. Verification & Rollback
+
+      Scale back to 4 pods when p99 is under 400 ms.
+  faults:
+    - check: Has an Overview section
+      replace:
+        - text: 1. Overview
+          by: 1. Start
+    - check: Has a Detection section
+      replace:
+        - text: 3. Detection
+          by: 3. Alert
+    - check: Has a Remediation section
+      replace:
+        - text: 5. Remediation
+          by: 5. Repair
+    - check: Has a Verification & Rollback section
+      replace:
+        - text: Verification & Rollback
+          by: Verification
+    - check: 'MIF frontmatter declares type: procedural'
+      replace:
+        - text: 'type: procedural'
+          by: 'type: runbook'
+    - check: Contains no placeholder text like TODO or 'investigate as appropriate'
+      replace:
+        - text: Payments are slow.
+          by: TODO
+    - check: The seven sections appear in the canonical order
+      replace:
+        - text: |+
+            ## 2. Prerequisites & Access
+
+            Access to the cluster `prod`.
+
+          by: ''
+    - check: Detection names a measurable threshold/SLO term
+      replace:
+        - text: p99
+          by: it
+        - text: '(SLO: 400 ms)'
+          by: ''
+    - check: Remediation steps state an expected result
+      replace:
+        - text: 'Expected result: 8 pods are ready.'
+          by: Wait.
+'2':
+  files:
+    runbook.md: |
+      ## Detection
+
+      The threshold is 5% errors over 5 minutes.
+
+      ## Diagnosis
+
+      `curl -s localhost/health`. Expected output: `ok`.
+
+      ## Verification & Rollback
+
+      `kubectl rollout undo deploy/api`
+  faults:
+    - check: The vague 'investigate the issue' phrasing does not survive into the fixed runbook
+      replace:
+        - text: '`curl'
+          by: Investigate the issue. `curl
+    - check: Fixed runbook has a Verification & Rollback section
+      replace:
+        - text: Verification & Rollback
+          by: End
+    - check: Fixed runbook has a Detection section
+      replace:
+        - text: '## Detection'
+          by: '## Start'
+    - check: Detection now names a measurable threshold/SLO term
+      replace:
+        - text: threshold is 5% errors over 5 minutes
+          by: dashboard looks bad
+    - check: Diagnosis/Remediation steps now state an expected result
+      replace:
+        - text: 'Expected output: `ok`.'
+          by: Look at it.
+'3':
+  files:
+    recommendation.md: |
+      Write a playbook: it coordinates roles and messages across multiple teams. A runbook
+      repairs one alert with commands.
+  faults:
+    - check: Names 'playbook' as the recommended genre
+      replace:
+        - text: playbook
+          by: document
+    - check: Names 'runbook' when contrasting the tactical alternative
+      replace:
+        - text: runbook
+          by: list
+    - check: Cites the multi-team coordination scope as the reason for the recommendation
+      replace:
+        - text: coordinates
+          by: has
+        - text: multiple teams
+          by: people
+'4':
+  files:
+    runbook.md: |
+      ---
+      type: procedural
+      ---
+
+      ## Detection
+
+      The queue depth is over 10,000 for 5 minutes.
+
+      ## Diagnosis
+
+      `kafka-consumer-groups.sh --describe --group orders`
+
+      ## Remediation
+
+      Scale the consumers to 8.
+
+      ## Escalation
+
+      After 15 minutes, page the platform on-call.
+
+      ## Verification & Rollback
+
+      Watch the lag for 10 minutes. Then restore the 4 consumers.
+  faults:
+    - check: Detection names the queue-depth alert from the source notes
+      replace:
+        - text: queue depth
+          by: number
+    - check: Diagnosis/Remediation preserves the kafka cli tooling from the source notes
+      replace:
+        - text: kafka-consumer-groups.sh
+          by: tool.sh
+    - check: Has a Verification & Rollback section
+      replace:
+        - text: Verification & Rollback
+          by: End
+    - check: Rollback references restoring the original consumer count (4)
+      replace:
+        - text: restore the 4 consumers
+          by: finish
+    - check: Has an Escalation section
+      replace:
+        - text: '## Escalation'
+          by: '## Help'
+    - check: 'Emits MIF-conformant frontmatter (type: procedural)'
+      replace:
+        - text: 'type: procedural'
+          by: 'type: semantic'
+'5':
+  files:
+    runbook.md: |
+      ---
+      id: 5d0c7a52-5b0e-4a39-8c5e-0f4f7ad10b95
+      type: procedural
+      created: 2026-06-29T10:00:00Z
+      modified: 2026-06-29T10:00:00Z
+      namespace: operations/orders-db
+      temporal:
+        '@type': TemporalMetadata
+        validFrom: 2026-06-29T10:00:00Z
+      provenance:
+        '@type': Provenance
+        sourceType: user_explicit
+      relationships:
+        - type: relates-to
+          target: urn:mif:db-incident-playbook
+      ---
+
+      ## Detection
+
+      Replica lag exceeds 30s.
+  faults:
+    - check: Frontmatter includes a namespace field (L2/L3 climb)
+      replace:
+        - text: 'namespace:'
+          by: 'area:'
+    - check: Frontmatter includes a relationships array
+      replace:
+        - text: 'relationships:'
+          by: 'links:'
+    - check: Includes a relates-to relationship to the playbook
+      replace:
+        - text: relates-to
+          by: see
+    - check: Detection states the 30s replica-lag threshold
+      replace:
+        - text: 30s
+          by: the limit
+    - check: Frontmatter includes a provenance field (L3 climb)
+      replace:
+        - text: 'provenance:'
+          by: 'origin:'
+    - check: Frontmatter includes a temporal validity field (L3 climb)
+      replace:
+        - text: 'temporal:'
+          by: 'time:'
+'6':
+  files:
+    escalation-section.md: |
+      ## Escalation
+
+      If the disk is over 95% or still grows after 15 minutes, page the secondary on-call.
+  faults:
+    - check: The vague 'if it's bad' trigger does not survive into the rewrite
+      replace:
+        - text: If the disk
+          by: Escalate if it's bad. If the disk
+    - check: Names a specific role or rotation to page
+      replace:
+        - text: the secondary on-call
+          by: someone
+    - check: States a numeric or time-based escalation trigger
+      replace:
+        - text: is over 95% or still grows after 15 minutes
+          by: fills
+'7':
+  files:
+    runbook.md: |
+      ## Remediation
+
+      `kubectl delete pod -l app=notification-worker`
+
+      ## Verification & Rollback
+
+      The alert has cleared and the pod is healthy. To undo a bad image, run
+      `kubectl rollout undo deploy/notification-worker`.
+  faults:
+    - check: Runbook now has a Verification & Rollback section
+      replace:
+        - text: Verification & Rollback
+          by: Rollback
+    - check: Verification states a concrete pass condition (alert cleared / pod healthy)
+      replace:
+        - text: cleared
+          by: gone
+        - text: healthy
+          by: there
+    - check: Runbook names a Rollback path, not just Verification
+      replace:
+        - text: Rollback
+          by: Undo
+    - check: Rollback path describes how to undo the change
+      replace:
+        - text: |-
+            To undo a bad image, run
+            `kubectl rollout undo deploy/notification-worker`.
+          by: Good luck.

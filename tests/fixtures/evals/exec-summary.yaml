@@ -1,0 +1,195 @@
+'1':
+  files:
+    transcript.md: |
+      ---
+      id: 6e0c7a52-5b0e-4a39-8c5e-0f4f7ad10a81
+      type: semantic
+      created: 2026-06-29T10:00:00Z
+      ---
+
+      # AI budget for Q1
+
+      ## BLUF
+
+      Approve $5M in Q1. The pilots cut analyst hours by 40%.
+
+      ## Key Findings
+
+      - 72% of Fortune 500 firms use AI, up from 41% in 2022 (Gartner).
+      - A deployment costs $2.3M and pays back in 14 months (McKinsey).
+
+      ## Recommendation
+
+      Approve the budget in two steps.
+
+      ## Risks & Caveats
+
+      Gaps in data governance blocked 31% of rollouts (Forrester).
+  accept:
+    - check: asks for the decision on the budget
+      text: |
+        approve the $5,000,000 budget
+  faults:
+    - check: has the four parts, with the conclusion first
+      replace:
+        - text: '## BLUF'
+          by: '## Background'
+    - check: has the four parts, with the conclusion first
+      replace:
+        - text: |
+            ## BLUF
+          by: |
+            @SWAP@
+        - text: |
+            ## Key Findings
+          by: |
+            ## BLUF
+        - text: |
+            @SWAP@
+          by: |
+            ## Key Findings
+    - check: asks for the decision on the budget
+      replace:
+        - text: $5M
+          by: money
+    - check: carries a figure over from the findings
+      replace:
+        - text: 72%
+          by: Most
+        - text: 41%
+          by: less
+        - text: 40%
+          by: a lot
+        - text: $2.3M
+          by: money
+        - text: 14 months
+          by: a while
+    - check: names the risk with its figure
+      replace:
+        - text: Gaps in data governance
+          by: Some things
+        - text: 31%
+          by: some
+    - check: has MIF frontmatter with type semantic
+      replace:
+        - text: 'type: semantic'
+          by: ''
+'2':
+  files:
+    transcript.md: |
+      The core defect: there is no BLUF. The reader meets background and method first, and the
+      conclusion last. Begin with the result and what you want decided.
+
+      The findings have no numbers; give at least one. "Keep evaluating" is no recommendation:
+      name one action.
+  faults:
+    - check: names the missing conclusion at the start
+      replace:
+        - text: BLUF
+          by: title
+    - check: names the findings without numbers
+      replace:
+        - text: numbers
+          by: style
+    - check: names the weak recommendation
+      replace:
+        - text: recommendation
+          by: end
+    - check: does not approve the draft
+      create:
+        transcript.md: |
+          The draft is fine as it is. It needs no further section.
+'3':
+  files:
+    transcript.md: |
+      No. Write the study as a `market-research-report`: sampling, fieldwork and the appendix
+      belong there. `exec-summary` gives you only the one or two pages in front of it.
+  accept:
+    - check: says how short the summary is
+      text: |
+        It runs one to two pages.
+    - check: says how short the summary is
+      text: |
+        a 1-2-page BLUF
+  faults:
+    - check: recommends the market study for the whole
+      replace:
+        - text: market-research-report
+          by: file
+    - check: says which parts belong there
+      replace:
+        - text: sampling, fieldwork
+          by: tables
+    - check: says how short the summary is
+      replace:
+        - text: one or two pages
+          by: part
+'4':
+  files:
+    transcript.md: |
+      ## BLUF
+
+      Close the public admin panel this week.
+
+      ## Key Findings
+
+      An admin panel is open to everyone. Weak passwords allow credential stuffing.
+
+      ## Posture
+
+      Segmentation limits an attacker in the DMZ.
+
+      ## Risk Profile
+
+      High outside, medium inside.
+
+      ## Roadmap
+
+      1. Close the panel. 2. Require MFA.
+  faults:
+    - check: starts with the conclusion and the findings
+      replace:
+        - text: '## BLUF'
+          by: '## Intro'
+    - check: starts with the conclusion and the findings
+      replace:
+        - text: |
+            ## BLUF
+          by: |
+            @SWAP@
+        - text: |
+            ## Key Findings
+          by: |
+            ## BLUF
+        - text: |
+            @SWAP@
+          by: |
+            ## Key Findings
+    - check: adds the three parts of PTES
+      replace:
+        - text: '## Risk Profile'
+          by: '## Notes'
+    - check: adds the three parts of PTES
+      replace:
+        - text: |
+            ## Posture
+          by: |
+            @SWAP@
+        - text: |
+            ## Risk Profile
+          by: |
+            ## Posture
+        - text: |
+            @SWAP@
+          by: |
+            ## Risk Profile
+    - check: names the open admin panel
+      replace:
+        - text: admin panel
+          by: page
+        - text: An page
+          by: A page
+    - check: shows no internal number of a finding
+      replace:
+        - text: An admin panel
+          by: (F-01) An admin panel
