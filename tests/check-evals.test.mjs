@@ -116,6 +116,8 @@ test("a check that is itself wrong is an error, not a failed check", (t) => {
     { type: "regex_match", file: "a.md", pattern: "(" },
     { type: "file_exists" },
     { type: "json_field_exists", file: "a.json" },
+    { type: "mif_level", file: "a.md" },
+    { type: "mif_level", file: "a.md", level: 4 },
     { type: "json_field_equals", file: "a.json", path: "a" },
     { type: "file_exists", file: "../a.md" },
   ]) {

@@ -1,8 +1,12 @@
 // eval-checks.mjs — decides the `deterministic_checks` of a skill's
 // evals/evals.json against the files that one run of an eval produced. No model
 // is involved: the same files always give the same result.
+import { spawnSync } from "node:child_process";
 import { readFileSync, statSync } from "node:fs";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const VALIDATOR = fileURLToPath(new URL("../mif-validate.mjs", import.meta.url));
 
 // The patterns in evals.json put their flags in front, as in "(?im)^## Steps".
 // JavaScript takes them as an argument.
@@ -42,6 +46,14 @@ function need(check, key) {
   return check[key];
 }
 
+// Whether mif-validate accepts the file at a level. It exits with 1 for a file
+// that is not valid, and with another code if it could not decide.
+function atLevel(path, level) {
+  const { status, stderr } = spawnSync(process.execPath, [VALIDATOR, path, "--level", String(level)], { encoding: "utf8" });
+  if (status !== 0 && status !== 1) throw new Error(`mif-validate could not decide: ${stderr}`);
+  return status === 0;
+}
+
 // Whether one check holds for the files in `folder`. A file that is not there
 // fails every check but `file_not_exists`: a run that wrote nothing must not pass
 // a check on what the file does not contain. Throws if the check itself is wrong.
@@ -55,6 +67,10 @@ export function holds(check, folder) {
   const there = found?.isFile() ?? false;
   if (check.type === "file_exists") return there;
   if (check.type === "file_not_exists") return !found;
+  if (check.type === "mif_level") {
+    if (![1, 2, 3].includes(check.level)) throw new Error("the check has no `level` of 1, 2 or 3");
+    return there && atLevel(path, check.level);
+  }
   if (Object.hasOwn(TEXT_CHECKS, check.type)) {
     // Run against an empty text too, so that a wrong check is reported in any case.
     const result = TEXT_CHECKS[check.type](there ? readFileSync(path, "utf8") : "", check);

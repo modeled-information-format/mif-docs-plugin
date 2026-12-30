@@ -2,6 +2,11 @@
 id: 00000000-0000-4000-8000-000000000004
 type: procedural
 created: '2026-12-30T10:00:00Z'
+modified: '2026-12-30T10:00:00Z'
+namespace: procedural/operations
+temporal:
+  '@type': TemporalMetadata
+  recordedAt: '2026-12-30T10:00:00Z'
 entity:
   name: Refund a customer after a complaint
   entity_type: process-document

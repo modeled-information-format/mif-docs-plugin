@@ -14,6 +14,18 @@
           "description": "MIF frontmatter declares type: procedural"
         },
         {
+          "type": "regex_match",
+          "file": "process.md",
+          "pattern": "(?m)^temporal:",
+          "description": "The frontmatter has the field temporal"
+        },
+        {
+          "type": "mif_level",
+          "file": "process.md",
+          "level": 2,
+          "description": "mif-validate accepts the file at level 2"
+        },
+        {
           "type": "file_contains",
           "file": "process.md",
           "literal": "entity_type: process-document",
@@ -95,6 +107,18 @@
         {
           "type": "regex_match",
           "file": "sop.md",
+          "pattern": "(?m)^temporal:",
+          "description": "The frontmatter has the field temporal"
+        },
+        {
+          "type": "mif_level",
+          "file": "sop.md",
+          "level": 2,
+          "description": "mif-validate accepts the file at level 2"
+        },
+        {
+          "type": "regex_match",
+          "file": "sop.md",
           "pattern": "(?ims)^##\\s+Steps\\b(?:(?!^##\\s).)*?^1\\. (?:(?!^##\\s).)*?^2\\. (?:(?!^##\\s).)*?^3\\. (?:(?!^##\\s).)*?^4\\. (?:(?!^##\\s).)*?^5\\. ",
           "description": "The Steps section has at least five numbered steps"
         },
@@ -156,6 +180,18 @@
         {
           "type": "regex_match",
           "file": "process.md",
+          "pattern": "(?m)^temporal:",
+          "description": "The frontmatter has the field temporal"
+        },
+        {
+          "type": "mif_level",
+          "file": "process.md",
+          "level": 2,
+          "description": "mif-validate accepts the file at level 2"
+        },
+        {
+          "type": "regex_match",
+          "file": "process.md",
           "pattern": "(?is)(open (point|question)|not (yet )?(known|stated|named|specified)|unknown|unclear|nobody has said|does not say|TBD|to be confirmed).{0,120}(responsible|owner|owns)|(responsible|owner|owns|ownership).{0,120}(open (point|question)|not (yet )?(known|stated|named|specified)|unknown|unclear|nobody has said|does not say|TBD|to be confirmed)",
           "description": "Marks as open who is responsible for the process"
         },
@@ -213,6 +249,18 @@
           "file": "process.md",
           "literal": "type: procedural",
           "description": "MIF frontmatter declares type: procedural"
+        },
+        {
+          "type": "regex_match",
+          "file": "process.md",
+          "pattern": "(?m)^temporal:",
+          "description": "The frontmatter has the field temporal"
+        },
+        {
+          "type": "mif_level",
+          "file": "process.md",
+          "level": 2,
+          "description": "mif-validate accepts the file at level 2"
         },
         {
           "type": "regex_match",

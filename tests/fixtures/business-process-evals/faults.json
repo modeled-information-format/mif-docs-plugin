@@ -6,6 +6,16 @@
       "type: semantic"
     ],
     [
+      "The frontmatter has the field temporal",
+      "temporal:",
+      "time:"
+    ],
+    [
+      "mif-validate accepts the file at level 2",
+      "namespace: procedural/operations\n",
+      ""
+    ],
+    [
       "The document type is process-document",
       "entity_type: process-document",
       "entity_type: playbook"
@@ -63,6 +73,16 @@
       "type: semantic"
     ],
     [
+      "The frontmatter has the field temporal",
+      "temporal:",
+      "time:"
+    ],
+    [
+      "mif-validate accepts the file at level 2",
+      "namespace: procedural/operations\n",
+      ""
+    ],
+    [
       "The Steps section has at least five numbered steps",
       "5. Compare the two. If",
       "If"
@@ -105,6 +125,16 @@
       "type: semantic"
     ],
     [
+      "The frontmatter has the field temporal",
+      "temporal:",
+      "time:"
+    ],
+    [
+      "mif-validate accepts the file at level 2",
+      "namespace: procedural/operations\n",
+      ""
+    ],
+    [
       "Marks as open who is responsible for the process",
       "responsible for this process",
       "in the office"
@@ -145,6 +175,16 @@
       "MIF frontmatter declares type: procedural",
       "type: procedural",
       "type: semantic"
+    ],
+    [
+      "The frontmatter has the field temporal",
+      "temporal:",
+      "time:"
+    ],
+    [
+      "mif-validate accepts the file at level 2",
+      "namespace: procedural/operations\n",
+      ""
     ],
     [
       "Gives all three limits",
