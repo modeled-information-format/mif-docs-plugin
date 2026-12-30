@@ -20,7 +20,7 @@ tags:
   - vendoring
 status: accepted
 created: 2026-06-30
-updated: 2026-06-30
+updated: 2026-12-30
 author: modeled-information-format
 project: mif-docs
 temporal:
@@ -195,8 +195,9 @@ into the release artifact.
 ## Decision
 
 > **Amended on 2026-12-30.** `validate-ontology` also runs in push CI, against a
-> commit and a sha256 that `ontologies/pin.json` pins, and the release artifact
-> holds no copy of the ontology. The audit of that day, below, gives the reasons.
+> commit and a sha256 that `ontologies/pin.json` pins. Contrary to the text below,
+> the release artifact holds no copy of the ontology today; whether it has to is
+> open. The audit of that day, below, gives the details.
 > The decision to host the ontology in its own repository stands.
 
 We host the ontology in the separate `modeled-information-format/ontologies`

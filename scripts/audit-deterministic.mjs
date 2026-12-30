@@ -55,7 +55,7 @@ import { classifyProvenance } from "./lib/provenance-classify.mjs";
 import { gitDatesOf, declaredDatesOf, detectDateClustering, checkTemporal, isShallowRepo } from "./lib/temporal-git.mjs";
 import { discoverFiles, sha256, genreOfText } from "./lib/audit-state.mjs";
 import { SCHEMA_ID, CHECK_IDS_BY_TIER } from "./lib/audit-findings.mjs";
-import { ontologyProblems } from "./lib/ontology.mjs";
+import { ontologyProblems, readOntology } from "./lib/ontology.mjs";
 
 const PLUGIN_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 // relationship-graph is the registry's one split check: its structural half
@@ -403,15 +403,11 @@ if (enabled.has("link-integrity")) {
 
 // ---------- ontology-reference ----------
 if (enabled.has("ontology-reference")) {
-  const ontoPath = join(PLUGIN_ROOT, "ontologies", ".cache", "mif-docs.ontology.yaml");
   let onto = null;
   try {
-    onto = yamlLoad(readFileSync(ontoPath, "utf8"));
-  } catch {
-    skipped.push({
-      check_id: "ontology-reference",
-      reason: "ontology not hydrated — run `npm run hydrate-ontology` in the mif-docs plugin",
-    });
+    onto = readOntology(PLUGIN_ROOT);
+  } catch (e) {
+    skipped.push({ check_id: "ontology-reference", reason: `${e.message} in the mif-docs plugin` });
   }
   if (onto) {
     for (const doc of corpus) {

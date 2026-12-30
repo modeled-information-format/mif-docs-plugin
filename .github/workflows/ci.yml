@@ -71,7 +71,7 @@ jobs:
         run: npm run hydrate-schema
       # The mif-docs ontology lives in the public repository
       # modeled-information-format/ontologies. hydrate-ontology reads it at the
-      # commit and digest that the script pins, so a change there cannot break
+      # commit and digest in ontologies/pin.json, so a change there cannot break
       # this job. release.yml runs the same two steps.
       - name: Hydrate the pinned mif-docs ontology
         run: npm run hydrate-ontology

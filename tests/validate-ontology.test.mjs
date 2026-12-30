@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -44,7 +44,7 @@ function plugin(t) {
   const put = (file, text) => writeFileSync(join(root, file), text);
   const putOntology = (text) => {
     put("ontologies/.cache/mif-docs.ontology.yaml", text);
-    put("ontologies/pin.json", JSON.stringify({ sha256: createHash("sha256").update(text).digest("hex") }));
+    put("ontologies/pin.json", JSON.stringify({ commit: "0".repeat(40), sha256: createHash("sha256").update(text).digest("hex") }));
   };
   putOntology(ONTOLOGY);
   put("skills/one/templates/good.md", document("runbook", "depends-on"));
@@ -107,7 +107,7 @@ test("a cached ontology that is not the pinned one fails", (t) => {
 test("--root without a folder is a usage error, not a check of this folder", () => {
   for (const args of [["--root"], ["--root", ""], ["--rot", "x"]]) {
     const done = spawnSync("node", [join(ROOT, "scripts", "validate-ontology.mjs"), ...args], { encoding: "utf8" });
-    assert.equal(done.status, 1);
+    assert.equal(done.status, 2);
     assert.match(done.stderr, /usage: /);
   }
 });
@@ -116,12 +116,14 @@ test("hydrate-ontology refuses bytes that do not match the pin, and caches nothi
   const { root } = plugin(t);
   const own = join(root, "plugin");
   for (const folder of ["scripts", "ontologies"]) mkdirSync(join(own, folder), { recursive: true });
-  cpSync(join(ROOT, "scripts", "hydrate-ontology.mjs"), join(own, "scripts", "hydrate-ontology.mjs"));
-  // No such commit, so the script turns to the sibling checkout, with or without a network.
+  for (const file of ["hydrate-ontology.mjs", join("lib", "ontology.mjs")]) {
+    cpSync(join(ROOT, "scripts", file), join(own, "scripts", file));
+  }
+  symlinkSync(join(ROOT, "node_modules"), join(own, "node_modules"), "dir");
   writeFileSync(join(own, "ontologies", "pin.json"), JSON.stringify({ commit: "0".repeat(40), sha256: createHash("sha256").update(ONTOLOGY).digest("hex") }));
   mkdirSync(join(root, "ontologies", "ontologies"));
   const sibling = join(root, "ontologies", "ontologies", "mif-docs.ontology.yaml");
-  const hydrate = () => spawnSync("node", [join(own, "scripts", "hydrate-ontology.mjs")], { encoding: "utf8" });
+  const hydrate = () => spawnSync("node", ["--import", "data:text/javascript,globalThis.fetch=async()=>{throw new Error(`no network`)}", join(own, "scripts", "hydrate-ontology.mjs")], { encoding: "utf8" });
   writeFileSync(sibling, `${ONTOLOGY}# changed\n`);
   const refused = hydrate();
   assert.equal(refused.status, 1);
@@ -137,4 +139,25 @@ test("the core relationship types are the nine of the MIF specification", () => 
   assert.equal(CORE_RELATIONSHIPS.size, 9);
   const relationships = [...CORE_RELATIONSHIPS].map((type) => ({ type }));
   assert.deepEqual(ontologyProblems({ relationships }, { ontology: { id: "x" } }), []);
+});
+
+test("a version is compared only with the same ontology, by its numbers", () => {
+  const onto = { ontology: { id: "mif-docs", version: "1.10.0" } };
+  const problems = (reference) => ontologyProblems({ ontology: reference }, onto).map((p) => p.problem);
+  for (const version of ["1.9.0", "1.10.0", "1.10.0-rc.1", "1.10.0+build", "v1.0.0"]) {
+    assert.deepEqual(problems({ id: "mif-docs", version }), [], version);
+  }
+  assert.match(problems({ id: "mif-docs", version: "1.11.0" }).join(), /newer/);
+  assert.match(problems({ version: "2.0.0" }).join(), /newer/);
+  assert.equal(problems({ id: "other", version: "3.0.0" }).length, 1);
+});
+
+test("a pin that is missing or malformed is reported in words", (t) => {
+  const { root, put } = plugin(t);
+  for (const text of ["{", "{}"]) {
+    put("ontologies/pin.json", text);
+    const done = run(root);
+    assert.equal(done.status, 1);
+    assert.match(done.stderr, /^validate-ontology: .*pin/);
+  }
 });

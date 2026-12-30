@@ -2,7 +2,7 @@
 id: b09eb8b9-b1d0-5e0b-9065-df0c73b2a95c
 type: semantic
 created: '2026-06-30T10:00:00Z'
-modified: '2026-07-28T22:28:58.886Z'
+modified: '2026-12-30T00:00:00.000Z'
 namespace: architecture/mif-docs
 title: mif-docs Plugin — Architecture Document (arc42)
 tags:

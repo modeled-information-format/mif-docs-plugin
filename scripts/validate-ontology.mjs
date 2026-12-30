@@ -7,36 +7,32 @@
 // 2. Every template and every gated document of this repository names only an
 //    entity type that the ontology defines, or none, and only relationships that
 //    the ontology declares or that are core types of MIF.
-// Fail-closed: a missing cache, a cached copy that is not the pinned one, an unreadable document or an empty set of
-// templates is a failure too.
+// Fail-closed: a missing cache, a cached copy that is not the pinned one, an
+// unreadable document or an empty set of templates is a failure too.
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
-import { load } from "js-yaml";
 import { readFileSync, existsSync, globSync } from "node:fs";
-import { createHash } from "node:crypto";
 import { basename, join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseMarkdown } from "./lib/projection.mjs";
-import { ontologyProblems } from "./lib/ontology.mjs";
+import { ontologyProblems, readOntology } from "./lib/ontology.mjs";
 
-
-function stop(message) {
+function stop(message, code = 1) {
   console.error(`validate-ontology: ${message}`);
-  process.exit(1);
+  process.exit(code);
 }
 
 const args = process.argv.slice(2);
 if (args.length && !(args.length === 2 && args[0] === "--root" && args[1])) {
-  stop("usage: validate-ontology [--root <plugin-root>]");
+  stop("usage: validate-ontology [--root <plugin-root>]", 2);
 }
 const ROOT = args.length ? resolve(args[1]) : join(dirname(fileURLToPath(import.meta.url)), "..");
 
-const ontoPath = join(ROOT, "ontologies", ".cache", "mif-docs.ontology.yaml");
-if (!existsSync(ontoPath)) stop("ontology not hydrated — run `npm run hydrate-ontology`");
-const ontoBytes = readFileSync(ontoPath);
-const pinned = JSON.parse(readFileSync(join(ROOT, "ontologies", "pin.json"), "utf8")).sha256;
-if (createHash("sha256").update(ontoBytes).digest("hex") !== pinned) {
-  stop("the cached ontology is not the pinned one — run `npm run hydrate-ontology`");
+let onto;
+try {
+  onto = readOntology(ROOT);
+} catch (e) {
+  stop(e.message);
 }
 const lockPath = join(ROOT, "schema", "VENDOR.lock");
 const version = existsSync(lockPath) ? JSON.parse(readFileSync(lockPath, "utf8")).resolvedVersion : undefined;
@@ -44,7 +40,6 @@ const schemaPath = join(ROOT, "schema", ".cache", String(version), "ontology", "
 if (!existsSync(schemaPath)) stop(`ontology schema ${version} not hydrated — run \`npm run hydrate-schema\``);
 
 const failures = [];
-const onto = load(ontoBytes.toString("utf8"));
 const ajv = new Ajv2020({ allErrors: true, strict: false });
 addFormats(ajv);
 const validate = ajv.compile(JSON.parse(readFileSync(schemaPath, "utf8")));

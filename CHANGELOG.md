@@ -150,7 +150,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   relationship types of MIF, checks the ontology against the hydrated schema
   version, and covers every template and every page in `docs/`. The `audit-docs`
   check `ontology-reference` uses the same rules, so it no longer reports
-  `relates-to` and `derived-from`.
+  `relates-to` and `derived-from`. Both now report a document that names a newer
+  version of the ontology than the pinned one. If the cached ontology is not the
+  pinned file, `validate-ontology` fails and `audit-docs` skips the check.
 - **`hydrate-ontology`**: reads the ontology from the commit that
   `ontologies/pin.json` names and refuses other bytes than its sha256. The pinned `mif-docs` 1.2.0 defines the
   document types of all templates; the 19 templates whose type is new there name
