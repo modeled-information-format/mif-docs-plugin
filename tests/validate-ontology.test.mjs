@@ -3,7 +3,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -41,10 +42,14 @@ function plugin(t) {
   cpSync(join(ROOT, "schema"), join(root, "schema"), { recursive: true });
   for (const folder of ["ontologies/.cache", "skills/one/templates", "docs/how-to"]) mkdirSync(join(root, folder), { recursive: true });
   const put = (file, text) => writeFileSync(join(root, file), text);
-  put("ontologies/.cache/mif-docs.ontology.yaml", ONTOLOGY);
+  const putOntology = (text) => {
+    put("ontologies/.cache/mif-docs.ontology.yaml", text);
+    put("ontologies/pin.json", JSON.stringify({ sha256: createHash("sha256").update(text).digest("hex") }));
+  };
+  putOntology(ONTOLOGY);
   put("skills/one/templates/good.md", document("runbook", "depends-on"));
   put("docs/how-to/page.md", document(null, "derived-from"));
-  return { root, put };
+  return { root, put, putOntology };
 }
 const run = (root) => spawnSync("node", [join(ROOT, "scripts", "validate-ontology.mjs"), "--root", root], { encoding: "utf8" });
 
@@ -62,12 +67,14 @@ for (const [name, file, text, expected] of [
   ["the same in a page of docs/", "docs/how-to/page.md", document("playbook", "depends-on"), /page\.md: entity_type "playbook"/],
   ["a relationship that is neither declared nor core", "skills/one/templates/good.md", document("runbook", "blocks"), /relationship type "blocks" is not declared/],
   ["another ontology", "docs/how-to/page.md", document(null, "uses").replace("id: mif-docs", "id: my-docs"), /ontology id "my-docs" does not match/],
+  ["an ontology version that is not there yet", "docs/how-to/page.md", document(null, "uses").replace("id: mif-docs", "id: mif-docs\n  version: 1.10.0"), /ontology version 1\.10\.0 is newer than the resolvable ontology 1\.0\.0/],
   ["a document that cannot be read", "docs/how-to/page.md", "---\na: [\n---\nText\n", /page\.md: /],
   ["an ontology that does not fit its schema", "ontologies/.cache/mif-docs.ontology.yaml", ONTOLOGY.replace("base: procedural", "base: sometimes"), /ontology schema \d+\.\d+\.\d+: \/entity_types\/0\/base/],
 ]) {
   test(`${name} is reported`, (t) => {
-    const { root, put } = plugin(t);
-    put(file, text);
+    const { root, put, putOntology } = plugin(t);
+    if (file.startsWith("ontologies/")) putOntology(text);
+    else put(file, text);
     const done = run(root);
     assert.equal(done.status, 1, done.stdout);
     assert.match(done.stderr, expected);
@@ -88,6 +95,43 @@ for (const [missing, expected] of [
     assert.match(done.stderr, expected);
   });
 }
+
+test("a cached ontology that is not the pinned one fails", (t) => {
+  const { root, put } = plugin(t);
+  put("ontologies/.cache/mif-docs.ontology.yaml", `${ONTOLOGY}# changed\n`);
+  const done = run(root);
+  assert.equal(done.status, 1);
+  assert.match(done.stderr, /not the pinned one/);
+});
+
+test("--root without a folder is a usage error, not a check of this folder", () => {
+  for (const args of [["--root"], ["--root", ""], ["--rot", "x"]]) {
+    const done = spawnSync("node", [join(ROOT, "scripts", "validate-ontology.mjs"), ...args], { encoding: "utf8" });
+    assert.equal(done.status, 1);
+    assert.match(done.stderr, /usage: /);
+  }
+});
+
+test("hydrate-ontology refuses bytes that do not match the pin, and caches nothing", (t) => {
+  const { root } = plugin(t);
+  const own = join(root, "plugin");
+  for (const folder of ["scripts", "ontologies"]) mkdirSync(join(own, folder), { recursive: true });
+  cpSync(join(ROOT, "scripts", "hydrate-ontology.mjs"), join(own, "scripts", "hydrate-ontology.mjs"));
+  // No such commit, so the script turns to the sibling checkout, with or without a network.
+  writeFileSync(join(own, "ontologies", "pin.json"), JSON.stringify({ commit: "0".repeat(40), sha256: createHash("sha256").update(ONTOLOGY).digest("hex") }));
+  mkdirSync(join(root, "ontologies", "ontologies"));
+  const sibling = join(root, "ontologies", "ontologies", "mif-docs.ontology.yaml");
+  const hydrate = () => spawnSync("node", [join(own, "scripts", "hydrate-ontology.mjs")], { encoding: "utf8" });
+  writeFileSync(sibling, `${ONTOLOGY}# changed\n`);
+  const refused = hydrate();
+  assert.equal(refused.status, 1);
+  assert.match(refused.stderr, /do not match the pinned sha256/);
+  assert.equal(existsSync(join(own, "ontologies", ".cache")), false);
+  writeFileSync(sibling, ONTOLOGY);
+  const taken = hydrate();
+  assert.equal(taken.status, 0, taken.stderr);
+  assert.equal(existsSync(join(own, "ontologies", ".cache", "mif-docs.ontology.yaml")), true);
+});
 
 test("the core relationship types are the nine of the MIF specification", () => {
   assert.equal(CORE_RELATIONSHIPS.size, 9);

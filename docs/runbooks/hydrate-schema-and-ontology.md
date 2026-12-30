@@ -68,8 +68,8 @@ This runbook refreshes the two cached inputs the **mif-docs** plugin validates
 against: the canonical **MIF JSON Schema** (pulled from `mif-spec.dev/schema`)
 and the **mif-docs ontology** (pulled from a pinned commit of the
 `modeled-information-format/ontologies` repo). Both are *caches, never the
-authority* — the plugin hydrates them, records the resolved version, and falls
-back to the last hydrated copy when offline.
+authority* — the plugin hydrates them, records the resolved version, and
+keeps using the last hydrated copy when offline.
 
 It covers a routine re-hydrate and the validation that proves it took. It does
 **not** re-litigate *why* the ontology lives in a separate repo — that is the
@@ -94,11 +94,13 @@ not churn it:
 
 - A **schema version bump** on `mif-spec.dev/schema` (the canonical schema moved
   to a new version).
-- An **ontology version bump** in the `ontologies` repo.
+- The **ontology pin** in `ontologies/pin.json` moved. A change in the
+  `ontologies` repo alone changes nothing here.
+- `validate-ontology` says that the cached ontology **is not the pinned one**.
 - `mif-validate` emits a **schema-resolution warning** (it fell back to a stale
   or missing cache).
-- You are about to **cut a release** — vendor a fresh copy into the artifact
-  rather than shipping a stale cache (see the release runbook).
+- You are about to **cut a release** — its gates have to check against
+  fresh copies, not a stale cache (see the release runbook).
 
 ## 4. Hydrate the schema
 
@@ -125,9 +127,9 @@ fine; a newer MIF release does not show up here until the pin moves.
 ## 5. Hydrate the ontology
 
 Pull the pinned mif-docs ontology into the local ontology cache. The pin is
-`COMMIT` and `SHA256` in `scripts/hydrate-ontology.mjs`; a change in the
-`ontologies` repo changes nothing here until both move. The head of that script
-says how to move them.
+`commit` and `sha256` in `ontologies/pin.json`; a change in the `ontologies`
+repo changes nothing here until both move. The head of
+`scripts/hydrate-ontology.mjs` says how to move them.
 
 ```bash
 npm run hydrate-ontology
@@ -135,7 +137,7 @@ npm run hydrate-ontology
 
 Expected result: `hydrated the mif-docs ontology from` and the pinned address. If
 the command says that the bytes do not match the pinned sha256, nothing was
-cached: `COMMIT` and `SHA256` do not belong together, or the sibling checkout is
+cached: `commit` and `sha256` do not belong together, or the sibling checkout is
 at another commit.
 
 ## 6. Offline behaviour (read vs release)
@@ -146,8 +148,8 @@ hydrated copy** and emits a warning rather than failing. You can keep validating
 docs offline against the cached schema.
 
 This is *only* safe for read/validate. **Before a release, you must re-hydrate
-online** so the artifact vendors a current schema — a release built on a stale
-fallback cache may attest the wrong schema version. If you see the fallback
+online**. The artifact holds neither cache, so what counts is that the gates ran
+against current copies: on a stale fallback they may pass for the wrong version. If you see the fallback
 warning during release prep, stop and restore network before continuing.
 
 This fallback works because a failed `hydrate-schema` never rewrites

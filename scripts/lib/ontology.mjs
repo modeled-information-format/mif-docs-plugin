@@ -9,6 +9,8 @@ export const CORE_RELATIONSHIPS = new Set([
   "implements", "uses", "created", "mentioned-in",
 ]);
 
+const newer = (a, b) => a.localeCompare(b, "en", { numeric: true }) > 0;
+
 // The problems of one document's frontmatter against the ontology, as
 // { problem, advice }. A document that names no type and no relationship has none.
 // structured-MADR documents name the ontology in `x-ontology`, since their schema
@@ -23,6 +25,15 @@ export function ontologyProblems(fm, onto) {
     problems.push({
       problem: `ontology id "${reference.id}" does not match the resolvable ontology "${id}"`,
       advice: "Point the binding at a real, published ontology id.",
+    });
+  }
+  // A type does not say since which version it exists, so only a version that this
+  // ontology has not reached can be reported.
+  const version = onto.ontology?.version;
+  if (reference?.version && newer(String(reference.version), String(version))) {
+    problems.push({
+      problem: `ontology version ${reference.version} is newer than the resolvable ontology ${version}`,
+      advice: `Name version ${version} or an earlier one.`,
     });
   }
   const type = fm.entity?.entity_type ?? fm["x-ontology"]?.entity_type;

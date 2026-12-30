@@ -194,6 +194,11 @@ into the release artifact.
 
 ## Decision
 
+> **Amended on 2026-12-30.** `validate-ontology` also runs in push CI, against a
+> commit and a sha256 that `ontologies/pin.json` pins, and the release artifact
+> holds no copy of the ontology. The audit of that day, below, gives the reasons.
+> The decision to host the ontology in its own repository stands.
+
 We host the ontology in the separate `modeled-information-format/ontologies`
 repository. The plugin does **not** commit the ontology here. Instead:
 

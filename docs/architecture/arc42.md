@@ -114,8 +114,8 @@ mif-docs is a black box wired to four external parties:
 - **Claude Code host** — loads the plugin's skills and runs its PostToolUse hook.
 - **`mif-spec.dev` schema** — the canonical, authoritative MIF JSON Schema the
   plugin hydrates and validates against.
-- **`modeled-information-format/ontologies` repo** — the sibling ontology source
-  the plugin hydrates at dev time and vendors into the release artifact.
+- **`modeled-information-format/ontologies` repo** — the ontology source
+  the plugin hydrates from a pinned commit, in CI and before a release.
 - **`claude-code-plugins` marketplace** — the org marketplace that distributes
   the plugin and admits releases whose attestation verifies fail-closed.
 
@@ -186,8 +186,8 @@ yield the identical result every time.
 
 - **CI** (`.github/workflows/ci.yml`) runs three job groups: `pin-check` plus
   `actionlint` (thin callers of the org central `.github` reusables
-  `@c72b3fae`); `validate` (validate-plugin, hydrate-schema, mif-validate over
-  every shipped `good.md`, check-exemplars, planner-check, `test:hook`,
+  `@c72b3fae`); `validate` (validate-plugin, hydrate-schema, hydrate-ontology,
+  validate-ontology, mif-validate over every shipped `good.md`, check-exemplars, planner-check, `test:hook`,
   `lint:md`); and `adr-smadr` (the structured-madr action in both smadr and mif
   modes). All green on `main`.
 - **Release** (`.github/workflows/release.yml`) builds a reproducible
