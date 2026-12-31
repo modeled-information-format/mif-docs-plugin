@@ -99,6 +99,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **`hydrate-schema`**: the MIF pin moves from 1.8.0 to **1.9.0**, and
+  `schema/VENDOR.lock` records the 1.9.0 digests. The record schema now checks
+  `validFrom` and `validUntil` in the `metadata` of a relationship: each is a
+  date-time with a zone, or null. A document with another form there, such as
+  the bare date `2026-01-01`, is no longer valid. The ontology schema can hold
+  more about relationships.
 - **`hydrate-schema`**: the MIF pin moves from 1.7.0 to **1.8.0**, and
   `schema/VENDOR.lock` records the 1.8.0 digests. Only the ontology schema
   changed: a relationship can have `phrases`. No document becomes valid or
